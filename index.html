@@ -869,7 +869,7 @@
         const first = createCharacter();
         return {
           theme: "green",
-          cloudUrl: "https://script.google.com/macros/s/AKfycbztMhpYX_dJ_r3FAPoO0Y-UmYQx3iRjXwTHNwrbubTfhDG2l5tvKrmD0QkXV_wTEGBF-g/exec",
+          cloudUrl: "https://script.google.com/macros/s/AKfycbyAye4hJsLibitUqlPAyeRhS66Cn7nAGQ1DKDx960f3YzPI7pNDP-b7-NvD2vEuKGowhw/exec",
           autoSync: true,
           activeId: first.id,
           roster: [first]
@@ -886,8 +886,8 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.roster) && parsed.roster.length > 0) {
               state = parsed;
-              if (!state.cloudUrl || state.cloudUrl === "https://script.google.com/macros/s/AKfycby6W3nKZxocoUgIBCq7lljxJJ9snHSHit2tRgEl92OhLz4WcyOgobOUg2J0tLFEjRguxg/exec") {
-                state.cloudUrl = "https://script.google.com/macros/s/AKfycbztMhpYX_dJ_r3FAPoO0Y-UmYQx3iRjXwTHNwrbubTfhDG2l5tvKrmD0QkXV_wTEGBF-g/exec";
+              if (!state.cloudUrl || state.cloudUrl === "https://script.google.com/macros/s/AKfycby6W3nKZxocoUgIBCq7lljxJJ9snHSHit2tRgEl92OhLz4WcyOgobOUg2J0tLFEjRguxg/exec" || state.cloudUrl === "https://script.google.com/macros/s/AKfycbztMhpYX_dJ_r3FAPoO0Y-UmYQx3iRjXwTHNwrbubTfhDG2l5tvKrmD0QkXV_wTEGBF-g/exec") {
+                state.cloudUrl = "https://script.google.com/macros/s/AKfycbyAye4hJsLibitUqlPAyeRhS66Cn7nAGQ1DKDx960f3YzPI7pNDP-b7-NvD2vEuKGowhw/exec";
                 state.autoSync = true;
               }
             }
