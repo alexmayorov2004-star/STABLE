@@ -865,10 +865,11 @@
         return Object.assign(base, overrides || {});
       }
 
-      function getDefaultAppState() {
+            function getDefaultAppState() {
         const first = createCharacter();
         return {
           theme: "green",
+          // ВСТАВЛЕН ВАШ НОВЫЙ URL:
           cloudUrl: "https://script.google.com/macros/s/AKfycbydusN6xPqZGSGnovD0bjFILTtzOv0AHvezT-URttQJgHsLEP-iE8S6znNycRYlTnPDvw/exec",
           autoSync: true,
           activeId: first.id,
@@ -878,7 +879,7 @@
 
       let appState = loadAppState();
 
-      function loadAppState() {
+            function loadAppState() {
         let state = getDefaultAppState();
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -886,7 +887,9 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.roster) && parsed.roster.length > 0) {
               state = parsed;
-              if (!state.cloudUrl || state.cloudUrl === "https://script.google.com/macros/s/AKfycby6W3nKZxocoUgIBCq7lljxJJ9snHSHit2tRgEl92OhLz4WcyOgobOUg2J0tLFEjRguxg/exec" || state.cloudUrl === "https://script.google.com/macros/s/AKfycbztMhpYX_dJ_r3FAPoO0Y-UmYQx3iRjXwTHNwrbubTfhDG2l5tvKrmD0QkXV_wTEGBF-g/exec" || state.cloudUrl === "https://script.google.com/macros/s/AKfycbyAye4hJsLibitUqlPAyeRhS66Cn7nAGQ1DKDx960f3YzPI7pNDP-b7-NvD2vEuKGowhw/exec") {
+              // Проверяем, пустой ли URL или остался ли там старый адрес
+              if (!state.cloudUrl || state.cloudUrl === "https://script.google.com/macros/s/AKfycbxtzwfnoS_rzegkVG5Dy1M6A_xbKoacdgudmbz_Xe2BqzZUOvDtu2wodF39dBvFGdG36A/exec") {
+                // ВСТАВЛЕН ВАШ НОВЫЙ URL:
                 state.cloudUrl = "https://script.google.com/macros/s/AKfycbydusN6xPqZGSGnovD0bjFILTtzOv0AHvezT-URttQJgHsLEP-iE8S6znNycRYlTnPDvw/exec";
                 state.autoSync = true;
               }
@@ -1777,9 +1780,6 @@
           };
           const res = await fetch(url, {
             method: "POST",
-            mode: "cors",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
           const data = await res.json();
@@ -1790,8 +1790,8 @@
             throw new Error((data && data.error) || "Ошибка ответа");
           }
         } catch (err) {
-          setCloudStatus("ОБЛАКО: ОШИБКА", false, true);
-          if (!silent) showToast("Ошибка облака: " + (err && err.message ? err.message : "сеть/CORS"));
+          setCloudStatus("ОБЛАКО: ОШИБКА СЕТИ", false, true);
+          if (!silent) showToast("Ошибка сохранения в облако");
         }
       }
 
@@ -1801,9 +1801,6 @@
         try {
           await fetch(url, {
             method: "POST",
-            mode: "cors",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               action: "logRoll",
               charId: charObj.id,
