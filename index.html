@@ -935,6 +935,14 @@
       }
 
       let appState = loadAppState();
+      const dirtyIds = new Set();
+
+      function markDirty(id) {
+        if (id) dirtyIds.add(id);
+      }
+      function clearDirty(id) {
+        if (id) dirtyIds.delete(id);
+      }
 
       function loadAppState() {
         let state = getDefaultAppState();
@@ -994,6 +1002,7 @@
         if (!Array.isArray(charObj.auditLog)) charObj.auditLog = [];
         charObj.auditLog.unshift({ time: nowTime(), msg });
         if (charObj.auditLog.length > 60) charObj.auditLog.pop();
+        if (charObj && charObj.id) markDirty(charObj.id);
       }
 
       function saveAppState() {
@@ -1356,6 +1365,15 @@
           `;
         }).join("");
 
+        const saveBtn = document.getElementById("btn-cloud-save");
+        if (dirtyIds.has(state.id)) {
+          saveBtn.textContent = "☁ СОХРАНИТЬ В ОБЛАКО *";
+          saveBtn.classList.add("blink-alert");
+        } else {
+          saveBtn.textContent = "☁ СОХРАНИТЬ В ОБЛАКО";
+          saveBtn.classList.remove("blink-alert");
+        }
+
         saveAppState();
       }
 
@@ -1378,6 +1396,7 @@
 
       document.getElementById("btn-char-new").addEventListener("click", () => {
         const c = createCharacter({ name: "Новый персонаж #" + (appState.roster.length + 1) });
+        markDirty(c.id);
         appState.roster.push(c);
         appState.activeId = c.id;
         render();
@@ -1507,6 +1526,7 @@
       document.getElementById("inp-notes").addEventListener("change", e => {
         const c = activeChar();
         c.notes = e.target.value;
+        markDirty(c.id);
         saveAppState();
       });
 
@@ -1917,6 +1937,8 @@
           });
           const data = await res.json();
           if (data && data.ok) {
+            clearDirty(c.id);
+            render();
             setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
             if (!silent) showToast(`Сохранено в облако: ${c.name}`);
           } else {
@@ -1962,15 +1984,41 @@
           const res = await fetch(`${url}${sep}action=list&_t=${Date.now()}`);
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.characters)) {
-            if (data.characters.length > 0) {
-              const curId = appState.activeId;
-              appState.roster = data.characters;
+            const curId = appState.activeId;
+            const localById = new Map(appState.roster.map(x => [x.id, x]));
+            const cloudIds = new Set(data.characters.map(x => x.id));
+
+            // Сохраняем несохранённые локальные правки и новых ещё не отправленных персонажей
+            const merged = data.characters.map(cloudChar => {
+              if (dirtyIds.has(cloudChar.id) && localById.has(cloudChar.id)) {
+                return localById.get(cloudChar.id);
+              }
+              return cloudChar;
+            });
+
+            // Добавляем локальных новых персонажей, которых ещё нет в облаке
+            appState.roster.forEach(localChar => {
+              if (!cloudIds.has(localChar.id) && dirtyIds.has(localChar.id)) {
+                merged.push(localChar);
+              }
+            });
+
+            if (merged.length > 0) {
+              appState.roster = merged;
               if (appState.roster.some(x => x.id === curId)) {
                 appState.activeId = curId;
               } else {
                 appState.activeId = appState.roster[0].id;
               }
-              render();
+
+              // Если пользователь прямо сейчас печатает в поле — не сбрасываем фокус перерисовкой
+              const tag = document.activeElement && document.activeElement.tagName;
+              const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+              if (!(silent && isTyping)) {
+                render();
+              } else {
+                saveAppState();
+              }
             }
             setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
             if (!silent) showToast(`Загружено анкет из облака: ${data.characters.length}`);
