@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.T.A.B.L.E. PIP-BUCK 3000 — Лист персонажа и ГМ-терминал</title>
+  <script src="./config.js"></script>
+  <style id="offline-utils">
+    /* Reset & Preflight */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; }
+    h1, h2, p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; background: transparent; }
+    table { border-collapse: collapse; }
+
+    /* Layout & Spacing */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-3 { margin-top: 0.75rem; }
+
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+
+    /* Sizing */
+    .w-7 { width: 1.75rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-20 { width: 5rem; }
+    .w-24 { width: 6rem; }
+    .w-28 { width: 7rem; }
+    .w-36 { width: 9rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[130px\] { min-width: 130px; }
+    .min-w-\[140px\] { min-width: 140px; }
+    .min-w-\[150px\] { min-width: 150px; }
+    .min-w-\[160px\] { min-width: 160px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .max-h-60 { max-height: 15rem; }
+    .max-h-72 { max-height: 18rem; }
+    .max-h-80 { max-height: 20rem; }
+
+    /* Typography & Colors */
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-bold { font-weight: 700; }
+    .font-normal { font-weight: 400; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .opacity-60 { opacity: 0.6; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-90 { opacity: 0.9; }
+
+    .text-\[var\(--danger\)\] { color: var(--danger); }
+    .bg-\[var\(--primary-faint\)\] { background-color: var(--primary-faint); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    /* Borders & Overflow */
+    .border-b { border-bottom-width: 1px; }
+    .border-b-2 { border-bottom-width: 2px; }
+    .border-collapse { border-collapse: collapse; }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--primary-dim\)\] { border-color: var(--primary-dim); }
+    .border-\[var\(--danger\)\] { border-color: var(--danger); }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* Positioning */
+    .fixed { position: fixed; }
+    .bottom-4 { bottom: 1rem; }
+    .right-4 { right: 1rem; }
+    .z-40 { z-index: 40; }
+
+    /* Responsive Breakpoints */
+    .flex-col { flex-direction: column; }
+    .justify-center { justify-content: center; }
+    .inset-0 { inset: 0; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-xl { max-width: 36rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .max-h-52 { max-height: 13rem; }
+    .max-h-\[110px\] { max-height: 110px; }
+    .leading-tight { line-height: 1.25; }
+    .ml-1 { margin-left: 0.25rem; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .grid > * { min-width: 0; }
+
+    @media (min-width: 640px) {
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-nowrap { flex-wrap: nowrap; }
+      .sm\:items-start { align-items: flex-start; }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-12 { grid-column: span 12 / span 12; }
+    }
+  </style>
+  <style>
+    :root {
+      --bg: #050d06;
+      --panel: #08150a;
+      --panel-alt: #0c1e0f;
+      --primary: #1aff80;
+      --primary-dim: #0f9b4d;
+      --primary-faint: rgba(26, 255, 128, 0.12);
+      --primary-glow: rgba(26, 255, 128, 0.35);
+      --danger: #ff4d4d;
+      --warn: #ffcc00;
+      --text: #b8ffd6;
+    }
+
+    body.theme-amber {
+      --bg: #0d0802;
+      --panel: #160e04;
+      --panel-alt: #211506;
+      --primary: #ffb000;
+      --primary-dim: #a87300;
+      --primary-faint: rgba(255, 176, 0, 0.13);
+      --primary-glow: rgba(255, 176, 0, 0.35);
+      --danger: #ff5252;
+      --warn: #ffe066;
+      --text: #ffe5b4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--primary);
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", Menlo, Monaco, Consolas, monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .crt-glow { text-shadow: 0 0 8px var(--primary-glow); }
+
+    .pip-box {
+      background: var(--panel);
+      border: 1.5px solid var(--primary-dim);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.6), inset 0 0 14px var(--primary-faint);
+      border-radius: 6px;
+    }
+
+    .pip-subbox {
+      background: var(--panel-alt);
+      border: 1px solid var(--primary-dim);
+      border-radius: 4px;
+    }
+
+    .pip-btn {
+      background: var(--primary-faint);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    .pip-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--bg);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .pip-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .pip-btn-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(255, 77, 77, 0.1);
+    }
+
+    .pip-btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #0b0b0b;
+      box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+    }
+
+    .pip-input, .pip-select, .pip-textarea {
+      background: #030804;
+      color: var(--text);
+      border: 1px solid var(--primary-dim);
+      border-radius: 4px;
+      padding: 0.35rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .pip-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 2rem;
+      cursor: pointer;
+      background-color: #040d05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231aff80'%3E%3Cpath d='M5 7l5 6 5-6H5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 0.9rem;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .pip-select:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: #08180a;
+    }
+
+    .pip-select option,
+    .pip-select optgroup {
+      background-color: #051006;
+      color: #b8ffd6;
+      font-family: inherit;
+    }
+
+    .pip-select option:checked {
+      background-color: #0f9b4d;
+      color: #030804;
+      font-weight: 700;
+    }
+
+    body.theme-amber .pip-input,
+    body.theme-amber .pip-select,
+    body.theme-amber .pip-textarea {
+      background: #0a0601;
+    }
+
+    body.theme-amber .pip-select {
+      background-color: #120b03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23ffb000'%3E%3Cpath d='M5 7l5 6 5-6H5z'/%3E%3C/svg%3E");
+    }
+
+    body.theme-amber .pip-select:hover:not(:disabled) {
+      background-color: #1e1204;
+    }
+
+    body.theme-amber .pip-select option,
+    body.theme-amber .pip-select optgroup {
+      background-color: #140c03;
+      color: #ffe5b4;
+    }
+
+    body.theme-amber .pip-select option:checked {
+      background-color: #a87300;
+      color: #0d0802;
+    }
+
+    .pip-input:focus, .pip-select:focus, .pip-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px var(--primary-glow);
+    }
+
+    .tab-btn {
+      padding: 0.48rem 0.75rem;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--primary-dim);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--primary); }
+
+    .tab-btn.active {
+      color: var(--bg);
+      background: var(--primary);
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .tab-btn.tab-error {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: rgba(255, 77, 77, 0.14);
+      box-shadow: 0 0 10px rgba(255, 77, 77, 0.35);
+    }
+    .tab-btn.tab-error:hover {
+      color: #ff8080;
+    }
+    .tab-btn.tab-error.active {
+      color: #0b0b0b;
+      background: var(--danger);
+      box-shadow: 0 0 14px rgba(255, 77, 77, 0.65);
+    }
+
+    .tab-btn.tab-warn {
+      color: #ffb000;
+      border-color: #ffb000;
+      background: rgba(255, 176, 0, 0.14);
+      box-shadow: 0 0 10px rgba(255, 176, 0, 0.35);
+    }
+    .tab-btn.tab-warn:hover {
+      color: #ffd166;
+    }
+    .tab-btn.tab-warn.active {
+      color: #0b0b0b;
+      background: #ffb000;
+      box-shadow: 0 0 14px rgba(255, 176, 0, 0.65);
+    }
+
+    body.theme-amber .tab-btn.tab-warn {
+      color: #ff7300;
+      border-color: #ff7300;
+      background: rgba(255, 115, 0, 0.18);
+      box-shadow: 0 0 10px rgba(255, 115, 0, 0.45);
+    }
+    body.theme-amber .tab-btn.tab-warn:hover {
+      color: #ff944d;
+    }
+    body.theme-amber .tab-btn.tab-warn.active {
+      color: #0b0b0b;
+      background: #ff7300;
+      box-shadow: 0 0 14px rgba(255, 115, 0, 0.7);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--primary-dim);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary-glow);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.danger { background: var(--danger); box-shadow: 0 0 8px rgba(255, 77, 77, 0.6); }
+    .progress-fill.warn { background: var(--warn); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--primary-dim);
+      background: var(--primary-faint);
+    }
+
+    .badge-danger { border-color: var(--danger); color: var(--danger); background: rgba(255, 77, 77, 0.14); }
+    .badge-warn { border-color: var(--warn); color: var(--warn); background: rgba(255, 204, 0, 0.12); }
+
+    @keyframes pulse-alert {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .blink-alert { animation: pulse-alert 1.2s infinite; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-dim); border-radius: 3px; }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+  <!-- Modal: Админ / Создатель код допуска -->
+  <div id="auth-modal" class="fixed inset-0 z-40 hidden flex items-center justify-center p-4" style="background: rgba(0,0,0,0.78);">
+    <div class="max-w-md w-full pip-box p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-2">
+        <h2 class="text-base font-bold crt-glow">АВТОРИЗАЦИЯ АДМИНА / СОЗДАТЕЛЯ</h2>
+        <button id="btn-auth-modal-close" class="pip-btn pip-btn-danger text-xs" type="button">×</button>
+      </div>
+      <p class="text-xs opacity-80">Введите код допуска Ур. 1 (Админ/ГМ) или Ур. 2 (Создатель) для полного чтения и редактирования всех анкет в БД.</p>
+      <form id="form-auth-login" class="space-y-3 text-xs">
+        <div class="flex gap-1.5">
+          <input id="auth-code-input" class="pip-input flex-1" type="password" placeholder="Код допуска (Ур. 1 или Ур. 2)" autocomplete="off" required />
+          <button id="btn-auth-toggle-vis" class="pip-btn" type="button">👁</button>
+        </div>
+        <div id="auth-error" class="hidden text-[var(--danger)] font-bold"></div>
+        <button class="pip-btn w-full py-2" type="submit">АКТИВИРОВАТЬ ДОПУСК</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Создание анкеты с личным кодом -->
+  <div id="char-create-modal" class="fixed inset-0 z-40 hidden flex items-center justify-center p-4" style="background: rgba(0,0,0,0.78);">
+    <div class="max-w-md w-full pip-box p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-2">
+        <h2 class="text-base font-bold crt-glow">НОВАЯ АНКЕТА ПЕРСОНАЖА</h2>
+        <button id="btn-create-modal-close" class="pip-btn pip-btn-danger text-xs" type="button">×</button>
+      </div>
+      <p class="text-xs opacity-80">Придумайте код доступа для этой анкеты. Читать анкету смогут все, а редактировать и сохранять в БД — только тот, кто знает этот код (или Админ/Создатель).</p>
+      <form id="form-char-create" class="space-y-3 text-xs">
+        <label class="block">
+          <span class="opacity-75">Имя персонажа</span>
+          <input id="create-char-name" class="pip-input w-full mt-1" type="text" placeholder="Имя персонажа" required />
+        </label>
+        <label class="block">
+          <span class="opacity-75">Код доступа к редактированию</span>
+          <input id="create-char-code" class="pip-input w-full mt-1" type="text" placeholder="Придумайте пароль/код для анкеты" required />
+        </label>
+        <button class="pip-btn w-full py-2" type="submit">СОЗДАТЬ И РАЗБЛОКИРОВАТЬ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-root" class="max-w-6xl mx-auto space-y-3">
+    <!-- Top Terminal Header -->
+    <header class="pip-box p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--primary-dim)] pb-3">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3" />
+            <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3" />
+            <path d="M32 14 L38 28 L52 32 L38 36 L32 50 L26 36 L12 32 L26 28 Z" fill="currentColor" opacity="0.85" />
+          </svg>
+          <div>
+            <div class="text-xs tracking-widest opacity-75">S.T.A.B.L.E. // FALLOUT: EQUESTRIA OS v3.0</div>
+            <h1 class="text-lg sm:text-2xl font-bold crt-glow tracking-wide">PIP-BUCK 3000 — ЛИСТ И ГМ-АУДИТ</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="auth-role-badge" class="badge">ДОПУСК: УР. 0</span>
+          <button id="btn-auth-open" class="pip-btn" type="button">🔑 АДМИН-ДОПУСК</button>
+          <button id="btn-auth-logout" class="pip-btn pip-btn-danger hidden" type="button">СБРОСИТЬ ДОПУСК</button>
+          <button id="btn-share-link" class="pip-btn" type="button" title="Скопировать ссылку на лист для ГМа">🔗 ССЫЛКА ДЛЯ ГМ</button>
+          <button id="btn-theme" class="pip-btn" type="button">ЭКРАН: ЗЕЛЁНЫЙ</button>
+          <button id="btn-export" class="pip-btn" type="button">ЭКСПОРТ JSON</button>
+          <button id="btn-import-trigger" class="pip-btn" type="button">ИМПОРТ</button>
+          <input id="file-import" type="file" accept=".json" class="hidden" />
+          <button id="btn-reset" class="pip-btn pip-btn-danger" type="button">СБРОС</button>
+        </div>
+      </div>
+
+      <!-- Roster / Cloning Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-[var(--primary-dim)] text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold opacity-80">АКТИВНЫЙ ЛИСТ:</span>
+          <select id="char-select" class="pip-select min-w-[200px]"></select>
+          <button id="btn-char-new" class="pip-btn" type="button">+ НОВЫЙ</button>
+          <button id="btn-char-dup" class="pip-btn" type="button">⧉ ДУБЛИРОВАТЬ</button>
+          <button id="btn-char-del" class="pip-btn pip-btn-danger" type="button">УДАЛИТЬ</button>
+        </div>
+        <div id="gm-quick-badge" class="badge">ГМ-ПРОВЕРКА: ОК</div>
+      </div>
+
+      <!-- Cloud Sync Bar (URL защищён в config.js) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-[var(--primary-dim)] text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[200px]">
+          <span class="font-bold opacity-80 shrink-0">☁ ОБЛАЧНАЯ БАЗА:</span>
+          <button id="btn-cloud-ping" class="pip-btn" type="button">● ПИНГ</button>
+          <button id="btn-cloud-save" class="pip-btn" type="button">☁ СОХРАНИТЬ В ОБЛАКО</button>
+          <button id="btn-cloud-load" class="pip-btn" type="button">⟳ ОБНОВИТЬ ИЗ ОБЛАКА</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="chk-auto-sync" type="checkbox" class="accent-[var(--primary)]" />
+            <span>Авто-синк (10с)</span>
+          </label>
+          <span id="cloud-status-badge" class="badge badge-warn">ОБЛАКО: НЕ ПОДКЛЮЧЕНО</span>
+        </div>
+      </div>
+
+      <!-- Read-Only Lock Banner (когда чужая анкета открыта без кода) -->
+      <div id="readonly-banner" class="hidden mt-2.5 pip-subbox p-2.5 border-[var(--warn)] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="font-bold text-[var(--warn)]">🔒 РЕЖИМ ТОЛЬКО ЧТЕНИЕ: эта анкета защищена личным кодом доступа.</div>
+        <form id="form-unlock-char" class="flex flex-wrap items-center gap-1.5">
+          <input id="inp-unlock-char-code" class="pip-input w-44" type="password" placeholder="Код этой анкеты..." required />
+          <button class="pip-btn" type="submit">🔓 РАЗБЛОКИРОВАТЬ</button>
+        </form>
+      </div>
+
+      <!-- Quick Status Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-3 text-xs">
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">ПЕРСОНАЖ</div>
+          <div id="hdr-name" class="font-bold text-sm truncate crt-glow">—</div>
+          <div id="hdr-race" class="opacity-80 truncate">—</div>
+        </div>
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">УРОВЕНЬ / ОПЫТ</div>
+          <div class="font-bold text-sm crt-glow">УР. <span id="hdr-lvl">1</span> (<span id="hdr-xp">0</span>/20)</div>
+          <div class="progress-track mt-1"><div id="bar-xp" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">ОЧКИ НАВЫКОВ (ОП)</div>
+          <div class="font-bold text-sm crt-glow"><span id="hdr-op-free">20</span> / <span id="hdr-op-total">20</span></div>
+          <div class="opacity-75">Потрачено: <span id="hdr-op-spent">0</span></div>
+        </div>
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">ЗДОРОВЬЕ (ХП)</div>
+          <div id="hdr-hp-text" class="font-bold text-sm crt-glow">40 / 40</div>
+          <div class="progress-track mt-1"><div id="bar-hp" class="progress-fill" style="width:100%"></div></div>
+        </div>
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">БРОНЯ (ПУ)</div>
+          <div id="hdr-pu-text" class="font-bold text-sm crt-glow">10 / 10</div>
+          <div class="progress-track mt-1"><div id="bar-pu" class="progress-fill" style="width:100%"></div></div>
+        </div>
+        <div class="pip-subbox p-2">
+          <div class="opacity-70">МАНА (ВЫН × 2)</div>
+          <div id="hdr-mana-text" class="font-bold text-sm crt-glow">10 / 10</div>
+          <div class="progress-track mt-1"><div id="bar-mana" class="progress-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <!-- Critical Status Alerts -->
+      <div id="status-alerts" class="hidden mt-3 flex flex-wrap gap-2"></div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex overflow-x-auto border-b-2 border-[var(--primary)] gap-1 px-1" aria-label="Разделы терминала">
+      <button class="tab-btn active" data-tab="stat" type="button">[1] СТАТ И ПРОФИЛЬ</button>
+      <button class="tab-btn" data-tab="skills" type="button">[2] СПОСОБНОСТИ</button>
+      <button class="tab-btn" data-tab="combat" type="button">[3] БОЙ, БРОНЯ И МАГИЯ</button>
+      <button class="tab-btn" data-tab="craft" type="button">[4] СНАРЯЖЕНИЕ И КРАФТ</button>
+      <button class="tab-btn" data-tab="dice" type="button">[5] БРОСКИ 1d100</button>
+      <button class="tab-btn" data-tab="gm" type="button">[6] ГМ-ПАНЕЛЬ И АУДИТ</button>
+      <button class="tab-btn hidden" data-tab="access" type="button">[7] ДОСТУП И ПАРОЛЬ</button>
+    </nav>
+
+    <!-- TAB 1: STAT & PROFILE -->
+    <section id="tab-stat" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="pip-box p-4 lg:col-span-5 space-y-3">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">ДОСЬЕ ЖИТЕЛЯ ПУСТОШИ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <label class="block">
+            <span class="text-xs opacity-75">Имя персонажа</span>
+            <input id="inp-name" class="pip-input w-full mt-1" type="text" placeholder="Имя" />
+          </label>
+          <label class="block">
+            <span class="text-xs opacity-75">Раса</span>
+            <select id="inp-race" class="pip-select w-full mt-1">
+              <option value="Единорог">Единорог (каст + Телекинез)</option>
+              <option value="Кирин">Кирин (каст + Телекинез)</option>
+              <option value="Аликорн">Аликорн (каст + Телекинез)</option>
+              <option value="Земнопони">Земнопони (пассивная магия)</option>
+              <option value="Пегас">Пегас (пассивная магия)</option>
+              <option value="Зебра">Зебра (пассивная магия / алхимия)</option>
+              <option value="Грифон">Грифон (без магии)</option>
+              <option value="Гуль (Пони-гуль)">Гуль (Пони-гуль)</option>
+              <option value="Другая">Другая раса</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-xs opacity-75">Крышки</span>
+            <input id="inp-caps" class="pip-input w-full mt-1" type="number" min="0" />
+          </label>
+          <label class="block">
+            <span class="text-xs opacity-75">Состояние / Болезни</span>
+            <input id="inp-condition" class="pip-input w-full mt-1" type="text" placeholder="Здоров" />
+          </label>
+          <div class="block sm:col-span-2">
+            <span class="text-xs opacity-75">Накинуть болезнь / зависимость из Таблицы 2 (сразу даёт дебаффы)</span>
+            <div class="flex gap-1.5 mt-1">
+              <select id="inp-disease-select" class="pip-select flex-1 min-w-0"></select>
+              <button id="btn-add-disease" class="pip-btn pip-btn-danger shrink-0" type="button">+ БОЛЕЗНЬ</button>
+            </div>
+            <div id="profile-diseases-list" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Full Manual & Quick Level/XP/OP controls -->
+        <div class="pip-subbox p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">УРОВЕНЬ, ОПЫТ И БОНУС ОП</span>
+            <span class="badge">20 опыта = 1 ур. (+3 ОС)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="block">
+              <span class="opacity-75">Уровень</span>
+              <input id="inp-level" class="pip-input w-full mt-1 text-center" type="number" min="1" />
+            </label>
+            <label class="block">
+              <span class="opacity-75">Опыт (0–19)</span>
+              <input id="inp-xp" class="pip-input w-full mt-1 text-center" type="number" min="0" />
+            </label>
+            <label class="block">
+              <span class="opacity-75">Бонус ОП ГМа</span>
+              <input id="inp-bonus-op" class="pip-input w-full mt-1 text-center" type="number" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-add-xp-5" class="pip-btn" type="button">+5 ОПЫТА</button>
+            <button id="btn-add-xp-10" class="pip-btn" type="button">+10 ОПЫТА</button>
+            <button id="btn-add-xp-20" class="pip-btn" type="button">+20 ОПЫТА (УР+1)</button>
+            <button id="btn-lvl-down" class="pip-btn" type="button">-1 УР.</button>
+          </div>
+        </div>
+
+        <label class="block text-sm">
+          <span class="text-xs opacity-75">Заметки, кьютимарка и особенности анкеты</span>
+          <textarea id="inp-notes" rows="4" class="pip-textarea w-full mt-1" placeholder="Особые приметы, предыстория, квесты..."></textarea>
+        </label>
+      </div>
+
+      <div class="pip-box p-4 lg:col-span-7 space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+          <h2 class="text-base font-bold crt-glow">ТРАВМЫ</h2>
+          <span class="text-[11px] opacity-75">Жёлтый: некритичная · Красный: серьёзная</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-center sm:items-start">
+          <div class="pip-subbox p-2 flex flex-col items-center justify-center shrink-0" style="width: 136px;">
+            <div id="injury-silhouette-wrap" class="w-full flex items-center justify-center" style="height: 112px;"></div>
+            <div id="injury-silhouette-race" class="text-[10px] opacity-75 mt-1 text-center leading-tight">Силуэт: —</div>
+          </div>
+
+          <div class="flex-1 w-full min-w-0 space-y-2 text-xs">
+            <div>
+              <span class="opacity-75">Добавить травму (Таблица 2)</span>
+              <div class="flex flex-wrap sm:flex-nowrap gap-1.5 mt-1">
+                <select id="inp-injury-select" class="pip-select flex-1 min-w-0"></select>
+                <button id="btn-add-injury" class="pip-btn pip-btn-danger shrink-0" type="button">+ ТРАВМА</button>
+              </div>
+            </div>
+            <div id="profile-injuries-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pip-box p-4 lg:col-span-12 space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+          <h2 class="text-base font-bold crt-glow">ХАРАКТЕРИСТИКИ (S.P.E.C.I.A.L.)</h2>
+          <span class="text-xs opacity-90">Свободно: <strong id="special-free">5</strong> · Сумма: <strong id="special-sum">35</strong> / 40</span>
+        </div>
+        <div id="special-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div class="pip-subbox p-3 text-xs space-y-1.5">
+          <div class="font-bold opacity-90">ПРОИЗВОДНЫЕ ПОКАЗАТЕЛИ ПО МЕХАНИКАМ:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+            <div>Макс. ХП: <strong id="drv-hp" class="text-sm">30</strong></div>
+            <div>Запас маны (ВЫН × 2): <strong id="drv-mana" class="text-sm">10</strong></div>
+            <div>Доп. заклинания (⌊ИНТ / 3⌋): <strong id="drv-spells" class="text-sm">1</strong></div>
+            <div>Статус магии: <strong id="drv-magic-type" class="text-sm">Активный каст</strong></div>
+          </div>
+        </div>
+
+        <div id="racial-buffs-box" class="pip-subbox p-3 text-xs space-y-1">
+          <div class="font-bold opacity-90">РАСОВЫЕ БАФФЫ И ДЕБАФФЫ (УЧИТЫВАЮТСЯ В РАСЧЁТАХ И КУБАХ):</div>
+          <div id="racial-buffs-content" class="opacity-85 space-y-0.5 pt-0.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SKILLS -->
+    <section id="tab-skills" class="tab-panel hidden space-y-3">
+      <div class="pip-box p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--primary-dim)] pb-2">
+          <div>
+            <h2 class="text-base font-bold crt-glow">СПОСОБНОСТИ И НАВЫКИ (0–20 ОС)</h2>
+            <p class="text-xs opacity-75">1 очко способности (ОС) = +1 к кубам. Сложные навыки работают только при достижении порога (Мин. 5 / Мин. 10).</p>
+          </div>
+          <div class="text-sm font-bold">
+            Свободно ОП: <span id="skills-op-free" class="crt-glow text-base">20</span>
+          </div>
+        </div>
+
+        <div id="skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+
+        <form id="form-add-skill" class="pip-subbox p-3 flex flex-wrap items-end gap-2 text-xs">
+          <label class="flex-1 min-w-[200px]">
+            <span class="opacity-75">Выберите способность из списка</span>
+            <select id="new-skill-select" class="pip-select w-full mt-1">
+              <option value="Ближний бой|СИЛ|0">Ближний бой (СИЛ, мин. 0)</option>
+              <option value="Стрельба|ВОС|0">Стрельба (ВОС, мин. 0)</option>
+              <option value="Тяжёлое оружие|ВОС|0">Тяжёлое оружие (ВОС, мин. 0)</option>
+              <option value="Снайперское оружие|ВОС|0">Снайперское оружие (ВОС, мин. 0)</option>
+              <option value="Уворот / Защита|ЛОВ|0">Уворот / Защита (ЛОВ, мин. 0)</option>
+              <option value="Магия / Каст|ИНТ|0">Магия / Каст (ИНТ, мин. 0)</option>
+              <option value="Медик|ИНТ|5">Медик (ИНТ, мин. 5)</option>
+              <option value="Техник|ИНТ|5">Техник (ИНТ, мин. 5)</option>
+              <option value="Наука|ИНТ|10">Наука (ИНТ, мин. 10)</option>
+              <option value="Скрытность|ЛОВ|0">Скрытность (ЛОВ, мин. 0)</option>
+              <option value="Красноречие / Торговля|ХАР|0">Красноречие / Торговля (ХАР, мин. 0)</option>
+              <option value="Взлом|ЛОВ|0">Взлом (ЛОВ, мин. 0)</option>
+              <option value="Выживание|ВЫН|0">Выживание (ВЫН, мин. 0)</option>
+              <option value="__custom__">Другая способность (ввести вручную)...</option>
+            </select>
+          </label>
+          <label id="new-skill-custom-wrap" class="flex-1 min-w-[160px] hidden">
+            <span class="opacity-75">Своё название</span>
+            <input id="new-skill-name" class="pip-input w-full mt-1" type="text" placeholder="Название способности" />
+          </label>
+          <label class="w-36">
+            <span class="opacity-75">Связанная характ.</span>
+            <select id="new-skill-stat" class="pip-select w-full mt-1">
+              <option value="СИЛ">СИЛ</option>
+              <option value="ВОС">ВОС</option>
+              <option value="ВЫН">ВЫН</option>
+              <option value="ХАР">ХАР</option>
+              <option value="ИНТ">ИНТ</option>
+              <option value="ЛОВ">ЛОВ</option>
+              <option value="УДЧ">УДЧ</option>
+            </select>
+          </label>
+          <label class="w-24">
+            <span class="opacity-75">Мин. порог</span>
+            <input id="new-skill-min" class="pip-input w-full mt-1" type="number" min="0" max="20" value="0" />
+          </label>
+          <button class="pip-btn" type="submit">+ ДОБАВИТЬ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMBAT, ARMOR & MAGIC -->
+    <section id="tab-combat" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="pip-box p-4 lg:col-span-6 space-y-3">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">ЗДОРОВЬЕ И БРОНЯ (ПУ)</h2>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="pip-subbox p-2.5 space-y-1.5">
+            <div class="text-xs opacity-75" >ХП (Текущее / Макс)</div>
+            <div class="flex items-center gap-1.5">
+              <input id="inp-hp" class="pip-input w-20 text-center" type="number" min="0" />
+              <span class="text-xs opacity-75">/ <strong id="hp-max-lbl">30</strong></span>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <button id="btn-heal-5" class="pip-btn text-xs" type="button">+5 ХП</button>
+              <button id="btn-heal-full" class="pip-btn text-xs" type="button">ФУЛЛ ХП</button>
+            </div>
+          </div>
+
+          <div class="pip-subbox p-2.5 space-y-1.5">
+            <div class="text-xs opacity-75">Броня — Пулестойкость (ПУ)</div>
+            <div class="flex items-center gap-1.5">
+              <input id="inp-pu" class="pip-input w-20 text-center" type="number" min="0" />
+              <span>/</span>
+              <input id="inp-max-pu" class="pip-input w-20 text-center" type="number" min="0" />
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <button id="btn-repair-pu" class="pip-btn text-xs" type="button">ПОЧИНИТЬ ПУ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pip-subbox p-2.5 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="opacity-75 font-bold">НАДЕТАЯ БРОНЯ (ТАБЛИЦА 1):</span>
+          </div>
+          <select id="inp-armor-select" class="pip-select w-full"></select>
+          <div id="armor-desc-lbl" class="opacity-75 text-[11px]"></div>
+        </div>
+
+        <div class="pip-subbox p-3 space-y-2">
+          <div class="text-xs font-bold">СИМУЛЯТОР ПОЛУЧЕНИЯ УРОНА</div>
+          <p class="text-xs opacity-75">Если ПУ &gt; Ур — броня полностью защищает. При пробитии (ПУ &lt; Ур) остаток урона идёт в ХП, а ПУ брони снижается на 2.</p>
+          <div class="flex items-center gap-2">
+            <input id="inp-dmg" class="pip-input w-28" type="number" min="1" value="14" />
+            <button id="btn-apply-dmg" class="pip-btn pip-btn-danger" type="button">ПОЛУЧИТЬ УРОН</button>
+          </div>
+          <div id="dmg-log" class="text-xs opacity-90 pt-1"></div>
+        </div>
+
+        <div id="mortal-panel" class="pip-subbox p-3 border-[var(--danger)] hidden space-y-2">
+          <div class="flex items-center justify-between text-[var(--danger)] font-bold text-sm">
+            <span class="blink-alert">⚠ СМЕРТЕЛЬНОЕ СОСТОЯНИЕ (0 ХП)</span>
+            <span>Кругов до гибели: <span id="mortal-rounds">3</span></span>
+          </div>
+          <p class="text-xs opacity-85">Персонаж может отстреливаться со штрафом <strong>-10 к стрельбе</strong>. У союзников есть 3 круга на спасение.</p>
+          <div class="flex gap-2">
+            <button id="btn-mortal-tick" class="pip-btn pip-btn-danger text-xs" type="button">ПРОШЁЛ КРУГ (-1)</button>
+            <button id="btn-mortal-reset" class="pip-btn text-xs" type="button">СТАБИЛИЗИРОВАН</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pip-box p-4 lg:col-span-6 space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+          <h2 class="text-base font-bold crt-glow">МАГИЯ И МАНА</h2>
+          <span id="magic-race-badge" class="badge">Доступно</span>
+        </div>
+
+        <div class="pip-subbox p-3 space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <span>Текущая мана (макс. ВЫН × 2):</span>
+            <div class="flex items-center gap-2">
+              <input id="inp-mana" class="pip-input w-20 text-center" type="number" min="0" />
+              <span class="text-xs opacity-75">/ <span id="mana-max-lbl">10</span></span>
+              <button id="btn-mana-full" class="pip-btn text-xs" type="button">ВОССТ.</button>
+            </div>
+          </div>
+          <div id="burnout-banner" class="hidden text-xs text-[var(--danger)] font-bold flex items-center justify-between pt-1">
+            <span>⚠ ВЫГОРАНИЕ: мана обнулена из-за нехватки на каст!</span>
+            <button id="btn-clear-burnout" class="pip-btn text-xs" type="button">СНЯТЬ</button>
+          </div>
+        </div>
+
+        <div class="text-xs opacity-80 flex items-center justify-between">
+          <span>Стартовый навык: <strong>Телекинез</strong></span>
+          <span>Доп. заклинаний по ИНТ/3: <strong id="spells-used-lbl">0</strong> / <strong id="spells-max-lbl">1</strong></span>
+        </div>
+
+        <div id="spells-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+        <form id="form-add-spell" class="pip-subbox p-2.5 flex flex-wrap items-end gap-2 text-xs">
+          <label class="flex-1 min-w-[180px]">
+            <span class="opacity-75">Заклинание (из Таблицы 3)</span>
+            <select id="new-spell-select" class="pip-select w-full mt-1"></select>
+          </label>
+          <label id="new-spell-custom-wrap" class="flex-1 min-w-[140px] hidden">
+            <span class="opacity-75">Своё заклинание</span>
+            <input id="new-spell-name" class="pip-input w-full mt-1" type="text" placeholder="Название" />
+          </label>
+          <label class="w-20">
+            <span class="opacity-75">Мана</span>
+            <input id="new-spell-cost" class="pip-input w-full mt-1" type="number" min="1" value="4" />
+          </label>
+          <label class="w-20">
+            <span class="opacity-75">Уровень</span>
+            <input id="new-spell-lvl" class="pip-input w-full mt-1" type="number" min="1" value="1" />
+          </label>
+          <button class="pip-btn" type="submit">+ ЗАКЛИНАНИЕ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: EQUIPMENT & CRAFT -->
+    <section id="tab-craft" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="pip-box p-4 lg:col-span-6 space-y-3">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">ОРУЖИЕ И СНАРЯЖЕНИЕ</h2>
+        <div id="items-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        <form id="form-add-item" class="pip-subbox p-2.5 flex flex-wrap items-end gap-2 text-xs">
+          <label class="w-full">
+            <span class="opacity-75">Выбрать оружие, броню или препарат из Таблиц 1–2</span>
+            <select id="new-item-select" class="pip-select w-full mt-1"></select>
+          </label>
+          <label id="new-item-custom-wrap" class="flex-1 min-w-[150px] hidden">
+            <span class="opacity-75">Свой предмет</span>
+            <input id="new-item-name" class="pip-input w-full mt-1" type="text" placeholder="Название предмета" />
+          </label>
+          <label class="flex-1 min-w-[160px]">
+            <span class="opacity-75">Характеристики / Модификации</span>
+            <input id="new-item-desc" class="pip-input w-full mt-1" type="text" placeholder="Подтянутся автоматически" />
+          </label>
+          <button class="pip-btn" type="submit">+ ПРЕДМЕТ</button>
+        </form>
+      </div>
+
+      <div class="pip-box p-4 lg:col-span-6 space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+          <h2 class="text-base font-bold crt-glow">ВЕРСТАК И КРАФТ</h2>
+          <span class="text-xs opacity-75">Проверка 1d100 ≥ Порог</span>
+        </div>
+        <div id="craft-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        <div id="craft-log" class="pip-subbox p-2.5 text-xs hidden"></div>
+        <form id="form-add-craft" class="pip-subbox p-2.5 flex flex-wrap items-end gap-2 text-xs">
+          <label class="w-full">
+            <span class="opacity-75">Рецепт из Таблицы 1 (броня и оружие)</span>
+            <select id="new-craft-select" class="pip-select w-full mt-1"></select>
+          </label>
+          <label id="new-craft-custom-wrap" class="flex-1 min-w-[130px] hidden">
+            <span class="opacity-75">Свой рецепт</span>
+            <input id="new-craft-name" class="pip-input w-full mt-1" type="text" placeholder="Название рецепта" />
+          </label>
+          <label class="flex-1 min-w-[140px]">
+            <span class="opacity-75">Материалы</span>
+            <input id="new-craft-mats" class="pip-input w-full mt-1" type="text" placeholder="Подтянутся из таблицы" required />
+          </label>
+          <label class="w-20">
+            <span class="opacity-75">Порог</span>
+            <input id="new-craft-dc" class="pip-input w-full mt-1" type="number" min="1" max="150" value="40" />
+          </label>
+          <button class="pip-btn" type="submit">+ РЕЦЕПТ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: DICE ROLLER 1d100 -->
+    <section id="tab-dice" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="pip-box p-4 lg:col-span-7 space-y-3">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">ТЕРМИНАЛ БРОСКОВ (1d100 + МОДИФИКАТОРЫ)</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button class="pip-btn quick-roll" data-type="melee" type="button">⚔ БЛИЖНИЙ БОЙ</button>
+          <button class="pip-btn quick-roll" data-type="ranged" type="button">🎯 СТРЕЛЬБА</button>
+          <button class="pip-btn quick-roll" data-type="sniper" type="button">🔭 СНАЙПЕРСКОЕ</button>
+          <button class="pip-btn quick-roll" data-type="heavy" type="button">💥 ТЯЖЁЛОЕ</button>
+          <button class="pip-btn quick-roll" data-type="dodge" type="button">🛡 УВОРОТ</button>
+          <button class="pip-btn quick-roll" data-type="magic" type="button">✨ КАСТ МАГИИ</button>
+        </div>
+
+        <div class="pip-subbox p-3 space-y-2.5 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="block text-xs">
+              <span class="opacity-75">Проверка способности</span>
+              <select id="roll-skill-select" class="pip-select w-full mt-1"></select>
+            </label>
+            <label class="block text-xs">
+              <span class="opacity-75">Доп. модификатор ГМа (+/-)</span>
+              <input id="roll-extra-mod" class="pip-input w-full mt-1" type="number" value="0" />
+            </label>
+            <div class="flex flex-col justify-end gap-1.5 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="roll-aim-weapon" type="checkbox" class="accent-[var(--primary)]" />
+                <span>Прицельно в оружие (крит 90–100)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="roll-in-flight" type="checkbox" class="accent-[var(--primary)]" />
+                <span>В полёте (расовые баффы/штрафы)</span>
+              </label>
+            </div>
+          </div>
+          <button id="btn-custom-roll" class="pip-btn w-full py-2" type="button">ВЫПОЛНИТЬ /roll 1d100</button>
+        </div>
+
+        <div id="roll-result-box" class="pip-subbox p-4 text-center space-y-1">
+          <div class="text-xs opacity-75">ОЖИДАНИЕ КОМАНДЫ БРОСКА...</div>
+          <div id="roll-main-val" class="text-3xl font-bold crt-glow">—</div>
+          <div id="roll-breakdown" class="text-xs opacity-85"></div>
+        </div>
+      </div>
+
+      <div class="pip-box p-4 lg:col-span-5 space-y-2">
+        <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+          <h2 class="text-base font-bold crt-glow">ЖУРНАЛ БРОСКОВ</h2>
+          <button id="btn-clear-log" class="pip-btn text-xs" type="button">ОЧИСТИТЬ</button>
+        </div>
+        <div id="roll-history" class="space-y-1.5 max-h-80 overflow-y-auto text-xs">
+          <div class="opacity-60">Журнал пуст.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: GM PANEL & AUDIT -->
+    <section id="tab-gm" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Integrity Checks -->
+        <div class="pip-box p-4 lg:col-span-5 space-y-3">
+          <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">АВТОПРОВЕРКА ЧЕСТНОСТИ (АНТИ-ЧИТ)</h2>
+          <div id="gm-checks-list" class="space-y-2 text-xs"></div>
+          <div class="pip-subbox p-2.5 text-[11px] opacity-80">
+            Гейм-мастер может попросить игрока нажать <strong>«🔗 ССЫЛКА ДЛЯ ГМ»</strong> в шапке и прислать ссылку в чат — лист откроется со всеми статами, историей бросков и журналом правок.
+          </div>
+        </div>
+
+        <!-- Audit Log -->
+        <div class="pip-box p-4 lg:col-span-7 space-y-2">
+          <div class="flex items-center justify-between border-b border-[var(--primary-dim)] pb-1">
+            <h2 class="text-base font-bold crt-glow">АУДИТ-ЛОГ ИЗМЕНЕНИЙ ПЕРСОНАЖА</h2>
+            <span class="text-xs opacity-75">Фиксируется время каждой правки</span>
+          </div>
+          <div id="gm-audit-log" class="space-y-1.5 max-h-72 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Live Scene Trackers: Effects, Injuries & Addictions -->
+      <div class="pip-box p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--primary-dim)] pb-1.5">
+          <div>
+            <h2 class="text-base font-bold crt-glow">ЖИВЫЕ ТРЕКЕРЫ СЦЕНЫ: ЭФФЕКТЫ, ТРАВМЫ И ЗАВИСИМОСТИ</h2>
+            <p class="text-[11px] opacity-75">Привязываются к активному персонажу (<strong id="gm-scene-char-name">—</strong>) и отображаются в статус-баре.</p>
+          </div>
+          <button id="btn-gm-tick-round" class="pip-btn" type="button">⏱ ПРОШЁЛ 1 КРУГ СЦЕНЫ (ВСЕМ)</button>
+        </div>
+
+        <form id="form-gm-add-effect" class="pip-subbox p-3 flex flex-wrap items-end gap-2 text-xs">
+          <label class="min-w-[160px] flex-1">
+            <span class="opacity-75">Быстрый пресет (Таблица 2)</span>
+            <select id="gm-effect-preset" class="pip-select w-full mt-1">
+              <option value="">— Выбрать пресет или ввести ниже —</option>
+              <option value="Травма|Лёгкое ранение|Штраф -3 к атаке/увороту|3">Травма: Лёгкое ранение (-3, 3 круга)</option>
+              <option value="Травма|Перелом конечности|Штраф -10 к ЛОВ/бегу/ближнему|0">Травма: Перелом конечности (-10, до лечения)</option>
+              <option value="Травма|Кровотечение|-3 ХП каждый круг|4">Травма: Кровотечение (-3 ХП/круг, 4 круга)</option>
+              <option value="Травма|Сотрясение мозга|Штраф -10 к ИНТ/ВОС|3">Травма: Сотрясение мозга (-10, 3 круга)</option>
+              <option value="Зависимость|Зависимость — Стадия 1 (Тяга)|Лёгкий дискомфорт, -2 без дозы|0">Зависимость: Стадия 1 — Тяга (-2)</option>
+              <option value="Зависимость|Зависимость — Стадия 2 (Ломка)|Штраф -5 ко всем броскам, -1 ХАР|0">Зависимость: Стадия 2 — Ломка (-5)</option>
+              <option value="Зависимость|Зависимость — Стадия 3 (Тяжёлая)|Штраф -10 ко всем броскам, -2 ВЫН|0">Зависимость: Стадия 3 — Тяжёлая (-10)</option>
+              <option value="Зависимость|Передозировка / Хим-некроз|-5 ХП/круг, обморок при провале ВЫН|3">Зависимость: Передозировка / Хим-некроз</option>
+              <option value="Болезнь / ЗППП|Лучевая болезнь (средняя)|-1 ВЫН, -5 к стойкости|0">Болезнь: Лучевая болезнь</option>
+              <option value="Болезнь / ЗППП|Пустошная зараза (ЗППП)|-5 к ХАР и ВЫН до курса антибиотиков|0">Болезнь: Пустошная зараза (ЗППП)</option>
+              <option value="Бафф / Эффект|Раш / Боевой стимулятор|+5 к атаке и инициативе|3">Бафф: Боевой стимулятор (+5, 3 круга)</option>
+              <option value="Бафф / Эффект|Энергощит|+6 ПУ к броне|2">Бафф: Энергощит (+6 ПУ, 2 круга)</option>
+            </select>
+          </label>
+          <label class="w-36">
+            <span class="opacity-75">Категория</span>
+            <select id="gm-effect-cat" class="pip-select w-full mt-1">
+              <option value="Травма">Травма</option>
+              <option value="Зависимость">Зависимость</option>
+              <option value="Болезнь / ЗППП">Болезнь / ЗППП</option>
+              <option value="Бафф / Эффект">Бафф / Эффект</option>
+            </select>
+          </label>
+          <label class="min-w-[160px] flex-1">
+            <span class="opacity-75">Название эффекта</span>
+            <input id="gm-effect-name" class="pip-input w-full mt-1" type="text" placeholder="Например: Ломка от Бафф-аута" required />
+          </label>
+          <label class="min-w-[160px] flex-1">
+            <span class="opacity-75">Механика / Штраф</span>
+            <input id="gm-effect-note" class="pip-input w-full mt-1" type="text" placeholder="Например: -5 к кубам" />
+          </label>
+          <label class="w-24">
+            <span class="opacity-75">Круги (0=∞)</span>
+            <input id="gm-effect-rounds" class="pip-input w-full mt-1 text-center" type="number" min="0" value="0" />
+          </label>
+          <button class="pip-btn" type="submit">+ В СЦЕНУ</button>
+        </form>
+
+        <div id="gm-scene-effects-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs"></div>
+      </div>
+
+      <!-- Extended Roll Log -->
+      <div class="pip-box p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--primary-dim)] pb-1.5">
+          <h2 class="text-base font-bold crt-glow">РАСШИРЕННЫЙ ЛОГ БРОСКОВ ОТРЯДА</h2>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="gm-roll-filter-char" class="pip-select"></select>
+            <select id="gm-roll-filter-type" class="pip-select">
+              <option value="all">Все броски</option>
+              <option value="crit">Криты / 90+</option>
+              <option value="fail">Провалы (&lt;30)</option>
+              <option value="magic">Магия / Каст</option>
+              <option value="combat">Бой / Стрельба / Уворот</option>
+            </select>
+            <input id="gm-roll-search" class="pip-input w-40" type="text" placeholder="Поиск в логе..." />
+          </div>
+        </div>
+        <div id="gm-extended-rolls" class="space-y-1.5 max-h-72 overflow-y-auto text-xs"></div>
+      </div>
+
+      <!-- Party Overview Table -->
+      <div class="pip-box p-4 space-y-2">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">СВОДНАЯ ТАБЛИЦА ОТРЯДА (ВСЕ ЛИСТЫ)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--primary-dim)] opacity-80">
+                <th class="py-1.5 px-2">Имя</th>
+                <th class="py-1.5 px-2">Раса</th>
+                <th class="py-1.5 px-2">Ур.</th>
+                <th class="py-1.5 px-2">ХП</th>
+                <th class="py-1.5 px-2">ПУ</th>
+                <th class="py-1.5 px-2">Мана</th>
+                <th class="py-1.5 px-2">ОП (Потрачено/Всего)</th>
+                <th class="py-1.5 px-2">Эффекты</th>
+                <th class="py-1.5 px-2">Проверка</th>
+                <th class="py-1.5 px-2">Действие</th>
+              </tr>
+            </thead>
+            <tbody id="gm-roster-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Creator Only Panel (Level 2) -->
+      <div id="gm-creator-panel" class="pip-box p-4 space-y-2 hidden">
+        <h2 class="text-base font-bold border-b border-[var(--primary-dim)] pb-1 crt-glow">УПРАВЛЕНИЕ ДОСТУПОМ (УРОВЕНЬ 2 — СОЗДАТЕЛЬ)</h2>
+        <p class="text-xs opacity-80">Коды допуска и адрес облачной базы (GAS_URL) задаются в защищённом файле <code>config.js</code> на сервере.</p>
+        <div id="gm-creator-codes-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ACCESS & PASSWORD (Появляется при наличии доступа к редактированию анкеты) -->
+    <section id="tab-access" class="tab-panel hidden space-y-3">
+      <div class="pip-box p-4 space-y-3 max-w-xl">
+        <div class="border-b border-[var(--primary-dim)] pb-1.5">
+          <h2 class="text-base font-bold crt-glow">ДОСТУП И СМЕНА ПАРОЛЯ АНКЕТЫ</h2>
+          <p class="text-xs opacity-75">Персонаж: <strong id="access-char-name">—</strong></p>
+        </div>
+
+        <div class="pip-subbox p-3 text-xs space-y-1">
+          <div>Статус защиты: <strong id="access-code-status">—</strong></div>
+          <div class="opacity-75">Текущий пароль никогда не отображается и хранится только в виде одностороннего хэша.</div>
+        </div>
+
+        <form id="form-change-char-code" class="pip-subbox p-3 space-y-2.5 text-xs">
+          <div class="font-bold opacity-90">УСТАНОВИТЬ / СМЕНИТЬ КОД ДОСТУПА АНКЕТЫ</div>
+          <label class="block">
+            <span class="opacity-75">Новый пароль / код доступа</span>
+            <input id="inp-char-edit-code" class="pip-input w-full mt-1" type="password" placeholder="Введите новый код доступа" autocomplete="new-password" required />
+          </label>
+          <label class="block">
+            <span class="opacity-75">Повторите новый код</span>
+            <input id="inp-char-edit-code-confirm" class="pip-input w-full mt-1" type="password" placeholder="Повторите код для подтверждения" autocomplete="new-password" required />
+          </label>
+          <button class="pip-btn w-full py-2" type="submit">СОХРАНИТЬ НОВЫЙ ПАРОЛЬ</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-4 right-4 pip-box px-4 py-2 text-xs font-bold hidden z-40"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "stable_foe_roster_v3";
+      const AUTH_SESSION_KEY = "stable_auth_code_v1";
+
+      const SKILL_DESCRIPTIONS = {
+        "Ближний бой": "Атаки копытами, холодным оружием и отбор оружия",
+        "Стрельба": "Пистолеты, карабины, дробовики и метательное оружие",
+        "Тяжёлое оружие": "Пулемёты, гранатомёты, гатлинг-лазеры",
+        "Снайперское оружие": "Прицельная стрельба на сверхдальние дистанции",
+        "Уворот / Защита": "Уклонение от вражеских атак в бою",
+        "Магия / Каст": "Успешность сотворения заклинаний и телекинеза",
+        "Медик": "Работает с 5 ОС; лечение травм, болезней и крафт лекарств",
+        "Техник": "Работает с 5 ОС; ремонт брони, модификации и крафт оружия",
+        "Наука": "Работает с 10 ОС; сложная электроника, химия и создание бомб",
+        "Скрытность": "Тихое перемещение, засады и уход от погони",
+        "Красноречие / Торговля": "Убеждение НПС, скидки у торговцев"
+      };
+
+      const SPELL_CATALOG = [
+        { name: "Телекинез", cost: 2, desc: "Поднятие и удержание предметов; попытка обезоружить врага" },
+        { name: "Магический разряд", cost: 4, desc: "Наносит 14 урона на средней дистанции (+4 урона за ур.)" },
+        { name: "Энергощит", cost: 5, desc: "Временное поле +6 ПУ на 2 круга (+3 ПУ и +1 круг за ур.)" },
+        { name: "Исцеляющая вспышка", cost: 6, desc: "Восстанавливает +10 ХП союзнику или себе (+5 ХП за ур.)" },
+        { name: "Огненный импульс", cost: 6, desc: "Урон 16 по небольшой области, шанс поджога" },
+        { name: "Световая завеса", cost: 3, desc: "Ослепление врагов (-10 к атаке на 1 круг)" }
+      ];
+
+      const DISEASE_CATALOG = [
+        { name: "Лучевая болезнь (Радиация)", note: "-2 ВЫН; -5 макс. ХП за стадию", excludedRaces: ["Гуль (Пони-гуль)"], mods: { end: -2, maxHp: -5 } },
+        { name: "Гниль Пустоши (Инфекция)", note: "-10 к броскам; -2 ХП каждый ход без перевязки", mods: { allRolls: -10 } },
+        { name: "Кровавый кашель", note: "-1 ВЫН; -2 маны к максимуму; шум при скрытности", mods: { end: -1, maxMana: -2 } },
+        { name: "Магическое истощение (Откат)", note: "Мана не восстанавливается сама; -10 к касту", allowedRaces: ["Единорог", "Кирин", "Аликорн"], mods: { magicRoll: -10 } },
+        { name: "Зависимость от препаратов", note: "-1 ко всем броскам без новой дозы", mods: { allRolls: -1 } },
+        { name: "Отравление ядом", note: "-3 ХП каждый ход; -1 ЛОВ и -1 ВЫН до снятия", mods: { agi: -1, end: -1 } },
+        { name: "Пищевое отравление", note: "-2 ВЫН; -10 к выносливости; рвота и слабость", mods: { end: -2 } },
+        { name: "Тяжёлое обезвоживание", note: "-2 ВЫН; -1 ИНТ; штраф -10 ко всем физическим броскам", mods: { end: -2, int: -1, allRolls: -10 } },
+        { name: "Пневмония / Лёгочная гниль", note: "-2 ВЫН; неспособность к спринту и долгому полёту", mods: { end: -2 } },
+        { name: "Магический ожог / Перегрузка", note: "-15 к касту; боль при телекинезе (-2 ХП за каст)", allowedRaces: ["Единорог", "Кирин", "Аликорн"], mods: { magicRoll: -15 } },
+        { name: "Посттравматический срыв (ПТСР)", note: "Потеря 10-20 Composure; паника при взрывах (-10 к действиям)", mods: { allRolls: -10 } },
+        { name: "Копытная гниль", note: "-1 ЛОВ; боль при беге (-5 к увороту)", excludedRaces: ["Грифон"], mods: { agi: -1, dodgeRoll: -5 } },
+        { name: "Зависимость — Стадия 1 (Тяга)", note: "-1 ЛОВ; -5 к стрельбе, скрытности, Медику/Технику", mods: { agi: -1, rangedRoll: -5, stealthRoll: -5 } },
+        { name: "Зависимость — Стадия 2 (Ломка)", note: "-2 ВЫН, -2 ЛОВ, -1 ИНТ, -2 ХАР; -15 к броскам; -5 макс. ХП", mods: { end: -2, agi: -2, int: -1, cha: -2, allRolls: -15, maxHp: -5 } },
+        { name: "Зависимость — Стадия 3 (Распад)", note: "-2 СИЛ, -2 ВЫН, -2 ИНТ, -3 ХАР; -10 макс. ХП; -4 маны", mods: { str: -2, end: -2, int: -2, cha: -3, maxHp: -10, maxMana: -4 } },
+        { name: "Передозировка / Токсический шок", note: "-15 ХП сразу, судороги; -4 ХП каждый ход без помощи", mods: { immediateHp: -15 } },
+        { name: "Химический некроз тканей", note: "Язвы, трещины копыт/рога; -5 макс. ХП; запрет на полёт", mods: { maxHp: -5 } },
+        { name: "Гонорея Пустоши (ЗППП)", note: "-1 ВЫН; -10 к выносливости, бегу и увороту", mods: { end: -1, dodgeRoll: -10 } },
+        { name: "Сифилис Пустоши (ЗППП)", note: "-2 ХАР; -1 ВЫН; язвы на теле", mods: { cha: -2, end: -1 } },
+        { name: "Герпес Пустоши (ЗППП)", note: "-1 ХАР; -5 Composure и -5 к касту при стрессе", mods: { cha: -1, magicRoll: -5 } },
+        { name: "Хламидиоз (Скрытая инфекция)", note: "-1 ВЫН; -5 к скрытности", mods: { end: -1, stealthRoll: -5 } },
+        { name: "Паразитарная чесотка (Клещ Пустоши)", note: "-1 ХАР; -5 к скрытности и стрельбе", mods: { cha: -1, stealthRoll: -5, rangedRoll: -5 } }
+      ];
+
+
+      const INJURY_CATALOG = [
+        { name: "Сотрясение головы", note: "-1 ИНТ и -1 ВОС; -10 к прицелу и касту", zone: "head", severity: "crit", mods: { int: -1, per: -1, rangedRoll: -10, magicRoll: -10 } },
+        { name: "Перелом копыта (переднего)", note: "-2 СИЛ; запрет ближнего боя и тяж. оружия", excludedRaces: ["Грифон"], zone: "frontLegs", severity: "crit", mods: { str: -2 } },
+        { name: "Повреждение крыла", note: "Запрет на полёт; -10 к увороту", allowedRaces: ["Пегас", "Аликорн", "Грифон"], zone: "wings", severity: "crit", mods: { dodgeRoll: -10 } },
+        { name: "Кровотечение корпуса", note: "-3 ХП каждый ход боя", zone: "torso", severity: "crit", mods: {} },
+        { name: "Трещина рога", note: "-15 к касту магии; мана тратится на 50% быстрее", allowedRaces: ["Единорог", "Кирин", "Аликорн"], zone: "horn", severity: "crit", mods: { magicRoll: -15 } },
+        { name: "Перелом заднего копыта", note: "Скорость вдвое ниже; -10 к увороту и прыжкам", excludedRaces: ["Грифон"], zone: "hindLegs", severity: "crit", mods: { dodgeRoll: -10 } },
+        { name: "Вывих плеча / бедра", note: "-2 СИЛ и -1 ЛОВ; нет прицела двумя копытами", zone: "frontLegs", severity: "warn", mods: { str: -2, agi: -1 } },
+        { name: "Ожог 2–3 степени", note: "-1 ХАР; -5 к действиям от боли", zone: "body", severity: "warn", mods: { cha: -1, allRolls: -5 } },
+        { name: "Осколочное ранение", note: "-1 ВЫН; -2 ХП при активном движении", zone: "torso", severity: "crit", mods: { end: -1 } },
+        { name: "Контузия слуха", note: "-15 к Восприятию на слух; -5 к инициативе", zone: "head", severity: "warn", mods: { allRolls: -5 } },
+        { name: "Травма глаз / Врем. слепота", note: "-25 к стрельбе и прицелу; нельзя читать", zone: "head", severity: "crit", mods: { rangedRoll: -25 } },
+        { name: "Трещина рёбер", note: "-1 ВЫН; -10 к выносливости; боль в полёте", zone: "torso", severity: "warn", mods: { end: -1 } },
+        { name: "Обморожение / Переохлаждение", note: "-2 ЛОВ; -10 к взлому и точной стрельбе", zone: "body", severity: "warn", mods: { agi: -2, rangedRoll: -10 } }
+      ];
+
+      const ARMOR_CATALOG = [
+        { name: "Без брони / Своя настройка", pu: null, desc: "Настраивайте ПУ вручную выше" },
+        { name: "Комбинезон Стойла", pu: 4, desc: "Лёгкая | ПУ 4 | Износ 2 | +1 к ремонту техники Стойла" },
+        { name: "Рваная одежда пустоши", pu: 2, desc: "Лёгкая | ПУ 2 | Износ 1 | Без штрафов к скрытности" },
+        { name: "Одежда торговца каравана", pu: 3, desc: "Лёгкая | ПУ 3 | Износ 1 | +5 к Красноречию/Торговле" },
+        { name: "Халат учёного Стойла", pu: 3, desc: "Лёгкая | ПУ 3 | Износ 1 | +5 к Науке и Медику" },
+        { name: "Защитный костюм химзащиты", pu: 5, desc: "Лёгкая | ПУ 5 | Износ 2 | +40% сопр. радиации и токсинам; -5 скрытн." },
+        { name: "Кожаная броня пустоши", pu: 7, desc: "Лёгкая | ПУ 7 | Износ 2 | Не сковывает движения" },
+        { name: "Броня зебр-следопытов", pu: 8, desc: "Лёгкая | ПУ 8 | Износ 2 | +5 к Скрытности в руинах и лесу" },
+        { name: "Укреплённая кожаная броня", pu: 9, desc: "Лёгкая | ПУ 9 | Износ 2 | +1 к переноске груза" },
+        { name: "Броня рейдера", pu: 10, desc: "Средняя | ПУ 10 | Износ 2 | -5 к Красноречию с поселенцами" },
+        { name: "Мантия боевого мага", pu: 10, desc: "Средняя | ПУ 10 | Износ 2 | +2 макс. маны, +5 к касту" },
+        { name: "Броня Анклава (лёгкая)", pu: 12, desc: "Средняя | ПУ 12 | Износ 2 | Облегчённая для полёта пегасов" },
+        { name: "Металлическая броня пустоши", pu: 13, desc: "Средняя | ПУ 13 | Износ 2 | -5 к Скрытности из-за звона пластин" },
+        { name: "Боевая броня Рейнджеров", pu: 14, desc: "Средняя | ПУ 14 | Износ 2 | Защита корпуса и конечностей" },
+        { name: "Броня грифонов-наёмников", pu: 14, desc: "Средняя | ПУ 14 | Износ 2 | Под крылья; +5 к запугиванию" },
+        { name: "Броня полиции Эквестрии", pu: 15, desc: "Средняя | ПУ 15 | Износ 2 | Крепление под кобуру и фонарь" },
+        { name: "Боевая броня Стальной Гвардии", pu: 16, desc: "Средняя | ПУ 16 | Износ 2 | Усиленный шлем, ночное зрение" },
+        { name: "Тяжёлая броня наёмника", pu: 18, desc: "Тяжёлая | ПУ 18 | Износ 3 | Требует СИЛ 5+; -1 ЛОВ в бою" },
+        { name: "Броня Анклава (тяжёлая)", pu: 19, desc: "Тяжёлая | ПУ 19 | Износ 3 | +30% сопр. газу/радиации; без полёта" },
+        { name: "Броня Стальных Рейнджеров", pu: 22, desc: "Тяжёлая | ПУ 22 | Износ 2 | Требует СИЛ 6+; защита от радиации" },
+        { name: "Силовая броня Т-45", pu: 25, desc: "Силовая | ПУ 25 | Износ 3 | +2 СИЛ; +50% рад; -10 к скрытности" },
+        { name: "Силовая броня Анклава «Аполлон»", pu: 26, desc: "Силовая | ПУ 26 | Износ 3 | Лётный модуль; +2 ВОС (визор)" },
+        { name: "Силовая броня Т-51б", pu: 28, desc: "Силовая | ПУ 28 | Износ 3 | +2 СИЛ; не снижает ЛОВ; +70% рад" }
+      ];
+
+      const ITEM_CATALOG = {
+        weapons: [
+          ["Труба / Монтировка", "Ближний бой | Урон 8 | Вплотную | Обмотка проволокой (+2 урона) | 25 кр."],
+          ["Боевой нож", "Ближний бой | Урон 10 | Вплотную | Заточка (+2 урона); метание | 45 кр."],
+          ["Кастет / Накладка на копыто", "Ближний бой | Урон 11 | Вплотную | Шипы (+2 урона); не занимает рот/ТК | 65 кр."],
+          ["Мачете пустоши", "Ближний бой | Урон 13 | Вплотную | Шанс кровотечения | 85 кр."],
+          ["Электродубинка", "Ближний бой | Энергоячейка | Урон 14 | Шанс оглушить на 1 круг | 210 кр."],
+          ["Копьё пустоши", "Ближний бой | Урон 14 | Ближняя (удл.) | +5 против бегущих | 70 кр."],
+          ["Кувалда", "Ближний бой | Урон 19 | Требует СИЛ 6+; ломает щиты и броню (+1 износ) | 180 кр."],
+          ["Цепной тесак (Рипер)", "Ближний бой | Малая батарея | Урон 21 | Игнор 3 ПУ; -10 скрытности | 480 кр."],
+          ["Боевые когти грифона", "Ближний бой | Урон 15 | Только грифонам; +5 в пикировании | 260 кр."],
+          ["Самопальный револьвер", "Стрельба | .357 | Урон 11 | Ближняя | Осечка при 1–5 | 60 кр."],
+          ["Пистолет 10мм", "Стрельба | 10мм | Урон 12 | Средняя | Глушитель, ув. магазин | 150 кр."],
+          ["Револьвер .357 «Полицейский»", "Стрельба | .357 | Урон 14 | Средняя | Быстрая перезарядка | 180 кр."],
+          ["Боевой пистолет .45", "Стрельба | .45 ACP | Урон 15 | Средняя | Глушитель | 240 кр."],
+          ["Пистолет-пулемёт 10мм", "Стрельба | 10мм | Урон 15 | Очередь (+3 ур., 3 патр.) | 290 кр."],
+          ["Пистолет-пулемёт .45", "Стрельба | .45 ACP | Урон 17 | Барабан, приклад | 380 кр."],
+          ["Револьвер .44 Магнум", "Стрельба | .44 | Урон 21 | Средняя | Оптика 2x | 420 кр."],
+          ["Охотничий карабин (.308)", "Стрельба | .308 Win | Урон 18 | Дальняя | Оптический прицел | 320 кр."],
+          ["Боевая сбруя с карабином", "Стрельба | 5.56мм | Урон 19 | Без телекинеза и рта | 540 кр."],
+          ["Штурмовая винтовка 5.56мм", "Стрельба | 5.56мм | Урон 21 | Дальняя | Коллиматор, автоогонь | 680 кр."],
+          ["Арбалет зебр", "Стрельба | Болты | Урон 16 | Бесшумный; спецболты | 230 кр."],
+          ["Дробовик-переломка", "Стрельба | 12 кал. | Урон 22 | Ближняя | Обрез ствола | 280 кр."],
+          ["Помповый дробовик", "Стрельба | 12 кал. | Урон 23 | Ближняя | Чок, удл. магазин | 390 кр."],
+          ["Обрез двустволки", "Стрельба | 12 кал. | Урон 24 | Вплотную | Дуплет (+10 урона) | 160 кр."],
+          ["Боевой дробовик «Зачистка»", "Стрельба | 12 кал. | Урон 26 | Ближняя | Барабан, полуавтомат | 780 кр."],
+          ["Осколочная граната", "Стрельба (метат.) | Урон 24 | Радиус 3 м | 90 кр."],
+          ["Светошумовая граната", "Стрельба (метат.) | Урон 4 | Ослепляет/оглушает (-15 на 1-2 кр.) | 70 кр."],
+          ["Охотничья винтовка (болтовая)", "Снайперское | .308 Win | Урон 22 | Очень дальняя | Оптика 4x, глушитель | 490 кр."],
+          ["Снайперская винтовка", "Снайперское | .308/.300 | Урон 24 | Очень дальняя | Расточка +50% дальн. | 750 кр."],
+          ["Антиматериальная винтовка .50", "Снайперское | .50 BMG | Урон 36 | Игнор 8 ПУ; СИЛ 6+ | 2200 кр."],
+          ["Лёгкий пулемёт", "Тяжёлое | 5.56мм | Урон 20 | Средняя | Усиленный кожух | 1100 кр."],
+          ["Огнемёт полевой", "Тяжёлое | Топливо | Урон 22 | Поджигает на 2 круга; -5 скрытн. | 850 кр."],
+          ["Гранатомёт 40мм", "Тяжёлое | 40мм | Урон 28 | Взрыв по области; СИЛ 5+ | 1350 кр."],
+          ["Миниган 5мм", "Тяжёлое | 5мм | Урон 30 | СИЛ 7+; подавляющий огонь | 2600 кр."],
+          ["Ракетная установка", "Тяжёлое | Ракеты | Урон 42 | Взрывная волна | 2900 кр."]
+        ],
+        specialWeapons: [
+          ["Маленький Макинтош", "Особое | Стрельба | .44 Магнум | Урон 28 | Повышенный шанс поломки оружия цели | 1400 кр."],
+          ["Плазменный пистолет", "Особое | Стрельба | МЯ-батарея | Урон 26 | Плавит броню (доп. -2 ПУ) | 1600 кр."],
+          ["Магический энерго-пистолет", "Особое | Стрельба/Магия | Кристалл | Урон 22 | +3 урона за 2 маны | 1900 кр."],
+          ["Гатлинг-лазер «Рассвет»", "Особое | Тяжёлое | Эл. заряд | Урон 32 | Очередь игнорирует 4 ПУ | 3500 кр."],
+          ["Коктейль Молотова (особый)", "Особое | Метат. | Урон 16 | Поджигает область на 2 круга | 50 кр."],
+          ["Лазерный пистолет", "Особое | Стрельба | Энергоячейка | Урон 16 | +5 к попаданию; поджог при 95-100 | 450 кр."],
+          ["Лазерная винтовка", "Особое | Стрельба | МЯ-батарея | Урон 22 | +5 к попаданию; без отдачи | 950 кр."],
+          ["Лазерная снайперская винтовка", "Особое | Снайперское | МЯ-батарея | Урон 27 | Игнор 4 ПУ; нет падения пули | 1750 кр."],
+          ["Плазменная винтовка", "Особое | Стрельба | МЯ-батарея | Урон 30 | -3 ПУ при попадании | 2300 кр."],
+          ["Импульсное ружьё", "Особое | Стрельба | Энергоячейка | Урон 18 | x2 урона роботам и силовой броне | 1150 кр."],
+          ["Магический карабин «Звёздный залп»", "Особое | Стрельба/Магия | Кристалл | Урон 25 | Заклинание через выстрел | 2400 кр."],
+          ["Боевой жезл аликорна", "Особое | Магия/Ближний | Урон 20 | -1 мана на боевые закл.; +5 к касту | 2800 кр."],
+          ["Крио-пистолет", "Особое | Стрельба | Крио-капсула | Урон 18 | Заморозка (-2 ЛОВ, -10 уворот на 2 кр.) | 1500 кр."],
+          ["Силовой кастет «Громовое копыто»", "Особое | Ближний | Энергоячейка | Урон 24 | Отбрасывает на 2м; игнор 5 ПУ | 1300 кр."],
+          ["Огнемёт «Геенна»", "Особое | Тяжёлое | Топливо+Кристалл | Урон 28 | Синее пламя; -2 ПУ/ход | 2600 кр."],
+          ["Шоковый хлыст рейдеров", "Особое | Ближний | Энергоячейка | Урон 17 | Обезоружить/сбить (ВЫН) | 680 кр."]
+        ],
+        armor: [
+          ["Комбинезон Стойла", "Броня (Лёгкая) | ПУ 4 | Износ 2 | +1 к ремонту техники Стойла | 60 кр."],
+          ["Рваная одежда пустоши", "Броня (Лёгкая) | ПУ 2 | Износ 1 | Без штрафов к скрытности | 20 кр."],
+          ["Одежда торговца каравана", "Броня (Лёгкая) | ПУ 3 | Износ 1 | +5 к Красноречию/Торговле | 45 кр."],
+          ["Халат учёного Стойла", "Броня (Лёгкая) | ПУ 3 | Износ 1 | +5 к Науке и Медику | 75 кр."],
+          ["Защитный костюм химзащиты", "Броня (Лёгкая) | ПУ 5 | Износ 2 | +40% сопр. рад/токсинам; -5 скрытн. | 220 кр."],
+          ["Кожаная броня пустоши", "Броня (Лёгкая) | ПУ 7 | Износ 2 | Не сковывает движения | 140 кр."],
+          ["Броня зебр-следопытов", "Броня (Лёгкая) | ПУ 8 | Износ 2 | +5 к Скрытности в руинах и лесу | 290 кр."],
+          ["Укреплённая кожаная броня", "Броня (Лёгкая) | ПУ 9 | Износ 2 | +1 к переноске груза | 240 кр."],
+          ["Броня рейдера", "Броня (Средняя) | ПУ 10 | Износ 2 | -5 к Красноречию с поселенцами | 190 кр."],
+          ["Мантия боевого мага", "Броня (Средняя) | ПУ 10 | Износ 2 | +2 макс. маны, +5 к касту | 850 кр."],
+          ["Броня Анклава (лёгкая)", "Броня (Средняя) | ПУ 12 | Износ 2 | Облегчённая для полёта пегасов | 900 кр."],
+          ["Металлическая броня пустоши", "Броня (Средняя) | ПУ 13 | Износ 2 | -5 к Скрытности из-за звона | 420 кр."],
+          ["Боевая броня Рейнджеров", "Броня (Средняя) | ПУ 14 | Износ 2 | Защита корпуса и конечностей | 550 кр."],
+          ["Броня грифонов-наёмников", "Броня (Средняя) | ПУ 14 | Износ 2 | Под крылья; +5 запугивание | 700 кр."],
+          ["Броня полиции Эквестрии", "Броня (Средняя) | ПУ 15 | Износ 2 | Крепление под кобуру и фонарь | 650 кр."],
+          ["Боевая броня Стальной Гвардии", "Броня (Средняя) | ПУ 16 | Износ 2 | Шлем (+2 от сотряс.), ночн. зрение | 950 кр."],
+          ["Тяжёлая броня наёмника", "Броня (Тяжёлая) | ПУ 18 | Износ 3 | СИЛ 5+; -1 ЛОВ в бою | 1200 кр."],
+          ["Броня Анклава (тяжёлая)", "Броня (Тяжёлая) | ПУ 19 | Износ 3 | +30% сопр. газу/рад; без полёта | 1650 кр."],
+          ["Броня Стальных Рейнджеров", "Броня (Тяжёлая) | ПУ 22 | Износ 2 | Требует СИЛ 6+; защита от рад. | 1800 кр."],
+          ["Силовая броня Т-45", "Броня (Силовая) | ПУ 25 | Износ 3 | СИЛ 6+/обуч.; +2 СИЛ; +50% рад; -10 скрытн. | 3200 кр."],
+          ["Силовая броня Анклава «Аполлон»", "Броня (Силовая) | ПУ 26 | Износ 3 | Лётный модуль; +2 ВОС (визор) | 5200 кр."],
+          ["Силовая броня Т-51б", "Броня (Силовая) | ПУ 28 | Износ 3 | +2 СИЛ; не снижает ЛОВ; +70% рад | 4800 кр."]
+        ],
+        chems: [
+          ["Бинты", "Препарат | Стоп кровотечение; +5 ХП | Побочка: нет | 15 кр."],
+          ["Стерильные бинты", "Препарат | Стоп кровотечение; +10 ХП; ниже риск инфекции | 30 кр."],
+          ["Лечебное зелье (Стим-зелье)", "Препарат | +15 ХП | Побочка: лёгкая жажда | 55 кр."],
+          ["Супер-зелье здоровья", "Препарат | +35 ХП и снимает лёгкую травму | -1 ЛОВ на 1 круг | 140 кр."],
+          ["Рад-Х (Антирад-бафф)", "Препарат | +50% сопр. радиации на сцену | 60 кр."],
+          ["Антирадин", "Препарат | Снимает накопленную радиацию | -1 СИЛ на 1 ход | 80 кр."],
+          ["Боевой стимулятор «Дэш»", "Препарат | +2 ЛОВ, +10 уворот (3 кр.) | -2 ЛОВ (2 кр.), риск завис. | 95 кр."],
+          ["Ментаты (Тарт-конфеты)", "Препарат | +2 ИНТ, +1 к касту/взлому на сцену | 85 кр."],
+          ["Полевая шина", "Медицина | Фиксирует перелом | -5 к увороту до снятия | 25 кр."],
+          ["Жгут кровоостанавливающий", "Медицина | Мгновенно стопорит сильное кровотечение | 20 кр."],
+          ["Полевой хирургический набор", "Медицина | +25 к проверке Медика при тяжёлых травмах | 180 кр."],
+          ["Антибиотик пустоши", "Препарат | Лечит Гниль Пустоши и Кровавый кашель | -5 ВОС на 2 ч | 90 кр."],
+          ["Целебный порошок зебр", "Препарат | +12 ХП за 3 хода | -1 ВОС на 2 круга | 35 кр."],
+          ["Противоядие (Антидот)", "Препарат | Нейтрализует яды | Тошнота (1 круг) | 70 кр."],
+          ["Детокс-зелье (Фиксер)", "Препарат | Снимает зависимость | -1 ко всем статам на 2 ч | 110 кр."],
+          ["Успокоительное (Седатив)", "Препарат | +15 к Выдержке; снимает панику | -1 ЛОВ на сцену | 50 кр."],
+          ["Малое зелье маны", "Препарат | +8 маны мгновенно | 75 кр."],
+          ["Большое зелье маны", "Препарат | +18 маны мгновенно | Риск перегрева | 190 кр."],
+          ["Гидра", "Препарат | Лечит переломы (+3 ХП/ход) | Риск зависимости | 125 кр."],
+          ["Мед-Х (обезболивающее)", "Препарат | +5 ПУ, игнор лёгких травм (4 кр.) | -1 ВЫН после | 85 кр."],
+          ["Психо (Ярость)", "Препарат | +6 к урону (3 кр.) | -2 ИНТ/ХАР; откат -2 СИЛ | 110 кр."],
+          ["Баффаут", "Препарат | +2 СИЛ, +2 ВЫН, +10 макс. ХП | Откат -2 ВЫН | 100 кр."],
+          ["Спаркл-Кола", "Провизия | +5 ХП, +4 маны, +5 бодрости | +2 рад | 25 кр."],
+          ["Рад-Скорпионья настойка", "Препарат | +10 к сопр. ядам, +1 СИЛ (1 ч) | -5 скрытность | 65 кр."],
+          ["Стимулятор зрения (Кошачий глаз)", "Препарат | Ночное зрение, +1 ВОС | -5 прицел на солнце | 75 кр."],
+          ["Обеззараживатель воды", "Медицина | Очищает 3 порции грязной воды | 20 кр."],
+          ["Фляга чистой воды / Сухпаёк", "Провизия | Утоляет голод/жажду; +4 ХП при отдыхе | 25 кр."]
+        ]
+      };
+
+      const CRAFT_CATALOG = [
+        ["Кожаная броня пустоши", "4 кожи + 2 ткани + 1 хлам (Техник мин. 5)", 45],
+        ["Усиленный жилет из хлама", "3 стали + 2 ткани + 2 хлама (Техник мин. 5)", 55],
+        ["Боевая броня", "6 стали + 2 ткани + 2 электр. + чертёж (Техник мин. 5)", 75],
+        ["Броня Стальных Рейнджеров", "10 стали + 4 электр. + 2 топл. + редк. чертёж (Техник+Наука)", 90],
+        ["Тканевый плащ путника", "3 ткани + 1 кожа (Техник мин. 5)", 30],
+        ["Броня зебр-следопытов", "4 кожи + 3 ткани + 1 травы + образец (Техник мин. 5)", 55],
+        ["Металлическая броня пустоши", "6 стали + 2 кожи + 2 хлама (Техник мин. 5)", 65],
+        ["Защитный костюм химзащиты", "3 ткани + 2 стекла + 2 реаг. + 1 электр. + чертёж (Техник+Наука)", 75],
+        ["Мантия боевого мага", "4 ткани + 2 кристалла + 1 электр. + чертёж (Техник+Магия)", 80],
+        ["Улучшение брони пластинами (+2 ПУ)", "3 стали + 2 хлама (Техник мин. 5)", 60],
+        ["Ремонт силовой брони", "4 стали + 2 электр. + 1 топливо (Техник+Наука)", 80],
+        ["Боевая броня Стальной Гвардии", "8 стали + 3 электр. + 2 ткани + редк. чертёж (Техник+Наука)", 85],
+        ["Коктейль Молотова", "2 стекла + 1 ткань + 2 топлива", 40],
+        ["Заточка из арматуры", "2 стали + 1 ткань (Ближний/Техник)", 30],
+        ["Самопальный пистолет", "3 стали + 2 хлама + 1 дерево (Техник мин. 5)", 50],
+        ["Охотничий карабин", "Сталь + хлам + дерево + чертёж (Техник мин. 5)", 70],
+        ["Расточка снайперской винтовки (.300)", "Ствол .300 + сталь + УСМ (Техник мин. 5)", 80],
+        ["Шипованная труба / кастет", "2 стали + 1 хлам + 1 ткань (Ближний/Техник)", 35],
+        ["Мачете из рессоры", "3 стали + 1 дерево + 1 ткань (Техник мин. 5)", 45],
+        ["Копьё пустоши", "2 дерева + 2 стали + 1 ткань", 30],
+        ["Арбалет пустоши", "3 дерева + 2 стали + 2 хлама (Техник мин. 5)", 55],
+        ["Самопальный дробовик", "4 стали + 3 хлама + 1 дерево (Техник мин. 5)", 60],
+        ["Осколочная граната (из трубы)", "2 стали + 1 порох + 1 хлам (Техник/Наука)", 55],
+        ["Светошумовая граната", "1 сталь + 2 реаг. + 1 электр. + чертёж (Наука мин. 10)", 65],
+        ["Мина из крышек", "2 стали + 2 хлама + 2 пороха + чертёж (Техник+Наука)", 70],
+        ["Глушитель кустарный", "2 стали + 1 хлам + 1 ткань (Техник мин. 5)", 55],
+        ["Оптический прицел 4x", "2 стекла + 2 стали + 1 электр. + чертёж (Техник+Наука)", 75],
+        ["Магический энерго-пистолет (сборка)", "3 стали + 2 электр. + 2 кристалла + редк. чертёж (Техник+Наука)", 90],
+        ["Набор чистки и ремонта оружия", "1 сталь + 2 хлама + 1 ткань + 1 масло (Техник мин. 5)", 40]
+      ];
+
+      const RACE_DATA = {
+        "Единорог": {
+          buffs: "+5 к касту магии; стартовый Телекинез",
+          debuffs: "-1 СИЛ в ближнем бою без оружия",
+          magic: "Активный каст (Телекинез + ⌊ИНТ/3⌋)"
+        },
+        "Кирин": {
+          buffs: "+5 к касту и сопротивлению огню; стартовый Телекинез",
+          debuffs: "Риск ярости (-5 к скрытности при провокации)",
+          magic: "Активный каст (Телекинез + ⌊ИНТ/3⌋)"
+        },
+        "Аликорн": {
+          buffs: "+5 к магии, +5 к увороту в полёте, стартовый Телекинез",
+          debuffs: "Сложно скрываться (-5 к скрытности, высокая заметность)",
+          magic: "Активный каст (Телекинез + ⌊ИНТ/3⌋)"
+        },
+        "Земнопони": {
+          buffs: "+5 к ближнему бою, +5 к ХП (стойкость), +5 к переноске",
+          debuffs: "Нет активного каста и полёта",
+          magic: "Пассивная магия (без заклинаний и маны)"
+        },
+        "Пегас": {
+          buffs: "+10 к увороту в полёте; высокая мобильность",
+          debuffs: "-5 к тяжёлому оружию в воздухе",
+          magic: "Пассивная магия (без заклинаний и маны)"
+        },
+        "Зебра": {
+          buffs: "+5 к скрытности, ближнему бою и алхимии (зельям)",
+          debuffs: "Нет активного каста",
+          magic: "Пассивная магия / Алхимия (без заклинаний и маны)"
+        },
+        "Грифон": {
+          buffs: "+5 к ближнему бою (когти) и +5 к увороту в полёте",
+          debuffs: "Неудобство работы с копытным оружием без адаптации",
+          magic: "Нет магии"
+        },
+        "Гуль (Пони-гуль)": {
+          buffs: "Иммунитет к радиации и части болезней",
+          debuffs: "-5 к Харизме / Красноречию при общении с жителями Стойл",
+          magic: "Пассивная (без активного каста)"
+        },
+        "Другая": {
+          buffs: "По согласованию с ГМ",
+          debuffs: "По согласованию с ГМ",
+          magic: "Без активного каста"
+        }
+      };
+
+      let currentAuth = { authenticated: true, code: "", level: 0, label: "Житель Стойла (Ур. 0)" };
+      const UNLOCKED_CHARS_KEY = "stable_unlocked_chars_v1";
+      let unlockedChars = {};
+      try { unlockedChars = JSON.parse(sessionStorage.getItem(UNLOCKED_CHARS_KEY) || "{}") || {}; } catch (e) { unlockedChars = {}; }
+
+      function saveUnlockedChars() {
+        try { sessionStorage.setItem(UNLOCKED_CHARS_KEY, JSON.stringify(unlockedChars)); } catch (e) {}
+      }
+
+      function hashAccessCode(raw) {
+        const s = "STABLE_FOE_SALT_V3::" + String(raw || "");
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (ch + i * 31);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return "h_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function canEditChar(c) {
+        if (!c) return false;
+        if (currentAuth.level >= 1) return true;
+        if (c.editCodeHash && unlockedChars[c.id] === c.editCodeHash) return true;
+        return false;
+      }
+
+      function getAuthCodesMap() {
+        const cfg = window.STABLE_CLOUD_CONFIG || {};
+        if (cfg.AUTH_CODES && typeof cfg.AUTH_CODES === "object") return cfg.AUTH_CODES;
+        return {
+          "STABLE-01": { level: 0, label: "Житель Стойла (Ур. 0)" },
+          "GM-ADMIN-3000": { level: 1, label: "Админ / ГМ (Ур. 1)" },
+          "OVERMARE-CREATOR": { level: 2, label: "Создатель (Ур. 2)" }
+        };
+      }
+
+      function nowTime() {
+        const d = new Date();
+        return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function createCharacter(overrides) {
+        const base = {
+          id: "char_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          editCodeHash: "",
+          name: "Вельвет Ремеди",
+          race: "Единорог",
+          level: 1,
+          xp: 0,
+          bonusOp: 0,
+          caps: 120,
+          condition: "Здоров",
+          notes: "Выходец из Стойла. Стартовый навык: Телекинез.",
+          special: { "СИЛ": 5, "ВОС": 5, "ВЫН": 5, "ХАР": 5, "ИНТ": 5, "ЛОВ": 5, "УДЧ": 5 },
+          hp: 30,
+          maxHp: 30,
+          pu: 10,
+          maxPu: 10,
+          mana: 10,
+          burnout: false,
+          mortalRounds: 3,
+          skills: [
+            { id: "melee", name: "Ближний бой", stat: "СИЛ", points: 2, min: 0 },
+            { id: "ranged", name: "Стрельба", stat: "ВОС", points: 5, min: 0 },
+            { id: "heavy", name: "Тяжёлое оружие", stat: "ВОС", points: 0, min: 0 },
+            { id: "sniper", name: "Снайперское оружие", stat: "ВОС", points: 2, min: 0 },
+            { id: "dodge", name: "Уворот / Защита", stat: "ЛОВ", points: 4, min: 0 },
+            { id: "magic", name: "Магия / Каст", stat: "ИНТ", points: 3, min: 0 },
+            { id: "medic", name: "Медик", stat: "ИНТ", points: 4, min: 5 },
+            { id: "tech", name: "Техник", stat: "ИНТ", points: 0, min: 5 },
+            { id: "science", name: "Наука", stat: "ИНТ", points: 0, min: 10 }
+          ],
+          spells: [
+            { id: "tk", name: "Телекинез (стартовый)", cost: 2, level: 1 },
+            { id: "spark", name: "Магический разряд", cost: 4, level: 1 }
+          ],
+          items: [
+            { id: "it1", name: "Пистолет 10мм", desc: "Надёжное оружие пустоши" },
+            { id: "it2", name: "Снайперская винтовка", desc: ".308 Win (расточка на .300 даёт +50% дальности)" },
+            { id: "it3", name: "Бинты и зелье лечения", desc: "2 шт." }
+          ],
+          crafts: [
+            { id: "cr1", name: "Коктейль Молотова", mats: "2 стекла, 1 ткань, 2 топлива (при неудаче -1 стекло, -1 топливо)", dc: 40 },
+            { id: "cr2", name: "Охотничий карабин", mats: "Сталь, хлам, дерево, чертёж", dc: 70 }
+          ],
+          sceneEffects: [],
+          rollLog: [],
+          auditLog: [{ time: nowTime(), msg: "Создан лист персонажа" }]
+        };
+        const merged = Object.assign(base, overrides || {});
+        if (merged.editCode) {
+          merged.editCodeHash = hashAccessCode(merged.editCode);
+          delete merged.editCode;
+        }
+        if (!Array.isArray(merged.sceneEffects)) merged.sceneEffects = [];
+        merged.maxHp = getMaxHp(merged);
+        if (!overrides || overrides.hp === undefined) merged.hp = merged.maxHp;
+        if (!canCastRace(merged.race)) {
+          if (!overrides || !overrides.spells) merged.spells = [];
+          if (!overrides || overrides.mana === undefined) merged.mana = 0;
+        }
+        return merged;
+      }
+
+      function getConfigCloudUrl() {
+        const cfg = window.STABLE_CLOUD_CONFIG || {};
+        const u = String(cfg.GAS_URL || "").trim();
+        return (u && !u.includes("ВСТАВЬТЕ_СЮДА")) ? u : "";
+      }
+
+      function getDefaultAppState() {
+        const first = createCharacter();
+        return {
+          theme: "green",
+          cloudUrl: getConfigCloudUrl(),
+          autoSync: true,
+          activeId: first.id,
+          roster: [first]
+        };
+      }
+
+      let appState = loadAppState();
+      const dirtyIds = new Set();
+
+      function markDirty(id) {
+        if (id) dirtyIds.add(id);
+      }
+      function clearDirty(id) {
+        if (id) dirtyIds.delete(id);
+      }
+
+      function loadAppState() {
+        let state = getDefaultAppState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.roster) && parsed.roster.length > 0) {
+              state = parsed;
+              const cfgUrl = getConfigCloudUrl();
+              if (cfgUrl) {
+                state.cloudUrl = cfgUrl;
+              }
+            }
+          }
+        } catch (e) { /* ignore */ }
+
+        // Check URL hash for shared character (#s=...)
+        try {
+          if (window.location.hash && window.location.hash.startsWith("#s=")) {
+            const encoded = window.location.hash.slice(3);
+            const jsonStr = decodeURIComponent(escape(atob(encoded)));
+            const sharedChar = JSON.parse(jsonStr);
+            if (sharedChar && sharedChar.name) {
+              sharedChar.id = "shared_" + Date.now();
+              if (!Array.isArray(sharedChar.auditLog)) sharedChar.auditLog = [];
+              sharedChar.auditLog.unshift({ time: nowTime(), msg: "Лист загружен по ссылке для проверки ГМ" });
+              state.roster.unshift(sharedChar);
+              state.activeId = sharedChar.id;
+              setTimeout(() => showToast(`Загружен лист: ${sharedChar.name}`), 200);
+            }
+          }
+        } catch (e) { /* ignore malformed hash */ }
+
+        state.cloudUrl = getConfigCloudUrl();
+        return state;
+      }
+
+      function getVisibleRoster() {
+        return appState.roster;
+      }
+
+      function ensureVisibleCharacter() {
+        const vis = getVisibleRoster();
+        if (vis.length === 0 && currentAuth.authenticated) {
+          const first = createCharacter({
+            name: "Мой персонаж",
+            ownerCode: currentAuth.code
+          });
+          markDirty(first.id);
+          appState.roster.push(first);
+          appState.activeId = first.id;
+          return [first];
+        }
+        return vis;
+      }
+
+      function activeChar() {
+        const vis = ensureVisibleCharacter();
+        let c = vis.find(x => x.id === appState.activeId);
+        if (!c && vis.length > 0) {
+          c = vis[0];
+          appState.activeId = c.id;
+        }
+        return c || appState.roster[0];
+      }
+
+      function logAudit(charObj, msg) {
+        if (!Array.isArray(charObj.auditLog)) charObj.auditLog = [];
+        charObj.auditLog.unshift({ time: nowTime(), msg });
+        if (charObj.auditLog.length > 60) charObj.auditLog.pop();
+        if (charObj && charObj.id) markDirty(charObj.id);
+      }
+
+      function saveAppState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) { /* ignore */ }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function getOpStats(c) {
+        const total = 20 + (c.level - 1) * 3 + (Number(c.bonusOp) || 0);
+        const spent = c.skills.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
+        return { total, spent, free: total - spent };
+      }
+
+      function getDiseaseDebuffs(c) {
+        const res = {
+          str: 0, per: 0, end: 0, cha: 0, int: 0, agi: 0, lck: 0,
+          maxHp: 0, maxMana: 0,
+          allRolls: 0, magicRoll: 0, dodgeRoll: 0, stealthRoll: 0, rangedRoll: 0,
+          list: []
+        };
+        const effects = Array.isArray(c.sceneEffects) ? c.sceneEffects : [];
+        effects.forEach(ef => {
+          const m = ef.mods || (DISEASE_CATALOG.find(d => d.name === ef.name) || INJURY_CATALOG.find(d => d.name === ef.name) || {}).mods;
+          if (!m) return;
+          res.list.push(ef);
+          ["str","per","end","cha","int","agi","lck","maxHp","maxMana","allRolls","magicRoll","dodgeRoll","stealthRoll","rangedRoll"].forEach(k => {
+            if (m[k]) res[k] += Number(m[k]);
+          });
+        });
+        return res;
+      }
+
+      function getStatModKey(statKey) {
+        return ({ "СИЛ": "str", "ВОС": "per", "ВЫН": "end", "ХАР": "cha", "ИНТ": "int", "ЛОВ": "agi", "УДЧ": "lck" })[statKey] || "";
+      }
+
+      function getEffectiveStat(c, statKey) {
+        const base = Number(c.special[statKey]) || 0;
+        const db = getDiseaseDebuffs(c);
+        const mk = getStatModKey(statKey);
+        return Math.max(1, base + (mk ? (db[mk] || 0) : 0));
+      }
+
+      function getMaxHp(c) {
+        const str = getEffectiveStat(c, "СИЛ");
+        const end = getEffectiveStat(c, "ВЫН");
+        const lvl = Math.max(1, Number(c.level) || 1);
+        const raceBonus = c.race === "Земнопони" ? 5 : 0;
+        const db = getDiseaseDebuffs(c);
+        return Math.max(1, 15 + str + (end * 2) + (lvl - 1) * (2 + Math.floor(end / 2)) + raceBonus + (db.maxHp || 0));
+      }
+
+      function getMaxMana(c) {
+        if (!canCastRace(c.race)) return 0;
+        const end = getEffectiveStat(c, "ВЫН");
+        const db = getDiseaseDebuffs(c);
+        return Math.max(0, end * 2 + (db.maxMana || 0));
+      }
+
+      function getRacialRollMod(c, skillId, skillName, isFlight) {
+        const r = c.race;
+        const nm = (skillName || "").toLowerCase();
+        let mod = 0;
+        let reasons = [];
+
+        if (skillId === "magic" || nm.includes("магия") || nm.includes("каст")) {
+          if (r === "Единорог" || r === "Кирин" || r === "Аликорн") {
+            mod += 5;
+            reasons.push(`${r} +5 каст`);
+          }
+        }
+        if (skillId === "melee" || nm.includes("ближний")) {
+          if (r === "Земнопони" || r === "Зебра" || r === "Грифон") {
+            mod += 5;
+            reasons.push(`${r} +5 ближний`);
+          }
+        }
+        if (skillId === "dodge" || nm.includes("уворот")) {
+          if (isFlight && r === "Пегас") {
+            mod += 10;
+            reasons.push("Пегас в полёте +10");
+          } else if (isFlight && (r === "Аликорн" || r === "Грифон")) {
+            mod += 5;
+            reasons.push(`${r} в полёте +5`);
+          }
+        }
+        if ((skillId === "heavy" || nm.includes("тяжёлое")) && isFlight && r === "Пегас") {
+          mod -= 5;
+          reasons.push("Пегас в воздухе -5");
+        }
+        if (nm.includes("скрыт")) {
+          if (r === "Зебра") {
+            mod += 5;
+            reasons.push("Зебра +5 скрытность");
+          } else if (r === "Кирин" || r === "Аликорн") {
+            mod -= 5;
+            reasons.push(`${r} -5 скрытность`);
+          }
+        }
+        if (nm.includes("краснореч") || nm.includes("торгов")) {
+          if (r === "Гуль (Пони-гуль)") {
+            mod -= 5;
+            reasons.push("Гуль (со Стойлами) -5");
+          }
+        }
+        return { mod, label: reasons.join(", ") };
+      }
+
+      function getExtraSpellsMax(c) {
+        return Math.floor((Number(c.special["ИНТ"]) || 0) / 3);
+      }
+
+      function canCastRace(race) {
+        return race === "Единорог" || race === "Кирин" || race === "Аликорн";
+      }
+
+      function runGmAudit(c) {
+        const op = getOpStats(c);
+        const maxMana = getMaxMana(c);
+        const extraSpells = c.spells.filter(sp => !sp.name.toLowerCase().includes("телекинез")).length;
+        const anySpells = c.spells.length;
+        const maxSpells = getExtraSpellsMax(c);
+        const skillOutOfRange = c.skills.some(s => s.points < 0 || s.points > 20);
+        const specialSum = Object.values(c.special).reduce((a, b) => a + Number(b || 0), 0);
+
+        const checks = [
+          {
+            ok: op.free >= 0,
+            title: "Баланс ОП/ОС",
+            detail: `Потрачено ${op.spent} из ${op.total} (20 + (Ур.${c.level}-1)×3${c.bonusOp ? ` + ${c.bonusOp} бонус` : ""})`
+          },
+          {
+            ok: !skillOutOfRange,
+            title: "Диапазон навыков (0–20)",
+            detail: skillOutOfRange ? "Обнаружен навык вне диапазона 0..20!" : "Все способности в пределах 0..20"
+          },
+          {
+            ok: c.mana <= maxMana,
+            title: "Лимит маны (ВЫН × 2)",
+            detail: `Текущая ${c.mana} / Макс. ${maxMana}`
+          },
+          {
+            ok: canCastRace(c.race) ? extraSpells <= maxSpells : anySpells === 0,
+            title: "Лимит заклинаний (⌊ИНТ / 3⌋)",
+            detail: canCastRace(c.race)
+              ? `Доп. заклинаний: ${extraSpells} / ${maxSpells}`
+              : `Раса «${c.race}» без активного каста (заклинаний: ${anySpells} / 0)`
+          },
+          {
+            ok: specialSum === 40,
+            title: "Сумма S.P.E.C.I.A.L. (ровно 40)",
+            detail: specialSum === 40
+              ? `Сумма характеристик: 40 / 40`
+              : `Сумма характеристик: ${specialSum} (должно быть ровно 40!)`
+          }
+        ];
+
+        const tabStates = {
+          stat: specialSum > 40 ? "error" : (specialSum < 40 ? "warn" : "ok"),
+          skills: (op.free < 0 || skillOutOfRange) ? "error" : (op.free > 0 ? "warn" : "ok"),
+          combat: ((canCastRace(c.race) ? extraSpells > maxSpells : anySpells > 0) || c.mana > maxMana) ? "error" : "ok"
+        };
+
+        const allOk = checks.every(x => x.ok);
+        return { allOk, checks, tabStates };
+      }
+
+      function renderExtendedRollLog() {
+        const container = document.getElementById("gm-extended-rolls");
+        const charFilterEl = document.getElementById("gm-roll-filter-char");
+        const typeFilterEl = document.getElementById("gm-roll-filter-type");
+        const searchEl = document.getElementById("gm-roll-search");
+        if (!container || !charFilterEl) return;
+
+        const vis = getVisibleRoster();
+        const prevChar = charFilterEl.value || "all";
+        charFilterEl.innerHTML = `<option value="all">Все персонажи</option>` +
+          vis.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+        if (prevChar === "all" || vis.some(c => c.id === prevChar)) charFilterEl.value = prevChar;
+
+        const filterChar = charFilterEl.value;
+        const filterType = typeFilterEl ? typeFilterEl.value : "all";
+        const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+
+        const rows = [];
+        vis.forEach(c => {
+          if (filterChar !== "all" && c.id !== filterChar) return;
+          (c.rollLog || []).forEach(r => {
+            const lbl = (r.label || "").toLowerCase();
+            const det = (r.detail || "").toLowerCase();
+            const tot = Number(r.total) || 0;
+            if (filterType === "crit" && tot < 90 && !det.includes("крит")) return;
+            if (filterType === "fail" && tot >= 30) return;
+            if (filterType === "magic" && !lbl.includes("каст") && !lbl.includes("маг")) return;
+            if (filterType === "combat" && !lbl.includes("бой") && !lbl.includes("стрел") && !lbl.includes("уворот") && !lbl.includes("снайп") && !lbl.includes("тяж")) return;
+            if (q && !c.name.toLowerCase().includes(q) && !lbl.includes(q) && !det.includes(q)) return;
+            rows.push({ charName: c.name, race: c.race, time: r.time || "—", label: r.label, detail: r.detail, total: r.total });
+          });
+        });
+
+        container.innerHTML = rows.length === 0
+          ? `<div class="opacity-60">По выбранным фильтрам бросков не найдено.</div>`
+          : rows.slice(0, 80).map(r => `
+            <div class="pip-subbox p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div><strong class="crt-glow">${r.charName}</strong> <span class="opacity-70">(${r.race})</span> · <strong>${r.label}</strong> <span class="opacity-60">[${r.time}]</span></div>
+                <div class="opacity-75 truncate">${r.detail}</div>
+              </div>
+              <div class="text-base font-bold crt-glow shrink-0">${r.total}</div>
+            </div>
+          `).join("");
+      }
+
+      function applyAuthPermissions() {
+        const isAdmin = currentAuth.level >= 1;
+        const isCreator = currentAuth.level >= 2;
+        const roleBadge = document.getElementById("auth-role-badge");
+        if (roleBadge) {
+          roleBadge.textContent = `ДОПУСК: УР. ${currentAuth.level} (${currentAuth.level === 2 ? "СОЗДАТЕЛЬ" : currentAuth.level === 1 ? "АДМИН" : "ЧТЕНИЕ / СВОЙ КОД"})`;
+          roleBadge.className = "badge " + (isAdmin ? "" : "badge-warn");
+        }
+        const openBtn = document.getElementById("btn-auth-open");
+        const logoutBtn = document.getElementById("btn-auth-logout");
+        if (openBtn) openBtn.classList.toggle("hidden", isAdmin);
+        if (logoutBtn) logoutBtn.classList.toggle("hidden", !isAdmin);
+
+        const gmTabBtn = document.querySelector('.tab-btn[data-tab="gm"]');
+        if (gmTabBtn) gmTabBtn.classList.remove("hidden");
+        const shareBtn = document.getElementById("btn-share-link");
+        if (shareBtn) shareBtn.classList.toggle("hidden", !isAdmin);
+        const resetBtn = document.getElementById("btn-reset");
+        if (resetBtn) resetBtn.classList.toggle("hidden", !isCreator);
+        const creatorPanel = document.getElementById("gm-creator-panel");
+        if (creatorPanel) creatorPanel.classList.toggle("hidden", !isCreator);
+      }
+
+      function applySheetReadOnlyState(editable, c) {
+        const banner = document.getElementById("readonly-banner");
+        if (banner) {
+          banner.classList.toggle("hidden", editable);
+          const msgEl = banner.querySelector("div");
+          const unlockForm = document.getElementById("form-unlock-char");
+          if (c && !c.editCodeHash) {
+            if (msgEl) msgEl.textContent = "🔒 ТОЛЬКО ЧТЕНИЕ: анкета без личного кода — редактировать и удалять может только Админ/ГМ (или введите админ-код).";
+            if (unlockForm) unlockForm.classList.remove("hidden");
+          } else {
+            if (msgEl) msgEl.textContent = "🔒 РЕЖИМ ТОЛЬКО ЧТЕНИЕ: анкета защищена личным кодом доступа.";
+            if (unlockForm) unlockForm.classList.remove("hidden");
+          }
+        }
+
+        const saveBtn = document.getElementById("btn-cloud-save");
+        const dupBtn = document.getElementById("btn-char-dup");
+        const delBtn = document.getElementById("btn-char-del");
+        if (saveBtn) saveBtn.disabled = !editable;
+        if (dupBtn) dupBtn.disabled = !editable;
+        if (delBtn) delBtn.disabled = !editable || getVisibleRoster().length <= 1;
+
+        const lockSelectors = [
+          "#tab-stat input", "#tab-stat select", "#tab-stat textarea", "#tab-stat button",
+          "#tab-skills input", "#tab-skills select", "#tab-skills button",
+                    "#tab-combat input", "#tab-combat select", "#tab-combat button",
+          "#tab-craft input", "#tab-craft select", "#tab-craft button"
+        ];
+        document.querySelectorAll(lockSelectors.join(", ")).forEach(el => {
+          if (!editable) {
+            el.dataset.wasLocked = "1";
+            el.disabled = true;
+          } else if (el.dataset.wasLocked === "1") {
+            delete el.dataset.wasLocked;
+            el.disabled = false;
+          }
+        });
+      }
+
+      function renderInjurySilhouette(state) {
+        const wrap = document.getElementById("injury-silhouette-wrap");
+        const raceLbl = document.getElementById("injury-silhouette-race");
+        const listEl = document.getElementById("profile-injuries-list");
+        if (!wrap || !listEl) return;
+
+        const injuries = (state.sceneEffects || []).filter(ef => ef.category === "Травма");
+        const zoneSeverity = {};
+        const setSev = (z, sev) => {
+          if (zoneSeverity[z] === "crit") return;
+          zoneSeverity[z] = sev;
+        };
+
+        injuries.forEach(ef => {
+          const catItem = INJURY_CATALOG.find(x => x.name === ef.name) || {};
+          const z = ef.zone || catItem.zone || "torso";
+          const sev = ef.severity || catItem.severity || "warn";
+          if (z === "body") {
+            ["head","torso","frontLegs","hindLegs"].forEach(k => setSev(k, sev));
+          } else {
+            setSev(z, sev);
+          }
+        });
+
+        const zColor = (z) => {
+          const s = zoneSeverity[z];
+          if (s === "crit") return "#ff4d4d";
+          if (s === "warn") return "#ffcc00";
+          return "var(--primary)";
+        };
+        const zGlow = (z) => {
+          const s = zoneSeverity[z];
+          if (s === "crit") return "drop-shadow(0 0 5px rgba(255,77,77,0.9))";
+          if (s === "warn") return "drop-shadow(0 0 4px rgba(255,204,0,0.8))";
+          return "none";
+        };
+        const zWidth = (z) => zoneSeverity[z] ? "2.6" : "1.8";
+
+        const r = state.race || "Единорог";
+        const hasHorn = r === "Единорог" || r === "Кирин" || r === "Аликорн";
+        const hasWings = r === "Пегас" || r === "Аликорн" || r === "Грифон";
+        const isGriffon = r === "Грифон";
+        const isKirin = r === "Кирин";
+        const isZebra = r === "Зебра";
+
+        if (raceLbl) raceLbl.textContent = `${r} (3/4)`;
+
+        const hornSvg = hasHorn ? (isKirin ? `
+          <path d="M148 34 C153 23, 162 15, 168 10 C163 20, 158 29, 154 37 Z"
+            fill="none" stroke="${zColor("horn")}" stroke-width="${zWidth("horn")}" stroke-linejoin="round" style="filter:${zGlow("horn")}" />
+        ` : `
+          <path d="M148 33 L${r === "Аликорн" ? "170 7" : "165 11"} L155 37 Z"
+            fill="none" stroke="${zColor("horn")}" stroke-width="${zWidth("horn")}" stroke-linejoin="round" style="filter:${zGlow("horn")}" />
+          <path d="M153 27 L157 29 M157 20 L160 22" stroke="${zColor("horn")}" stroke-width="1.2" opacity="0.8" />
+        `) : "";
+
+        const wingsSvg = hasWings ? `
+          <g fill="none" stroke="${zColor("wings")}" stroke-width="${zWidth("wings")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("wings")}">
+            <path d="M102 88 C86 58, 56 42, 30 48 C42 56, 50 62, 34 68 C48 73, 58 76, 42 82 C58 87, 74 88, 60 94 C78 96, 92 95, 102 98" />
+            <path d="M52 55 C68 62, 82 72, 95 86 M46 67 C62 72, 76 79, 92 90" opacity="0.65" />
+          </g>
+        ` : "";
+
+        const zebraStripes = isZebra ? `
+          <g stroke="${zColor("torso")}" stroke-width="1.2" opacity="0.55" stroke-linecap="round">
+            <path d="M88 92 L92 106 M98 90 L101 105 M76 96 L82 108 M124 72 L132 76" />
+          </g>
+        ` : "";
+
+        const headSvg = isGriffon ? `
+          <g fill="none" stroke="${zColor("head")}" stroke-width="${zWidth("head")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("head")}">
+            <!-- Griffon head, crest & hooked eagle beak -->
+            <path d="M124 52 C122 36, 134 24, 150 26 C158 27, 164 33, 166 40 C176 41, 184 46, 182 55 C177 52, 171 52, 165 53 C161 61, 148 64, 136 60" />
+            <path d="M166 46 C172 46, 177 48, 180 51" />
+            <path d="M132 28 L122 16 L137 24 L132 13 L143 24" />
+            <ellipse cx="154" cy="39" rx="3" ry="3.8" />
+          </g>
+        ` : `
+          <g fill="none" stroke="${zColor("head")}" stroke-width="${zWidth("head")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("head")}">
+            <!-- Pony 3/4 head, expressive eye, muzzle & ear -->
+            <path d="M123 52 C120 34, 134 22, 150 25 C159 27, 164 35, 165 42 C172 44, 176 49, 173 55 C169 60, 158 63, 147 61 C140 60, 134 57, 130 54" />
+            <!-- Ear -->
+            <path d="M131 28 C126 17, 127 11, 134 15 C138 18, 140 23, 141 26" />
+            <!-- Mane contour -->
+            <path d="M136 25 C124 26, 114 36, 115 50 C118 46, 122 44, 124 46" opacity="0.85" />
+            <!-- Eye & nostril -->
+            <ellipse cx="153" cy="40" rx="3.4" ry="4.6" />
+            <circle cx="169" cy="49" r="1" fill="${zColor("head")}" />
+          </g>
+        `;
+
+        const tailSvg = isGriffon ? `
+          <path d="M62 100 C42 94, 30 108, 34 126 C36 134, 44 138, 42 130 C39 126, 33 128, 36 135"
+            fill="none" stroke="${zColor("torso")}" stroke-width="1.8" stroke-linecap="round" />
+        ` : `
+          <path d="M61 98 C40 88, 25 104, 28 132 C30 144, 38 150, 42 140 C44 130, 46 116, 54 108"
+            fill="none" stroke="${zColor("torso")}" stroke-width="1.8" stroke-linecap="round" />
+        `;
+
+        const frontLegsSvg = isGriffon ? `
+          <g fill="none" stroke="${zColor("frontLegs")}" stroke-width="${zWidth("frontLegs")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("frontLegs")}">
+            <path d="M132 118 C136 136, 142 154, 145 174 L154 178 M145 174 L148 181 M145 174 L139 180 L132 150 L124 122" />
+            <path d="M119 122 C121 140, 123 156, 125 172 L131 176 M125 172 L120 177 L114 152 L111 124" opacity="0.8" />
+          </g>
+        ` : `
+          <g fill="none" stroke="${zColor("frontLegs")}" stroke-width="${zWidth("frontLegs")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("frontLegs")}">
+            <path d="M131 118 C135 138, 140 158, 142 178 C142 182, 130 182, 130 177 C128 158, 124 138, 121 122" />
+            <path d="M118 123 C120 140, 122 156, 123 173 C123 177, 113 177, 113 172 C112 156, 110 140, 108 124" opacity="0.8" />
+          </g>
+        `;
+
+        const hindLegsSvg = `
+          <g fill="none" stroke="${zColor("hindLegs")}" stroke-width="${zWidth("hindLegs")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("hindLegs")}">
+            <path d="M74 122 C66 136, 58 148, 63 162 L66 178 C66 182, 54 182, 54 177 L51 158 C47 142, 52 124, 60 112" />
+            <path d="M86 123 C80 138, 76 150, 79 162 L81 173 C81 177, 71 177, 71 172 L69 156 C67 142, 70 130, 75 122" opacity="0.8" />
+          </g>
+        `;
+
+        wrap.innerHTML = `
+          <svg viewBox="15 5 180 185" class="w-full h-full max-h-[110px]" aria-label="Силуэт травм">
+            ${wingsSvg}
+            ${tailSvg}
+            <!-- Neck, Chest & Back -->
+            <path d="M126 56 C122 72, 114 82, 104 86 C88 86, 70 90, 61 100 C56 112, 62 124, 76 124 C94 125, 112 124, 126 120 C138 114, 144 98, 140 80 C139 70, 138 62, 138 58"
+              fill="none" stroke="${zColor("torso")}" stroke-width="${zWidth("torso")}" stroke-linecap="round" stroke-linejoin="round" style="filter:${zGlow("torso")}" />
+            ${zebraStripes}
+            ${frontLegsSvg}
+            ${hindLegsSvg}
+            ${headSvg}
+            ${hornSvg}
+          </svg>
+        `;
+
+        listEl.innerHTML = injuries.length === 0
+          ? `<div class="opacity-60">Активных травм нет.</div>`
+          : injuries.map(ef => {
+              const catItem = INJURY_CATALOG.find(x => x.name === ef.name) || {};
+              const sev = ef.severity || catItem.severity || "warn";
+              const cls = sev === "crit" ? "badge-danger" : "badge-warn";
+              return `
+                <div class="pip-subbox p-1.5 flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span class="badge ${cls}">${sev === "crit" ? "СЕРЬЁЗНАЯ" : "НЕКРИТИЧНАЯ"}</span>
+                      <strong class="text-xs truncate">${ef.name}</strong>
+                    </div>
+                    <div class="text-[11px] opacity-75 mt-0.5">${ef.note || ""}</div>
+                  </div>
+                  <button class="pip-btn pip-btn-danger gm-ef-del shrink-0" data-id="${ef.id}" type="button" title="Вылечить">×</button>
+                </div>
+              `;
+            }).join("");
+      }
+
+      function render() {
+        if (!currentAuth.authenticated) return;
+        applyAuthPermissions();
+        const visibleRoster = getVisibleRoster();
+        const state = activeChar();
+        const calcMaxHp = getMaxHp(state);
+        state.maxHp = calcMaxHp;
+        if (state.hp > calcMaxHp) state.hp = calcMaxHp;
+        const calcMaxMana = getMaxMana(state);
+        if (state.mana > calcMaxMana) state.mana = calcMaxMana;
+        if (state.pu > state.maxPu) state.pu = state.maxPu;
+        if (state.pu < 0) state.pu = 0;
+
+        document.getElementById("chk-auto-sync").checked = Boolean(appState.autoSync);
+        document.body.classList.toggle("theme-amber", appState.theme === "amber");
+        document.getElementById("btn-theme").textContent = appState.theme === "amber" ? "ЭКРАН: ЯНТАРНЫЙ" : "ЭКРАН: ЗЕЛЁНЫЙ";
+
+        // Roster select (фильтровано по уровню допуска)
+        const charSelect = document.getElementById("char-select");
+        charSelect.innerHTML = visibleRoster.map(c => `<option value="${c.id}">${c.name} (Ур. ${c.level}, ${c.race})</option>`).join("");
+        charSelect.value = state.id;
+        document.getElementById("btn-char-del").disabled = visibleRoster.length <= 1;
+
+        const op = getOpStats(state);
+        const maxMana = getMaxMana(state);
+        const audit = runGmAudit(state);
+
+        const gmBadge = document.getElementById("gm-quick-badge");
+        if (audit.allOk) {
+          gmBadge.textContent = "ГМ-ПРОВЕРКА: ОК";
+          gmBadge.className = "badge";
+        } else {
+          gmBadge.textContent = "ГМ-ПРОВЕРКА: ЕСТЬ НАРУШЕНИЯ!";
+          gmBadge.className = "badge badge-danger blink-alert";
+        }
+
+        // Header bars
+        document.getElementById("hdr-name").textContent = state.name || "Без имени";
+        document.getElementById("hdr-race").textContent = state.race;
+        document.getElementById("hdr-lvl").textContent = state.level;
+        document.getElementById("hdr-xp").textContent = state.xp;
+        document.getElementById("bar-xp").style.width = Math.min(100, (state.xp / 20) * 100) + "%";
+
+        document.getElementById("hdr-op-free").textContent = op.free;
+        document.getElementById("hdr-op-total").textContent = op.total;
+        document.getElementById("hdr-op-spent").textContent = op.spent;
+        document.getElementById("skills-op-free").textContent = op.free;
+
+        document.getElementById("hdr-hp-text").textContent = `${state.hp} / ${state.maxHp}`;
+        const hpPct = state.maxHp > 0 ? Math.min(100, (state.hp / state.maxHp) * 100) : 0;
+        const barHp = document.getElementById("bar-hp");
+        barHp.style.width = hpPct + "%";
+        barHp.classList.toggle("danger", state.hp === 0 || hpPct < 25);
+
+        document.getElementById("hdr-pu-text").textContent = `${state.pu} / ${state.maxPu}`;
+        const puPct = state.maxPu > 0 ? Math.min(100, (state.pu / state.maxPu) * 100) : 0;
+        const barPu = document.getElementById("bar-pu");
+        barPu.style.width = puPct + "%";
+        barPu.classList.toggle("warn", state.pu > 0 && puPct < 40);
+
+        document.getElementById("hdr-mana-text").textContent = `${state.mana} / ${maxMana}`;
+        const manaPct = maxMana > 0 ? Math.min(100, (state.mana / maxMana) * 100) : 0;
+        document.getElementById("bar-mana").style.width = manaPct + "%";
+
+        // Alerts
+        const alertsEl = document.getElementById("status-alerts");
+        const alerts = [];
+        if (state.hp <= 0) alerts.push(`<span class="badge badge-danger blink-alert">0 ХП: СМЕРТЕЛЬНОЕ СОСТОЯНИЕ (-10 к стрельбе, кругов: ${state.mortalRounds})</span>`);
+        if (state.burnout) alerts.push(`<span class="badge badge-danger">ВЫГОРАНИЕ МАНЫ</span>`);
+        const spSumAlert = Object.values(state.special).reduce((a, b) => a + Number(b || 0), 0);
+        if (spSumAlert !== 40) alerts.push(`<span class="badge badge-danger">S.P.E.C.I.A.L.: ${spSumAlert} / 40 (ОШИБКА)</span>`);
+        if (op.free < 0) alerts.push(`<span class="badge badge-danger">ПЕРЕРАСХОД ОП (${op.free})</span>`);
+        if (Array.isArray(state.sceneEffects)) {
+          state.sceneEffects.forEach(ef => {
+            const cls = ef.category === "Бафф / Эффект" ? "badge" : "badge badge-warn";
+            const dur = ef.rounds > 0 ? ` [${ef.rounds} кр.]` : "";
+            alerts.push(`<span class="${cls}">${ef.category}: ${ef.name}${dur}</span>`);
+          });
+        }
+        if (alerts.length) {
+          alertsEl.innerHTML = alerts.join("");
+          alertsEl.classList.remove("hidden");
+        } else {
+          alertsEl.classList.add("hidden");
+        }
+
+        // Profile inputs
+        document.getElementById("inp-name").value = state.name;
+        document.getElementById("inp-race").value = state.race;
+        document.getElementById("inp-caps").value = state.caps;
+        document.getElementById("inp-condition").value = state.condition;
+        document.getElementById("inp-level").value = state.level;
+        document.getElementById("inp-xp").value = state.xp;
+        document.getElementById("inp-bonus-op").value = state.bonusOp || 0;
+        document.getElementById("inp-notes").value = state.notes;
+
+        // S.P.E.C.I.A.L.
+        const specialNames = {
+          "СИЛ": "Сила (ближний бой, отбор оружия)",
+          "ВОС": "Восприятие (дальний бой)",
+          "ВЫН": "Выносливость (запас маны)",
+          "ХАР": "Харизма (общение, торговля)",
+          "ИНТ": "Интеллект (заклинания, каст)",
+          "ЛОВ": "Ловкость (уворот, защита)",
+          "УДЧ": "Удача (криты и случайности)"
+        };
+        const spContainer = document.getElementById("special-list");
+        let sumSp = 0;
+        const disDebuffs = getDiseaseDebuffs(state);
+        spContainer.innerHTML = Object.keys(state.special).map(k => {
+          const val = state.special[k];
+          sumSp += val;
+          const mk = getStatModKey(k);
+          const modVal = mk ? (disDebuffs[mk] || 0) : 0;
+          const modBadge = modVal !== 0
+            ? `<span class="text-xs text-[var(--danger)] font-bold" title="Дебафф от болезней/зависимости">(${modVal})</span>`
+            : "";
+          return `
+            <div class="pip-subbox p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm">${k} ${modBadge}</div>
+                <div class="text-[11px] opacity-70">${specialNames[k]}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button class="pip-btn sp-dec" data-stat="${k}" type="button">-</button>
+                <span class="w-7 text-center font-bold text-base crt-glow">${val}</span>
+                <button class="pip-btn sp-inc" data-stat="${k}" type="button">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const profDisEl = document.getElementById("profile-diseases-list");
+        if (profDisEl) {
+          const activeDis = (state.sceneEffects || []).filter(ef => ef.category === "Болезнь / ЗППП" || ef.category === "Зависимость");
+          profDisEl.innerHTML = activeDis.map(ef => `
+            <span class="badge badge-danger" title="${ef.note || ""}">
+              <span>${ef.name}</span>
+              <button class="gm-ef-del ml-1 font-bold cursor-pointer" data-id="${ef.id}" type="button" title="Вылечить / снять">×</button>
+            </span>
+          `).join("");
+        }
+        refreshRaceCatalogs(state.race);
+        renderInjurySilhouette(state);
+        const spFree = 40 - sumSp;
+        const spFreeEl = document.getElementById("special-free");
+        spFreeEl.textContent = spFree;
+        spFreeEl.className = spFree !== 0 ? "text-[var(--danger)]" : "";
+        document.getElementById("special-sum").textContent = sumSp;
+
+        // Подсветка вкладок: красная при переборе/нарушении (error), янтарная/ярко-рыжая при недоборе (warn)
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const st = audit.tabStates && audit.tabStates[btn.dataset.tab];
+          btn.classList.toggle("tab-error", st === "error");
+          btn.classList.toggle("tab-warn", st === "warn");
+        });
+
+        document.getElementById("drv-hp").textContent = calcMaxHp;
+        document.getElementById("drv-mana").textContent = maxMana;
+        document.getElementById("drv-spells").textContent = getExtraSpellsMax(state);
+        document.getElementById("drv-magic-type").textContent = canCastRace(state.race) ? "Активный каст + Телекинез" : "Пассивные баффы";
+        const rInfo = RACE_DATA[state.race] || RACE_DATA["Другая"];
+        document.getElementById("racial-buffs-content").innerHTML = `
+          <div><strong>Баффы:</strong> ${rInfo.buffs}</div>
+          <div><strong>Дебаффы:</strong> ${rInfo.debuffs}</div>
+          <div><strong>Магия:</strong> ${rInfo.magic}</div>
+        `;
+
+        // Skills
+        const skContainer = document.getElementById("skills-list");
+        skContainer.innerHTML = state.skills.map(s => {
+          const active = s.points >= s.min;
+          const statusBadge = s.min > 0
+            ? (active ? `<span class="badge">АКТИВНА (≥${s.min})</span>` : `<span class="badge badge-warn">ПОРОГ: МИН. ${s.min}</span>`)
+            : "";
+          return `
+            <div class="pip-subbox p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-sm truncate">${s.name}</span>
+                  <span class="badge">${s.stat}</span>
+                  ${statusBadge}
+                </div>
+                <div class="text-[11px] opacity-75 mt-0.5">Бонус к 1d100: +${s.points} (макс. 20)${SKILL_DESCRIPTIONS[s.name] ? " · " + SKILL_DESCRIPTIONS[s.name] : ""}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button class="pip-btn sk-dec" data-id="${s.id}" type="button" ${s.points <= 0 ? "disabled" : ""}>-</button>
+                <span class="w-7 text-center font-bold text-sm">${s.points}</span>
+                <button class="pip-btn sk-inc" data-id="${s.id}" type="button" ${s.points >= 20 ? "disabled" : ""}>+</button>
+                <button class="pip-btn pip-btn-danger sk-del text-xs" data-id="${s.id}" type="button" title="Удалить">×</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // Combat & Mana
+        document.getElementById("inp-hp").value = state.hp;
+        document.getElementById("hp-max-lbl").textContent = calcMaxHp;
+        document.getElementById("inp-pu").value = state.pu;
+        document.getElementById("inp-max-pu").value = state.maxPu;
+        const armorSel = document.getElementById("inp-armor-select");
+        const armorDesc = document.getElementById("armor-desc-lbl");
+        if (armorSel) {
+          const curArmorName = state.armorName || "";
+          const foundIdx = ARMOR_CATALOG.findIndex(a => a.name === curArmorName);
+          armorSel.value = foundIdx >= 0 ? String(foundIdx) : "0";
+          if (armorDesc) {
+            const aObj = ARMOR_CATALOG[Number(armorSel.value)] || ARMOR_CATALOG[0];
+            armorDesc.textContent = aObj.desc;
+          }
+        }
+        document.getElementById("inp-mana").value = state.mana;
+        document.getElementById("mana-max-lbl").textContent = maxMana;
+
+        document.getElementById("mortal-panel").classList.toggle("hidden", state.hp > 0);
+        document.getElementById("mortal-rounds").textContent = state.mortalRounds;
+        document.getElementById("burnout-banner").classList.toggle("hidden", !state.burnout);
+
+        const magicBadge = document.getElementById("magic-race-badge");
+        const canCast = canCastRace(state.race);
+        const spellForm = document.getElementById("form-add-spell");
+        document.getElementById("inp-mana").disabled = !canCast;
+        document.getElementById("btn-mana-full").disabled = !canCast;
+        if (canCast) {
+          magicBadge.textContent = "Каст доступен";
+          magicBadge.className = "badge";
+          spellForm.classList.remove("hidden");
+        } else {
+          magicBadge.textContent = "Только пассив. баффы (без маны и заклинаний)";
+          magicBadge.className = "badge badge-warn";
+          spellForm.classList.add("hidden");
+        }
+
+        const extraCount = state.spells.filter(sp => !sp.name.toLowerCase().includes("телекинез")).length;
+        document.getElementById("spells-used-lbl").textContent = extraCount;
+        document.getElementById("spells-max-lbl").textContent = getExtraSpellsMax(state);
+
+        document.getElementById("spells-list").innerHTML = state.spells.map(sp => `
+          <div class="pip-subbox p-2 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-sm">${sp.name} <span class="badge">Ур. ${sp.level}</span></div>
+              <div class="opacity-75">Стоимость: ${sp.cost} маны</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="pip-btn sp-cast" data-id="${sp.id}" type="button">КАСТ (-${sp.cost})</button>
+              <button class="pip-btn pip-btn-danger sp-del" data-id="${sp.id}" type="button">×</button>
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("items-list").innerHTML = state.items.map(it => `
+          <div class="pip-subbox p-2 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-sm">${it.name}</div>
+              <div class="opacity-75">${it.desc || "—"}</div>
+            </div>
+            <button class="pip-btn pip-btn-danger it-del" data-id="${it.id}" type="button">×</button>
+          </div>
+        `).join("");
+
+        document.getElementById("craft-list").innerHTML = state.crafts.map(cr => `
+          <div class="pip-subbox p-2 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-sm">${cr.name} <span class="badge">Порог ${cr.dc}</span></div>
+              <div class="opacity-75">${cr.mats}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button class="pip-btn cr-roll" data-id="${cr.id}" type="button">СКРАФТИТЬ</button>
+              <button class="pip-btn pip-btn-danger cr-del" data-id="${cr.id}" type="button">×</button>
+            </div>
+          </div>
+        `).join("");
+
+        // Roll select
+        const rollSelect = document.getElementById("roll-skill-select");
+        const prevVal = rollSelect.value;
+        rollSelect.innerHTML = state.skills.map(s => `<option value="${s.id}">${s.name} (+${s.points}, ${s.stat})</option>`).join("");
+        if (prevVal && state.skills.some(s => s.id === prevVal)) rollSelect.value = prevVal;
+
+        const histEl = document.getElementById("roll-history");
+        histEl.innerHTML = state.rollLog.length === 0
+          ? `<div class="opacity-60">Журнал пуст.</div>`
+          : state.rollLog.map(r => `
+            <div class="pip-subbox p-2 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold">${r.label} <span class="opacity-60 font-normal">[${r.time || "—"}]</span></div>
+                <div class="opacity-75">${r.detail}</div>
+              </div>
+              <div class="text-base font-bold crt-glow shrink-0">${r.total}</div>
+            </div>
+          `).join("");
+
+        // GM Panel
+        document.getElementById("gm-checks-list").innerHTML = audit.checks.map(ch => `
+          <div class="pip-subbox p-2 flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold">${ch.title}</div>
+              <div class="opacity-75">${ch.detail}</div>
+            </div>
+            <span class="badge ${ch.ok ? "" : "badge-danger"} shrink-0">${ch.ok ? "ОК" : "НАРУШЕНИЕ"}</span>
+          </div>
+        `).join("");
+
+        const auditEl = document.getElementById("gm-audit-log");
+        auditEl.innerHTML = (state.auditLog && state.auditLog.length)
+          ? state.auditLog.map(a => `<div class="pip-subbox p-1.5 flex gap-2"><span class="opacity-60 shrink-0">[${a.time}]</span><span>${a.msg}</span></div>`).join("")
+          : `<div class="opacity-60">Записей пока нет.</div>`;
+
+        // Живые трекеры сцены для активного персонажа
+        const sceneCharLbl = document.getElementById("gm-scene-char-name");
+        if (sceneCharLbl) sceneCharLbl.textContent = state.name;
+        const sceneListEl = document.getElementById("gm-scene-effects-list");
+        if (sceneListEl) {
+          const effects = Array.isArray(state.sceneEffects) ? state.sceneEffects : [];
+          sceneListEl.innerHTML = effects.length === 0
+            ? `<div class="opacity-60">У персонажа «${state.name}» пока нет активных эффектов, травм или зависимостей в сцене.</div>`
+            : effects.map(ef => `
+              <div class="pip-subbox p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge ${ef.category === "Бафф / Эффект" ? "" : "badge-warn"}">${ef.category}</span>
+                    <span class="font-bold truncate">${ef.name}</span>
+                    <span class="badge">${ef.rounds > 0 ? ef.rounds + " кр." : "Постоянный"}</span>
+                  </div>
+                  <div class="opacity-75 mt-0.5">${ef.note || "Без доп. заметки"}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button class="pip-btn gm-ef-dec" data-id="${ef.id}" type="button" title="-1 круг">-1</button>
+                  <button class="pip-btn gm-ef-inc" data-id="${ef.id}" type="button" title="+1 круг">+1</button>
+                  <button class="pip-btn pip-btn-danger gm-ef-del" data-id="${ef.id}" type="button" title="Снять">×</button>
+                </div>
+              </div>
+            `).join("");
+        }
+
+        // Расширенный лог бросков
+        renderExtendedRollLog();
+
+        // Сводная таблица отряда
+        document.getElementById("gm-roster-tbody").innerHTML = visibleRoster.map(c => {
+          const cop = getOpStats(c);
+          const caudit = runGmAudit(c);
+          const isCur = c.id === state.id;
+          const efCount = Array.isArray(c.sceneEffects) ? c.sceneEffects.length : 0;
+          return `
+            <tr class="border-b border-[var(--primary-dim)] ${isCur ? "bg-[var(--primary-faint)]" : ""}">
+              <td class="py-1.5 px-2 font-bold">${c.name}</td>
+              <td class="py-1.5 px-2">${c.race}</td>
+              <td class="py-1.5 px-2">${c.level}</td>
+              <td class="py-1.5 px-2">${c.hp}/${getMaxHp(c)}</td>
+              <td class="py-1.5 px-2">${c.pu}/${c.maxPu}</td>
+              <td class="py-1.5 px-2">${c.mana}/${getMaxMana(c)}</td>
+              <td class="py-1.5 px-2">${cop.spent}/${cop.total}</td>
+              <td class="py-1.5 px-2">${efCount > 0 ? `<span class="badge badge-warn">${efCount} акт.</span>` : "—"}</td>
+              <td class="py-1.5 px-2"><span class="badge ${caudit.allOk ? "" : "badge-danger"}">${caudit.allOk ? "ОК" : "ОШИБКА"}</span></td>
+              <td class="py-1.5 px-2"><button class="pip-btn gm-switch" data-id="${c.id}" type="button">${isCur ? "ТЕКУЩИЙ" : "ОТКРЫТЬ"}</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        // Блок Создателя (Ур. 2)
+        const codesEl = document.getElementById("gm-creator-codes-list");
+        if (codesEl && currentAuth.level >= 2) {
+          const codesMap = getAuthCodesMap();
+          codesEl.innerHTML = Object.keys(codesMap).map(code => {
+            const info = codesMap[code];
+            return `
+              <div class="pip-subbox p-2">
+                <div class="font-bold">${code}</div>
+                <div class="opacity-75">Уровень ${info.level} — ${info.label}</div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const editable = canEditChar(state);
+        const accessTabBtn = document.querySelector('.tab-btn[data-tab="access"]');
+        if (accessTabBtn) accessTabBtn.classList.toggle("hidden", !editable);
+        if (!editable && !document.getElementById("tab-access").classList.contains("hidden")) {
+          document.querySelector('.tab-btn[data-tab="stat"]').click();
+        }
+        const accessNameEl = document.getElementById("access-char-name");
+        const accessStatusEl = document.getElementById("access-code-status");
+        if (accessNameEl) accessNameEl.textContent = state.name;
+        if (accessStatusEl) {
+          accessStatusEl.textContent = state.editCodeHash
+            ? "Установлен личный пароль (хэш)"
+            : "Пароль ещё не задан (доступ только у Админа/Создателя)";
+        }
+        applySheetReadOnlyState(editable, state);
+
+        const saveBtn = document.getElementById("btn-cloud-save");
+        if (dirtyIds.has(state.id)) {
+          saveBtn.textContent = "☁ СОХРАНИТЬ В ОБЛАКО *";
+          saveBtn.classList.add("blink-alert");
+        } else {
+          saveBtn.textContent = "☁ СОХРАНИТЬ В ОБЛАКО";
+          saveBtn.classList.remove("blink-alert");
+        }
+
+        saveAppState();
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.dataset.tab;
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+          document.getElementById("tab-" + target).classList.remove("hidden");
+        });
+      });
+
+      // Roster actions
+      document.getElementById("char-select").addEventListener("change", e => {
+        appState.activeId = e.target.value;
+        render();
+      });
+
+      document.getElementById("btn-char-new").addEventListener("click", () => {
+        document.getElementById("create-char-name").value = "Новый персонаж #" + (appState.roster.length + 1);
+        document.getElementById("create-char-code").value = "";
+        document.getElementById("char-create-modal").classList.remove("hidden");
+        document.getElementById("create-char-code").focus();
+      });
+
+      document.getElementById("btn-create-modal-close").addEventListener("click", () => {
+        document.getElementById("char-create-modal").classList.add("hidden");
+      });
+
+      document.getElementById("form-char-create").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("create-char-name").value.trim() || "Новый персонаж";
+        const rawCode = document.getElementById("create-char-code").value.trim();
+        if (!rawCode) return;
+        const codeHash = hashAccessCode(rawCode);
+        const c = createCharacter({ name, editCodeHash: codeHash });
+        unlockedChars[c.id] = codeHash;
+        saveUnlockedChars();
+        markDirty(c.id);
+        appState.roster.push(c);
+        appState.activeId = c.id;
+        document.getElementById("create-char-code").value = "";
+        document.getElementById("char-create-modal").classList.add("hidden");
+        render();
+        showToast(`Создан и разблокирован лист: ${name}`);
+      });
+
+      document.getElementById("btn-char-dup").addEventListener("click", () => {
+        const src = activeChar();
+        if (!canEditChar(src)) {
+          showToast("Нельзя дублировать чужую анкету без кода доступа!");
+          return;
+        }
+        const copy = JSON.parse(JSON.stringify(src));
+        copy.id = "char_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        copy.name = src.name + " (копия)";
+        logAudit(copy, `Клонирован из листа «${src.name}»`);
+        appState.roster.push(copy);
+        appState.activeId = copy.id;
+        render();
+        showToast("Лист продублирован!");
+      });
+
+      async function cloudDeleteChar(charId) {
+        const url = (appState.cloudUrl || getConfigCloudUrl() || "").trim();
+        if (!url || !charId) return;
+        try {
+          setCloudStatus("ОБЛАКО: УДАЛЕНИЕ...", false, false);
+          const res = await fetch(url, {
+            method: "POST",
+            mode: "cors",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "deleteChar", id: charId })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
+          } else {
+            throw new Error((data && data.error) || "Ошибка удаления");
+          }
+        } catch (err) {
+          setCloudStatus("ОБЛАКО: ОШИБКА УДАЛЕНИЯ", false, true);
+          showToast("Не удалось удалить из БД: " + (err && err.message ? err.message : "сеть/CORS"));
+        }
+      }
+
+      document.getElementById("btn-char-del").addEventListener("click", async () => {
+        const vis = getVisibleRoster();
+        if (vis.length <= 1) return;
+        const cur = activeChar();
+        if (!canEditChar(cur)) {
+          showToast("Нельзя удалить анкету без кода доступа или прав Админа!");
+          return;
+        }
+        appState.roster = appState.roster.filter(x => x.id !== cur.id);
+        const nextVis = getVisibleRoster();
+        if (nextVis.length > 0) appState.activeId = nextVis[0].id;
+        render();
+        await cloudDeleteChar(cur.id);
+        showToast(`Удалён лист: ${cur.name}`);
+      });
+
+      // Share link for GM (#s=...)
+      document.getElementById("btn-share-link").addEventListener("click", () => {
+        const c = activeChar();
+        const jsonStr = JSON.stringify(c);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#s=${encoded}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => showToast("Ссылка для ГМа скопирована!")).catch(() => fallbackCopy(shareUrl));
+        } else {
+          fallbackCopy(shareUrl);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Ссылка для ГМа скопирована!"); }
+        catch (e) { showToast("Не удалось скопировать ссылку"); }
+        document.body.removeChild(ta);
+      }
+
+      // Theme
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        appState.theme = appState.theme === "green" ? "amber" : "green";
+        render();
+      });
+
+      // Profile bindings
+      document.getElementById("inp-name").addEventListener("change", e => {
+        const c = activeChar();
+        const old = c.name;
+        c.name = e.target.value.trim() || "Без имени";
+        if (old !== c.name) logAudit(c, `Имя: «${old}» → «${c.name}»`);
+        render();
+      });
+      document.getElementById("inp-race").addEventListener("change", e => {
+        const c = activeChar();
+        const newRace = e.target.value;
+        logAudit(c, `Раса: ${c.race} → ${newRace}`);
+        c.race = newRace;
+        if (Array.isArray(c.sceneEffects) && c.sceneEffects.length > 0) {
+          const removed = [];
+          c.sceneEffects = c.sceneEffects.filter(ef => {
+            const catItem = INJURY_CATALOG.find(x => x.name === ef.name) || DISEASE_CATALOG.find(x => x.name === ef.name);
+            if (catItem && !isAllowedForRace(catItem, newRace)) {
+              removed.push(ef.name);
+              return false;
+            }
+            return true;
+          });
+          if (removed.length > 0) {
+            logAudit(c, `Сняты несовместимые с расой «${newRace}» эффекты: ${removed.join(", ")}`);
+          }
+        }
+        if (!canCastRace(newRace)) {
+          let cleared = false;
+          if (c.spells.length > 0) {
+            c.spells = [];
+            cleared = true;
+          }
+          if (c.mana > 0 || c.burnout) {
+            c.mana = 0;
+            c.burnout = false;
+            cleared = true;
+          }
+          if (cleared) {
+            logAudit(c, `Мана и заклинания обнулены (раса «${newRace}» не имеет активного каста)`);
+            showToast(`Раса «${newRace}» без каста — мана и заклинания убраны`);
+          }
+        }
+        render();
+      });
+      document.getElementById("inp-caps").addEventListener("change", e => {
+        const c = activeChar();
+        const val = Math.max(0, Number(e.target.value) || 0);
+        if (c.caps !== val) logAudit(c, `Крышки: ${c.caps} → ${val}`);
+        c.caps = val;
+        render();
+      });
+      document.getElementById("inp-condition").addEventListener("change", e => {
+        const c = activeChar();
+        logAudit(c, `Состояние: «${c.condition}» → «${e.target.value}»`);
+        c.condition = e.target.value;
+        render();
+      });
+      document.getElementById("inp-notes").addEventListener("change", e => {
+        const c = activeChar();
+        c.notes = e.target.value;
+        markDirty(c.id);
+        saveAppState();
+      });
+
+      // Manual level / XP / Bonus OP
+      document.getElementById("inp-level").addEventListener("change", e => {
+        const c = activeChar();
+        const val = Math.max(1, Number(e.target.value) || 1);
+        if (c.level !== val) logAudit(c, `Уровень изменён вручную: ${c.level} → ${val}`);
+        c.level = val;
+        render();
+      });
+      document.getElementById("inp-xp").addEventListener("change", e => {
+        const c = activeChar();
+        const val = Math.max(0, Number(e.target.value) || 0);
+        if (c.xp !== val) logAudit(c, `Опыт изменён вручную: ${c.xp} → ${val}`);
+        c.xp = val;
+        render();
+      });
+      document.getElementById("inp-bonus-op").addEventListener("change", e => {
+        const c = activeChar();
+        const val = Number(e.target.value) || 0;
+        if (c.bonusOp !== val) logAudit(c, `Бонус ОП от ГМа: ${c.bonusOp || 0} → ${val}`);
+        c.bonusOp = val;
+        render();
+      });
+
+      function addXp(amount) {
+        const c = activeChar();
+        c.xp += amount;
+        logAudit(c, `Начислено опыта: +${amount}`);
+        while (c.xp >= 20) {
+          c.xp -= 20;
+          c.level += 1;
+          logAudit(c, `Повышение уровня до ${c.level} (+3 ОС)`);
+          showToast(`Уровень повышен до ${c.level}! (+3 ОС)`);
+        }
+        render();
+      }
+      document.getElementById("btn-add-xp-5").addEventListener("click", () => addXp(5));
+      document.getElementById("btn-add-xp-10").addEventListener("click", () => addXp(10));
+      document.getElementById("btn-add-xp-20").addEventListener("click", () => addXp(20));
+      document.getElementById("btn-lvl-down").addEventListener("click", () => { const c = activeChar(); if (c.level > 1) { c.level -= 1; logAudit(c, `Уровень снижен до ${c.level}`); render(); } });
+
+      // Delegated clicks
+      document.addEventListener("click", e => {
+        const t = e.target;
+        const c = activeChar();
+        const mutatingClasses = ["sp-inc","sp-dec","sk-inc","sk-dec","sk-del","sp-cast","sp-del","it-del","cr-del","cr-roll","gm-ef-dec","gm-ef-inc","gm-ef-del"];
+        if (mutatingClasses.some(cls => t.classList.contains(cls)) && !canEditChar(c)) {
+          showToast("Режим только чтение! Введите код этой анкеты.");
+          return;
+        }
+        if (t.classList.contains("sp-inc")) {
+          const k = t.dataset.stat;
+          if (c.special[k] < 10) { c.special[k] += 1; logAudit(c, `${k}: ${c.special[k]-1} → ${c.special[k]}`); render(); }
+        } else if (t.classList.contains("sp-dec")) {
+          const k = t.dataset.stat;
+          if (c.special[k] > 1) { c.special[k] -= 1; logAudit(c, `${k}: ${c.special[k]+1} → ${c.special[k]}`); render(); }
+        } else if (t.classList.contains("sk-inc")) {
+          const s = c.skills.find(x => x.id === t.dataset.id);
+          if (s && s.points < 20) { s.points += 1; logAudit(c, `Навык «${s.name}»: ${s.points-1} → ${s.points}`); render(); }
+        } else if (t.classList.contains("sk-dec")) {
+          const s = c.skills.find(x => x.id === t.dataset.id);
+          if (s && s.points > 0) { s.points -= 1; logAudit(c, `Навык «${s.name}»: ${s.points+1} → ${s.points}`); render(); }
+        } else if (t.classList.contains("sk-del")) {
+          const s = c.skills.find(x => x.id === t.dataset.id);
+          c.skills = c.skills.filter(x => x.id !== t.dataset.id);
+          if (s) logAudit(c, `Удалён навык «${s.name}»`);
+          render();
+        } else if (t.classList.contains("sp-cast")) {
+          const sp = c.spells.find(x => x.id === t.dataset.id);
+          if (!sp) return;
+          if (c.mana < sp.cost) {
+            c.mana = 0;
+            c.burnout = true;
+            logAudit(c, `ВЫГОРАНИЕ при касте «${sp.name}» (не хватило маны)`);
+            showToast("Недостаточно маны! ВЫГОРАНИЕ — каст не сработал.");
+          } else {
+            c.mana -= sp.cost;
+            logAudit(c, `Каст «${sp.name}» (-${sp.cost} маны, осталось ${c.mana})`);
+            showToast(`Каст «${sp.name}» (-${sp.cost} маны)`);
+          }
+          render();
+        } else if (t.classList.contains("sp-del")) {
+          c.spells = c.spells.filter(x => x.id !== t.dataset.id);
+          render();
+        } else if (t.classList.contains("it-del")) {
+          c.items = c.items.filter(x => x.id !== t.dataset.id);
+          render();
+        } else if (t.classList.contains("cr-del")) {
+          c.crafts = c.crafts.filter(x => x.id !== t.dataset.id);
+          render();
+        } else if (t.classList.contains("cr-roll")) {
+          const cr = c.crafts.find(x => x.id === t.dataset.id);
+          if (!cr) return;
+          const tech = c.skills.find(s => s.id === "tech")?.points || 0;
+          const sci = c.skills.find(s => s.id === "science")?.points || 0;
+          const d100 = Math.floor(Math.random() * 100) + 1;
+          const bonus = Math.max(tech, sci);
+          const total = d100 + bonus;
+          const ok = total >= cr.dc;
+          logAudit(c, `Крафт «${cr.name}»: ${d100}+${bonus}=${total} vs ${cr.dc} (${ok ? "УСПЕХ" : "ПРОВАЛ"})`);
+          const log = document.getElementById("craft-log");
+          log.classList.remove("hidden");
+          log.innerHTML = ok
+            ? `<span class="font-bold">УСПЕХ КРАФТА «${cr.name}»!</span> Выпало ${d100} + ${bonus} = <strong>${total}</strong> (порог ${cr.dc}).`
+            : `<span class="text-[var(--danger)] font-bold">ПРОВАЛ КРАФТА «${cr.name}»!</span> Выпало ${d100} + ${bonus} = <strong>${total}</strong> &lt; ${cr.dc}. Проверьте потерю материалов.`;
+          render();
+        } else if (t.classList.contains("gm-switch")) {
+          appState.activeId = t.dataset.id;
+          render();
+        } else if (t.classList.contains("gm-ef-dec")) {
+          const ef = (c.sceneEffects || []).find(x => x.id === t.dataset.id);
+          if (ef && ef.rounds > 0) {
+            ef.rounds -= 1;
+            logAudit(c, `Эффект «${ef.name}»: осталось кругов ${ef.rounds}`);
+            render();
+          }
+        } else if (t.classList.contains("gm-ef-inc")) {
+          const ef = (c.sceneEffects || []).find(x => x.id === t.dataset.id);
+          if (ef) {
+            ef.rounds = (Number(ef.rounds) || 0) + 1;
+            logAudit(c, `Эффект «${ef.name}»: кругов ${ef.rounds}`);
+            render();
+          }
+        } else if (t.classList.contains("gm-ef-del")) {
+          const ef = (c.sceneEffects || []).find(x => x.id === t.dataset.id);
+          c.sceneEffects = (c.sceneEffects || []).filter(x => x.id !== t.dataset.id);
+          if (ef) logAudit(c, `Снят эффект сцены: «${ef.name}»`);
+          render();
+        }
+      });
+
+      // Forms
+      document.getElementById("new-skill-select").addEventListener("change", e => {
+        const val = e.target.value;
+        const customWrap = document.getElementById("new-skill-custom-wrap");
+        if (val === "__custom__") {
+          customWrap.classList.remove("hidden");
+          document.getElementById("new-skill-name").focus();
+        } else {
+          customWrap.classList.add("hidden");
+          const parts = val.split("|");
+          if (parts.length === 3) {
+            document.getElementById("new-skill-stat").value = parts[1];
+            document.getElementById("new-skill-min").value = parts[2];
+          }
+        }
+      });
+
+      document.getElementById("form-add-skill").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        const selVal = document.getElementById("new-skill-select").value;
+        let name = "";
+        if (selVal === "__custom__") {
+          name = document.getElementById("new-skill-name").value.trim();
+        } else {
+          name = selVal.split("|")[0];
+        }
+        const stat = document.getElementById("new-skill-stat").value;
+        const min = Math.max(0, Math.min(20, Number(document.getElementById("new-skill-min").value) || 0));
+        if (!name) {
+          showToast("Введите название способности!");
+          return;
+        }
+        if (c.skills.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+          showToast(`Способность «${name}» уже есть в листе!`);
+          return;
+        }
+        c.skills.push({ id: "sk_" + Date.now(), name, stat, points: 0, min });
+        logAudit(c, `Добавлен навык «${name}» (${stat}, мин. ${min})`);
+        document.getElementById("new-skill-name").value = "";
+        render();
+      });
+
+      function isAllowedForRace(item, race) {
+        if (!item) return false;
+        if (Array.isArray(item.allowedRaces) && !item.allowedRaces.includes(race)) return false;
+        if (Array.isArray(item.excludedRaces) && item.excludedRaces.includes(race)) return false;
+        return true;
+      }
+
+      function refreshRaceCatalogs(race) {
+        const disSel = document.getElementById("inp-disease-select");
+        if (disSel) {
+          const prev = disSel.value;
+          const allowed = DISEASE_CATALOG.filter(d => isAllowedForRace(d, race));
+          disSel.innerHTML = `<option value="">— Выбрать болезнь / зависимость —</option>` +
+            allowed.map(d => `<option value="${d.name}">${d.name} (${d.note})</option>`).join("");
+          if (allowed.some(d => d.name === prev)) disSel.value = prev;
+        }
+
+        const injSel = document.getElementById("inp-injury-select");
+        if (injSel) {
+          const prev = injSel.value;
+          const allowed = INJURY_CATALOG.filter(d => isAllowedForRace(d, race));
+          injSel.innerHTML = `<option value="">— Выбрать травму —</option>` +
+            allowed.map(d => `<option value="${d.name}">${d.name} (${d.note})</option>`).join("");
+          if (allowed.some(d => d.name === prev)) injSel.value = prev;
+        }
+      }
+
+      function initCatalogDropdowns() {
+        refreshRaceCatalogs(activeChar().race);
+
+        // Броня во вкладке 3
+        const armSel = document.getElementById("inp-armor-select");
+        if (armSel) {
+          armSel.innerHTML = ARMOR_CATALOG.map((a, i) => `<option value="${i}">${a.name}${a.pu !== null ? ` (ПУ ${a.pu})` : ""}</option>`).join("");
+        }
+
+        // Заклинания
+        const spSel = document.getElementById("new-spell-select");
+        if (spSel) {
+          spSel.innerHTML = SPELL_CATALOG.map((sp, i) => `<option value="${i}">${sp.name} (Мана: ${sp.cost}) — ${sp.desc}</option>`).join("") +
+            `<option value="__custom__">Своё заклинание (ввести вручную)...</option>`;
+          document.getElementById("new-spell-cost").value = SPELL_CATALOG[0].cost;
+        }
+
+        // Оружие, Броня, Препараты
+        const itSel = document.getElementById("new-item-select");
+        if (itSel) {
+          const mkOpts = (arr, prefix) => arr.map((x, i) => `<option value="${prefix}:${i}">${x[0]} — ${x[1]}</option>`).join("");
+          itSel.innerHTML =
+            `<optgroup label="Обычное оружие (Таблица 1)">${mkOpts(ITEM_CATALOG.weapons, "weapons")}</optgroup>` +
+            `<optgroup label="Особое оружие (Таблица 1)">${mkOpts(ITEM_CATALOG.specialWeapons, "specialWeapons")}</optgroup>` +
+            `<optgroup label="Броня (Таблица 1)">${mkOpts(ITEM_CATALOG.armor, "armor")}</optgroup>` +
+            `<optgroup label="Препараты и медицина (Таблица 2)">${mkOpts(ITEM_CATALOG.chems, "chems")}</optgroup>` +
+            `<option value="__custom__">Свой предмет (ввести вручную)...</option>`;
+          document.getElementById("new-item-desc").value = ITEM_CATALOG.weapons[0][1];
+        }
+
+        // Крафт
+        const crSel = document.getElementById("new-craft-select");
+        if (crSel) {
+          crSel.innerHTML = CRAFT_CATALOG.map((cr, i) => `<option value="${i}">${cr[0]} (Порог ${cr[2]})</option>`).join("") +
+            `<option value="__custom__">Свой рецепт (ввести вручную)...</option>`;
+          document.getElementById("new-craft-mats").value = CRAFT_CATALOG[0][1];
+          document.getElementById("new-craft-dc").value = CRAFT_CATALOG[0][2];
+        }
+      }
+      initCatalogDropdowns();
+
+      document.getElementById("btn-add-disease").addEventListener("click", () => {
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        const name = document.getElementById("inp-disease-select").value;
+        if (!name) return;
+        const d = DISEASE_CATALOG.find(x => x.name === name);
+        if (!d || !isAllowedForRace(d, c.race)) {
+          showToast(`Болезнь «${name}» несовместима с расой «${c.race}»!`);
+          return;
+        }
+        if (!Array.isArray(c.sceneEffects)) c.sceneEffects = [];
+        const cat = d.name.includes("Зависимость") ? "Зависимость" : "Болезнь / ЗППП";
+        c.sceneEffects.push({
+          id: "ef_" + Date.now(),
+          category: cat,
+          name: d.name,
+          note: d.note,
+          rounds: 0,
+          mods: d.mods
+        });
+        if (d.mods && d.mods.immediateHp) {
+          c.hp = Math.max(0, c.hp + d.mods.immediateHp);
+        }
+        c.condition = c.sceneEffects.map(x => x.name).join(", ") || "Здоров";
+        logAudit(c, `Болезнь/дебафф: «${d.name}» (${d.note})`);
+        document.getElementById("inp-disease-select").value = "";
+        showToast(`Накинут дебафф: ${d.name}`);
+        render();
+      });
+
+      document.getElementById("btn-add-injury").addEventListener("click", () => {
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        const name = document.getElementById("inp-injury-select").value;
+        if (!name) return;
+        const inj = INJURY_CATALOG.find(x => x.name === name);
+        if (!inj || !isAllowedForRace(inj, c.race)) {
+          showToast(`Травма «${name}» несовместима с расой «${c.race}»!`);
+          return;
+        }
+        if (!Array.isArray(c.sceneEffects)) c.sceneEffects = [];
+        c.sceneEffects.push({
+          id: "ef_" + Date.now(),
+          category: "Травма",
+          name: inj.name,
+          note: inj.note,
+          rounds: 0,
+          mods: inj.mods
+        });
+        c.condition = c.sceneEffects.map(x => x.name).join(", ") || "Здоров";
+        logAudit(c, `Травма: «${inj.name}» (${inj.note})`);
+        document.getElementById("inp-injury-select").value = "";
+        showToast(`Добавлена травма: ${inj.name}`);
+        render();
+      });
+
+      document.getElementById("inp-armor-select").addEventListener("change", e => {
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        const armor = ARMOR_CATALOG[Number(e.target.value)];
+        if (!armor) return;
+        c.armorName = armor.name;
+        if (armor.pu !== null) {
+          c.maxPu = armor.pu;
+          c.pu = armor.pu;
+          logAudit(c, `Надета броня «${armor.name}» (ПУ ${armor.pu})`);
+          showToast(`Броня: ${armor.name} (ПУ ${armor.pu})`);
+        } else {
+          logAudit(c, `Выбран ручной режим брони`);
+        }
+        render();
+      });
+
+      document.getElementById("new-spell-select").addEventListener("change", e => {
+        const v = e.target.value;
+        const wrap = document.getElementById("new-spell-custom-wrap");
+        if (v === "__custom__") {
+          wrap.classList.remove("hidden");
+          document.getElementById("new-spell-name").focus();
+        } else {
+          wrap.classList.add("hidden");
+          const sp = SPELL_CATALOG[Number(v)];
+          if (sp) document.getElementById("new-spell-cost").value = sp.cost;
+        }
+      });
+
+      document.getElementById("form-add-spell").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        if (!canCastRace(c.race)) {
+          showToast("Раса с пассивной магией не может учить заклинания!");
+          return;
+        }
+        const selVal = document.getElementById("new-spell-select").value;
+        const name = selVal === "__custom__"
+          ? document.getElementById("new-spell-name").value.trim()
+          : (SPELL_CATALOG[Number(selVal)] ? SPELL_CATALOG[Number(selVal)].name : "");
+        const cost = Math.max(1, Number(document.getElementById("new-spell-cost").value) || 1);
+        const level = Math.max(1, Number(document.getElementById("new-spell-lvl").value) || 1);
+        if (!name) return;
+        c.spells.push({ id: "sp_" + Date.now(), name, cost, level });
+        logAudit(c, `Добавлено заклинание «${name}» (${cost} маны)`);
+        document.getElementById("new-spell-name").value = "";
+        render();
+      });
+
+      document.getElementById("new-item-select").addEventListener("change", e => {
+        const v = e.target.value;
+        const wrap = document.getElementById("new-item-custom-wrap");
+        if (v === "__custom__") {
+          wrap.classList.remove("hidden");
+          document.getElementById("new-item-desc").value = "";
+          document.getElementById("new-item-name").focus();
+        } else {
+          wrap.classList.add("hidden");
+          const [group, idx] = v.split(":");
+          const row = ITEM_CATALOG[group] && ITEM_CATALOG[group][Number(idx)];
+          if (row) document.getElementById("new-item-desc").value = row[1];
+        }
+      });
+
+      document.getElementById("form-add-item").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        const selVal = document.getElementById("new-item-select").value;
+        let name = "";
+        if (selVal === "__custom__") {
+          name = document.getElementById("new-item-name").value.trim();
+        } else {
+          const [group, idx] = selVal.split(":");
+          const row = ITEM_CATALOG[group] && ITEM_CATALOG[group][Number(idx)];
+          if (row) name = row[0];
+        }
+        const desc = document.getElementById("new-item-desc").value.trim();
+        if (!name) return;
+        c.items.push({ id: "it_" + Date.now(), name, desc });
+        logAudit(c, `Добавлен предмет «${name}»`);
+        document.getElementById("new-item-name").value = "";
+        render();
+      });
+
+      document.getElementById("new-craft-select").addEventListener("change", e => {
+        const v = e.target.value;
+        const wrap = document.getElementById("new-craft-custom-wrap");
+        if (v === "__custom__") {
+          wrap.classList.remove("hidden");
+          document.getElementById("new-craft-mats").value = "";
+          document.getElementById("new-craft-dc").value = 40;
+          document.getElementById("new-craft-name").focus();
+        } else {
+          wrap.classList.add("hidden");
+          const cr = CRAFT_CATALOG[Number(v)];
+          if (cr) {
+            document.getElementById("new-craft-mats").value = cr[1];
+            document.getElementById("new-craft-dc").value = cr[2];
+          }
+        }
+      });
+
+      document.getElementById("form-add-craft").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        if (!canEditChar(c)) { showToast("Режим только чтение!"); return; }
+        const selVal = document.getElementById("new-craft-select").value;
+        const name = selVal === "__custom__"
+          ? document.getElementById("new-craft-name").value.trim()
+          : (CRAFT_CATALOG[Number(selVal)] ? CRAFT_CATALOG[Number(selVal)][0] : "");
+        const mats = document.getElementById("new-craft-mats").value.trim();
+        const dc = Math.max(1, Number(document.getElementById("new-craft-dc").value) || 40);
+        if (!name) return;
+        c.crafts.push({ id: "cr_" + Date.now(), name, mats, dc });
+        logAudit(c, `Добавлен рецепт крафта «${name}»`);
+        document.getElementById("new-craft-name").value = "";
+        render();
+      });
+
+      // HP / PU / Mana
+      document.getElementById("inp-hp").addEventListener("change", e => {
+        const c = activeChar();
+        const val = Math.max(0, Math.min(c.maxHp, Number(e.target.value) || 0));
+        if (c.hp !== val) logAudit(c, `ХП: ${c.hp} → ${val}`);
+        c.hp = val;
+        if (c.hp > 0) c.mortalRounds = 3;
+        render();
+      });
+
+      document.getElementById("inp-pu").addEventListener("change", e => {
+        const c = activeChar();
+        if (!canEditChar(c)) { render(); return; }
+        const val = Math.max(0, Math.min(c.maxPu, Number(e.target.value) || 0));
+        if (c.pu !== val) logAudit(c, `ПУ брони: ${c.pu} → ${val}`);
+        c.pu = val;
+        render();
+      });
+      document.getElementById("inp-max-pu").addEventListener("change", e => {
+        const c = activeChar();
+        if (!canEditChar(c)) { render(); return; }
+        c.maxPu = Math.max(0, Number(e.target.value) || 0);
+        if (c.pu > c.maxPu) c.pu = c.maxPu;
+        render();
+      });
+      document.getElementById("inp-mana").addEventListener("change", e => {
+        const c = activeChar();
+        const maxM = getMaxMana(c);
+        const val = Math.max(0, Math.min(maxM, Number(e.target.value) || 0));
+        if (c.mana !== val) logAudit(c, `Мана: ${c.mana} → ${val}`);
+        c.mana = val;
+        render();
+      });
+
+      document.getElementById("btn-heal-5").addEventListener("click", () => {
+        const c = activeChar();
+        const old = c.hp;
+        c.hp = Math.min(c.maxHp, c.hp + 5);
+        if (c.hp > 0) c.mortalRounds = 3;
+        logAudit(c, `Лечение +5 ХП (${old} → ${c.hp})`);
+        render();
+      });
+      document.getElementById("btn-heal-full").addEventListener("click", () => {
+        const c = activeChar();
+        logAudit(c, `Полное восстановление ХП (${c.hp} → ${c.maxHp})`);
+        c.hp = c.maxHp;
+        c.mortalRounds = 3;
+        render();
+      });
+      document.getElementById("btn-repair-pu").addEventListener("click", () => {
+        const c = activeChar();
+        logAudit(c, `Починка брони ПУ (${c.pu} → ${c.maxPu})`);
+        c.pu = c.maxPu;
+        render();
+      });
+      document.getElementById("btn-mana-full").addEventListener("click", () => {
+        const c = activeChar();
+        c.mana = getMaxMana(c);
+        c.burnout = false;
+        logAudit(c, `Восстановление маны до ${c.mana}`);
+        render();
+      });
+      document.getElementById("btn-clear-burnout").addEventListener("click", () => {
+        const c = activeChar();
+        c.burnout = false;
+        render();
+      });
+
+      document.getElementById("btn-apply-dmg").addEventListener("click", () => {
+        const c = activeChar();
+        const dmg = Math.max(0, Number(document.getElementById("inp-dmg").value) || 0);
+        const logEl = document.getElementById("dmg-log");
+        if (c.pu > dmg) {
+          logEl.textContent = `Броня (ПУ ${c.pu}) полностью поглотила ${dmg} урона! Износа нет.`;
+          logAudit(c, `Урон ${dmg}: поглощён бронёй (ПУ ${c.pu})`);
+        } else {
+          const hpLoss = Math.max(0, dmg - c.pu);
+          const oldPu = c.pu;
+          c.hp = Math.max(0, c.hp - hpLoss);
+          if (oldPu < dmg && c.pu > 0) {
+            c.pu = Math.max(0, c.pu - 2);
+            logEl.textContent = `Пробитие! Получено ${hpLoss} урона в ХП. ПУ брони снижена на 2 (${oldPu} → ${c.pu}).`;
+            logAudit(c, `Пробитие ${dmg}: -${hpLoss} ХП, ПУ ${oldPu} → ${c.pu}`);
+          } else {
+            logEl.textContent = `Броня поглотила урон (${oldPu} = ${dmg}), ХП не пострадало.`;
+            logAudit(c, `Урон ${dmg}: поглощён на грани ПУ ${oldPu}`);
+          }
+        }
+        render();
+      });
+
+      document.getElementById("btn-mortal-tick").addEventListener("click", () => {
+        const c = activeChar();
+        if (c.mortalRounds > 0) c.mortalRounds -= 1;
+        logAudit(c, `Смертельное состояние: осталось кругов ${c.mortalRounds}`);
+        render();
+      });
+      document.getElementById("btn-mortal-reset").addEventListener("click", () => {
+        const c = activeChar();
+        c.hp = Math.max(1, c.hp);
+        c.mortalRounds = 3;
+        logAudit(c, `Персонаж стабилизирован (${c.hp} ХП)`);
+        render();
+      });
+
+      // Dice Roller
+      function performRoll(label, statKey, skillId, isRanged) {
+        const c = activeChar();
+        const d100 = Math.floor(Math.random() * 100) + 1;
+        const statVal = getEffectiveStat(c, statKey);
+        const skill = c.skills.find(s => s.id === skillId);
+        const skillBonus = skill && skill.points >= skill.min ? skill.points : 0;
+        const extra = Number(document.getElementById("roll-extra-mod").value) || 0;
+        const mortalPenalty = isRanged && c.hp <= 0 ? -10 : 0;
+        const aimWeapon = document.getElementById("roll-aim-weapon").checked;
+        const isFlight = document.getElementById("roll-in-flight") ? document.getElementById("roll-in-flight").checked : false;
+        const raceModObj = getRacialRollMod(c, skillId, skill ? skill.name : label, isFlight);
+
+        const db = getDiseaseDebuffs(c);
+        let disRollMod = db.allRolls || 0;
+        const sn = (skill ? skill.name : label).toLowerCase();
+        if (skillId === "magic" || sn.includes("магия") || sn.includes("каст")) disRollMod += (db.magicRoll || 0);
+        if (skillId === "dodge" || sn.includes("уворот")) disRollMod += (db.dodgeRoll || 0);
+        if (sn.includes("скрыт")) disRollMod += (db.stealthRoll || 0);
+        if (isRanged) disRollMod += (db.rangedRoll || 0);
+
+        const total = d100 + statVal + skillBonus + raceModObj.mod + disRollMod + extra + mortalPenalty;
+        const parts = [`1d100(${d100})`, `${statKey}(+${statVal})`];
+        if (skill) parts.push(`${skill.name}(+${skillBonus})`);
+        if (raceModObj.mod !== 0) parts.push(`Раса(${raceModObj.label})`);
+        if (disRollMod !== 0) parts.push(`Болезни(${disRollMod > 0 ? "+" + disRollMod : disRollMod})`);
+        if (extra !== 0) parts.push(`Мод(${extra > 0 ? "+" + extra : extra})`);
+        if (mortalPenalty !== 0) parts.push(`0 ХП(-10)`);
+
+        let critText = "";
+        if (aimWeapon && total >= 90 && total <= 100) critText = " 🎯 КРИТ: ПОЛОМКА ОРУЖИЯ (90–100)!";
+        else if (skill && skill.points < skill.min) critText = ` ⚠ Навык неактивен (нужно ${skill.min} ОС)`;
+
+        const detail = parts.join(" + ") + critText;
+        document.getElementById("roll-main-val").textContent = total;
+        document.getElementById("roll-breakdown").textContent = `${label}: ${detail}`;
+
+        if (canEditChar(c)) {
+          c.rollLog.unshift({ time: nowTime(), label, detail, total });
+          if (c.rollLog.length > 30) c.rollLog.pop();
+          logAudit(c, `Бросок «${label}»: ${total} [${detail}]`);
+          cloudPushRoll(c, label, total, detail);
+          render();
+        } else {
+          showToast("Тестовый бросок (без записи в чужую анкету)");
+        }
+      }
+
+      document.querySelectorAll(".quick-roll").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const type = btn.dataset.type;
+          if (type === "melee") performRoll("Ближний бой", "СИЛ", "melee", false);
+          else if (type === "ranged") performRoll("Дальний бой (Стрельба)", "ВОС", "ranged", true);
+          else if (type === "sniper") performRoll("Снайперский выстрел", "ВОС", "sniper", true);
+          else if (type === "heavy") performRoll("Тяжёлое оружие", "ВОС", "heavy", true);
+          else if (type === "dodge") performRoll("Уворот / Защита", "ЛОВ", "dodge", false);
+          else if (type === "magic") performRoll("Каст заклинания", "ИНТ", "magic", false);
+        });
+      });
+
+      document.getElementById("btn-custom-roll").addEventListener("click", () => {
+        const c = activeChar();
+        const skillId = document.getElementById("roll-skill-select").value;
+        const skill = c.skills.find(s => s.id === skillId);
+        if (!skill) return;
+        const isRanged = ["ranged", "heavy", "sniper"].includes(skill.id);
+        performRoll(skill.name, skill.stat, skill.id, isRanged);
+      });
+
+      document.getElementById("btn-clear-log").addEventListener("click", () => {
+        activeChar().rollLog = [];
+        render();
+      });
+
+      // Export / Import / Reset
+      document.getElementById("btn-export").addEventListener("click", () => {
+        const c = activeChar();
+        const blob = new Blob([JSON.stringify(c, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${(c.name || "character").replace(/\s+/g, "_")}_stable.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Лист экспортирован в JSON");
+      });
+
+      document.getElementById("btn-import-trigger").addEventListener("click", () => {
+        document.getElementById("file-import").click();
+      });
+
+      document.getElementById("file-import").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const c = createCharacter(parsed);
+            c.id = "imp_" + Date.now();
+            logAudit(c, "Импортирован из JSON-файла");
+            appState.roster.push(c);
+            appState.activeId = c.id;
+            render();
+            showToast(`Импортирован персонаж: ${c.name}`);
+          } catch (err) {
+            showToast("Ошибка чтения JSON-файла");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        appState = getDefaultAppState();
+        render();
+        showToast("Сброшено к шаблону S.T.A.B.L.E.");
+      });
+
+      let syncTimer = null;
+
+      function setCloudStatus(text, isOk, isErr) {
+        const el = document.getElementById("cloud-status-badge");
+        el.textContent = text;
+        el.className = "badge " + (isErr ? "badge-danger" : (isOk ? "" : "badge-warn"));
+      }
+
+      async function cloudSaveChar(silent) {
+        const url = (appState.cloudUrl || getConfigCloudUrl() || "").trim();
+        if (!url) {
+          if (!silent) showToast("Не задан GAS_URL в config.js!");
+          return;
+        }
+        const c = activeChar();
+        if (!canEditChar(c)) {
+          if (!silent) showToast("Нет доступа на запись! Введите код анкеты или админ-код.");
+          return;
+        }
+        const op = getOpStats(c);
+        const audit = runGmAudit(c);
+        try {
+          setCloudStatus("ОБЛАКО: СОХРАНЕНИЕ...", false, false);
+          const payload = {
+            action: "saveChar",
+            char: c,
+            opSpent: op.spent,
+            opTotal: op.total,
+            auditStatus: audit.allOk ? "ОК" : "НАРУШЕНИЕ"
+          };
+          const res = await fetch(url, {
+            method: "POST",
+            mode: "cors",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            clearDirty(c.id);
+            render();
+            setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
+            if (!silent) showToast(`Сохранено в облако: ${c.name}`);
+          } else {
+            throw new Error((data && data.error) || "Ошибка ответа");
+          }
+        } catch (err) {
+          setCloudStatus("ОБЛАКО: ОШИБКА", false, true);
+          if (!silent) showToast("Ошибка облака: " + (err && err.message ? err.message : "сеть/CORS"));
+        }
+      }
+
+      async function cloudPushRoll(charObj, actionLabel, totalVal, detailStr) {
+        const url = (appState.cloudUrl || "").trim();
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "cors",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "logRoll",
+              charId: charObj.id,
+              charName: charObj.name,
+              rollAction: actionLabel,
+              total: totalVal,
+              detail: detailStr
+            })
+          });
+        } catch (e) { /* ignore silent roll sync error */ }
+      }
+
+      async function cloudLoadAll(silent) {
+        const url = (appState.cloudUrl || getConfigCloudUrl() || "").trim();
+        if (!url) {
+          setCloudStatus("ОБЛАКО: НЕ ПОДКЛЮЧЕНО (НЕТ CONFIG.JS)", false, true);
+          if (!silent) showToast("Укажите GAS_URL в config.js!");
+          return;
+        }
+        try {
+          if (!silent) setCloudStatus("ОБЛАКО: СИНХРОНИЗАЦИЯ...", false, false);
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(`${url}${sep}action=list&_t=${Date.now()}`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.characters)) {
+            const curId = appState.activeId;
+            const localById = new Map(appState.roster.map(x => [x.id, x]));
+            const cloudIds = new Set(data.characters.map(x => x.id));
+
+            // Сохраняем несохранённые локальные правки и новых ещё не отправленных персонажей
+            const merged = data.characters.map(cloudChar => {
+              if (dirtyIds.has(cloudChar.id) && localById.has(cloudChar.id)) {
+                return localById.get(cloudChar.id);
+              }
+              return cloudChar;
+            });
+
+            // Добавляем локальных новых персонажей, которых ещё нет в облаке
+            appState.roster.forEach(localChar => {
+              if (!cloudIds.has(localChar.id) && dirtyIds.has(localChar.id)) {
+                merged.push(localChar);
+              }
+            });
+
+            if (merged.length > 0) {
+              appState.roster = merged;
+              if (appState.roster.some(x => x.id === curId)) {
+                appState.activeId = curId;
+              } else {
+                appState.activeId = appState.roster[0].id;
+              }
+
+              // Если пользователь прямо сейчас печатает в поле — не сбрасываем фокус перерисовкой
+              const tag = document.activeElement && document.activeElement.tagName;
+              const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+              if (!(silent && isTyping)) {
+                render();
+              } else {
+                saveAppState();
+              }
+            }
+            setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
+            if (!silent) showToast(`Загружено анкет из облака: ${data.characters.length}`);
+          } else {
+            throw new Error((data && data.error) || "Неверный формат ответа");
+          }
+        } catch (err) {
+          setCloudStatus("ОБЛАКО: ОШИБКА СЕТИ", false, true);
+          if (!silent) showToast("Не удалось загрузить данные из облака");
+        }
+      }
+
+      function setupAutoSync() {
+        if (syncTimer) {
+          clearInterval(syncTimer);
+          syncTimer = null;
+        }
+        if (appState.autoSync && (appState.cloudUrl || "").trim()) {
+          const ms = (window.STABLE_CLOUD_CONFIG && window.STABLE_CLOUD_CONFIG.AUTO_SYNC_MS) || 10000;
+          syncTimer = setInterval(() => {
+            cloudLoadAll(true);
+          }, ms);
+        }
+      }
+
+      // GM Scene Effect Form & Tick
+      document.getElementById("gm-effect-preset").addEventListener("change", e => {
+        const val = e.target.value;
+        if (!val) return;
+        const [cat, name, note, rounds] = val.split("|");
+        document.getElementById("gm-effect-cat").value = cat;
+        document.getElementById("gm-effect-name").value = name;
+        document.getElementById("gm-effect-note").value = note || "";
+        document.getElementById("gm-effect-rounds").value = rounds || "0";
+      });
+
+      document.getElementById("form-gm-add-effect").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        const category = document.getElementById("gm-effect-cat").value;
+        const name = document.getElementById("gm-effect-name").value.trim();
+        const note = document.getElementById("gm-effect-note").value.trim();
+        const rounds = Math.max(0, Number(document.getElementById("gm-effect-rounds").value) || 0);
+        if (!name) return;
+        if (!Array.isArray(c.sceneEffects)) c.sceneEffects = [];
+        c.sceneEffects.push({ id: "ef_" + Date.now(), category, name, note, rounds });
+        logAudit(c, `Эффект сцены [${category}]: «${name}» (${rounds > 0 ? rounds + " кр." : "постоянный"})`);
+        document.getElementById("gm-effect-preset").value = "";
+        document.getElementById("gm-effect-name").value = "";
+        document.getElementById("gm-effect-note").value = "";
+        document.getElementById("gm-effect-rounds").value = "0";
+        render();
+      });
+
+      document.getElementById("btn-gm-tick-round").addEventListener("click", () => {
+        let expiredCount = 0;
+        getVisibleRoster().forEach(c => {
+          if (!Array.isArray(c.sceneEffects)) return;
+          const next = [];
+          c.sceneEffects.forEach(ef => {
+            if (ef.rounds > 0) {
+              ef.rounds -= 1;
+              if (ef.rounds === 0) {
+                expiredCount += 1;
+                logAudit(c, `Истёк эффект сцены: «${ef.name}»`);
+                return;
+              }
+            }
+            next.push(ef);
+          });
+          c.sceneEffects = next;
+        });
+        showToast(expiredCount > 0 ? `Круг завершён! Истекло эффектов: ${expiredCount}` : "Круг сцены завершён (-1 ко всем таймерам)");
+        render();
+      });
+
+      ["gm-roll-filter-char", "gm-roll-filter-type", "gm-roll-search"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(id === "gm-roll-search" ? "input" : "change", renderExtendedRollLog);
+      });
+
+      async function cloudPing(silent) {
+        const url = (appState.cloudUrl || getConfigCloudUrl() || "").trim();
+        if (!url) {
+          setCloudStatus("ОБЛАКО: НЕ ПОДКЛЮЧЕНО (НЕТ CONFIG.JS)", false, true);
+          if (!silent) showToast("Не задан GAS_URL в config.js!");
+          return false;
+        }
+        try {
+          setCloudStatus("ОБЛАКО: ПРОВЕРКА...", false, false);
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(`${url}${sep}action=ping&_t=${Date.now()}`);
+          const data = await res.json();
+          if (data && data.ok) {
+            setCloudStatus(`ОБЛАКО: ОНЛАЙН (${nowTime()})`, true, false);
+            if (!silent) showToast("Облако онлайн и готово к работе!");
+            return true;
+          }
+          throw new Error((data && data.error) || "Некорректный ответ");
+        } catch (err) {
+          setCloudStatus("ОБЛАКО: ОФФЛАЙН / ОШИБКА", false, true);
+          if (!silent) showToast("Облако недоступно: ошибка сети или скрипта");
+          return false;
+        }
+      }
+
+      document.getElementById("btn-cloud-ping").addEventListener("click", () => cloudPing(false));
+      document.getElementById("btn-cloud-save").addEventListener("click", () => cloudSaveChar(false));
+      document.getElementById("btn-cloud-load").addEventListener("click", () => cloudLoadAll(false));
+      document.getElementById("chk-auto-sync").addEventListener("change", e => {
+        appState.autoSync = e.target.checked;
+        saveAppState();
+        setupAutoSync();
+        if (appState.autoSync) cloudLoadAll(true);
+      });
+
+      function unlockAdminWithCode(rawCode, silent) {
+        const code = String(rawCode || "").trim();
+        const codesMap = getAuthCodesMap();
+        const entry = codesMap[code];
+        if (!entry || Number(entry.level) < 1) {
+          if (!silent) {
+            const errEl = document.getElementById("auth-error");
+            errEl.textContent = "Неверный админ-код (нужен Ур. 1 или Ур. 2)!";
+            errEl.classList.remove("hidden");
+          }
+          return false;
+        }
+        currentAuth = {
+          authenticated: true,
+          code,
+          level: Number(entry.level),
+          label: entry.label || ("Уровень " + entry.level)
+        };
+        try { sessionStorage.setItem(AUTH_SESSION_KEY, code); } catch (e) {}
+        document.getElementById("auth-modal").classList.add("hidden");
+        document.getElementById("auth-error").classList.add("hidden");
+        if (!silent) showToast(`Активирован допуск: Ур. ${currentAuth.level}`);
+        render();
+        return true;
+      }
+
+      document.getElementById("btn-auth-open").addEventListener("click", () => {
+        document.getElementById("auth-error").classList.add("hidden");
+        document.getElementById("auth-code-input").value = "";
+        document.getElementById("auth-modal").classList.remove("hidden");
+        document.getElementById("auth-code-input").focus();
+      });
+
+      document.getElementById("btn-auth-modal-close").addEventListener("click", () => {
+        document.getElementById("auth-modal").classList.add("hidden");
+      });
+
+      document.getElementById("btn-auth-toggle-vis").addEventListener("click", () => {
+        const inp = document.getElementById("auth-code-input");
+        inp.type = inp.type === "password" ? "text" : "password";
+      });
+
+      document.getElementById("form-auth-login").addEventListener("submit", e => {
+        e.preventDefault();
+        unlockAdminWithCode(document.getElementById("auth-code-input").value, false);
+      });
+
+      document.getElementById("btn-auth-logout").addEventListener("click", () => {
+        try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+        currentAuth = { authenticated: true, code: "", level: 0, label: "Житель Стойла (Ур. 0)" };
+        showToast("Допуск сброшен до Уровня 0 (только чтение чужих анкет)");
+        render();
+      });
+
+      document.getElementById("form-unlock-char").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        const entered = document.getElementById("inp-unlock-char-code").value.trim();
+        if (!entered) return;
+        const codesMap = getAuthCodesMap();
+        if (codesMap[entered] && Number(codesMap[entered].level) >= 1) {
+          document.getElementById("inp-unlock-char-code").value = "";
+          unlockAdminWithCode(entered, false);
+          return;
+        }
+        const enteredHash = hashAccessCode(entered);
+        const matchesHash = c.editCodeHash && enteredHash === c.editCodeHash;
+        const matchesLegacy = c.editCode && entered === c.editCode;
+        if (matchesHash || matchesLegacy) {
+          if (matchesLegacy && !c.editCodeHash) {
+            c.editCodeHash = enteredHash;
+            delete c.editCode;
+          }
+          unlockedChars[c.id] = enteredHash;
+          saveUnlockedChars();
+          document.getElementById("inp-unlock-char-code").value = "";
+          showToast(`Анкета «${c.name}» разблокирована для редактирования!`);
+          render();
+        } else {
+          showToast("Неверный код доступа к этой анкете!");
+        }
+      });
+
+      document.getElementById("form-change-char-code").addEventListener("submit", e => {
+        e.preventDefault();
+        const c = activeChar();
+        if (!canEditChar(c)) return;
+        const inp = document.getElementById("inp-char-edit-code");
+        const inpConf = document.getElementById("inp-char-edit-code-confirm");
+        const newCode = inp.value.trim();
+        const confCode = inpConf ? inpConf.value.trim() : newCode;
+        if (!newCode) {
+          showToast("Введите новый код доступа!");
+          return;
+        }
+        if (newCode !== confCode) {
+          showToast("Коды не совпадают!");
+          return;
+        }
+        const newHash = hashAccessCode(newCode);
+        c.editCodeHash = newHash;
+        delete c.editCode;
+        unlockedChars[c.id] = newHash;
+        saveUnlockedChars();
+        inp.value = "";
+        if (inpConf) inpConf.value = "";
+        logAudit(c, "Обновлён личный код доступа анкеты");
+        showToast("Новый пароль анкеты сохранён! Не забудьте нажать «Сохранить в облако».");
+        render();
+      });
+
+      // Инициализация: чтение доступно сразу, проверяем сохранённую админ-сессию
+      let savedCode = "";
+      try { savedCode = sessionStorage.getItem(AUTH_SESSION_KEY) || ""; } catch (e) {}
+      if (savedCode) {
+        unlockAdminWithCode(savedCode, true);
+      }
+
+      appState.cloudUrl = getConfigCloudUrl();
+      setupAutoSync();
+      if (appState.cloudUrl) {
+        setCloudStatus("ОБЛАКО: ПОДКЛЮЧЕНИЕ...", false, false);
+        cloudLoadAll(true);
+      } else {
+        setCloudStatus("ОБЛАКО: НЕ ПОДКЛЮЧЕНО (НЕТ CONFIG.JS)", false, true);
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
