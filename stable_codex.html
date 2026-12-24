@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STABLE-TEC // Архивный терминал-справочник S.T.A.B.L.E.</title>
+  <style>
+    :root {
+      --bg: #050d06;
+      --panel: #08150a;
+      --panel-alt: #0c1e0f;
+      --primary: #1aff80;
+      --primary-dim: #0f9b4d;
+      --primary-faint: rgba(26, 255, 128, 0.12);
+      --primary-glow: rgba(26, 255, 128, 0.35);
+      --danger: #ff4d4d;
+      --warn: #ffcc00;
+      --text: #b8ffd6;
+    }
+
+    body.theme-amber {
+      --bg: #0d0802;
+      --panel: #160e04;
+      --panel-alt: #211506;
+      --primary: #ffb000;
+      --primary-dim: #a87300;
+      --primary-faint: rgba(255, 176, 0, 0.13);
+      --primary-glow: rgba(255, 176, 0, 0.35);
+      --danger: #ff5252;
+      --warn: #ffe066;
+      --text: #ffe5b4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--primary);
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", Menlo, Monaco, Consolas, monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* CRT Scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .crt-glow { text-shadow: 0 0 8px var(--primary-glow); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    #app-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .pip-box {
+      background: var(--panel);
+      border: 1.5px solid var(--primary-dim);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.6), inset 0 0 14px var(--primary-faint);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .pip-subbox {
+      background: var(--panel-alt);
+      border: 1px solid var(--primary-dim);
+      border-radius: 4px;
+      padding: 0.75rem;
+    }
+
+    .pip-btn {
+      background: var(--primary-faint);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pip-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--bg);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .pip-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .pip-btn-active {
+      background: var(--primary);
+      color: var(--bg);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .pip-input {
+      background: #030804;
+      color: var(--text);
+      border: 1px solid var(--primary-dim);
+      border-radius: 4px;
+      padding: 0.48rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      width: 100%;
+    }
+
+    body.theme-amber .pip-input {
+      background: #0a0601;
+    }
+
+    .pip-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px var(--primary-glow);
+    }
+
+    /* Header */
+    .term-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--primary-dim);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0.75;
+    }
+
+    h1 {
+      margin: 0.1rem 0 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--primary-dim);
+      padding-bottom: 0.35rem;
+    }
+
+    /* Search & Breadcrumbs */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .crumb-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 3px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .crumb-link:hover {
+      background: var(--primary-faint);
+      box-shadow: 0 0 6px var(--primary-glow);
+    }
+
+    .crumb-current {
+      font-weight: 700;
+      padding: 0.15rem 0.35rem;
+      color: var(--text);
+    }
+
+    /* Welcome Grid */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 640px) {
+      .quick-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .quick-links-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .info-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    @media (min-width: 520px) {
+      .stats-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-tile {
+      background: var(--panel-alt);
+      border: 1px solid var(--primary-dim);
+      border-radius: 4px;
+      padding: 0.5rem 0.65rem;
+    }
+
+    .stat-tile .lbl {
+      font-size: 0.68rem;
+      opacity: 0.72;
+    }
+
+    .stat-tile .val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Directory Cards (Groups & Subgroups) */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 560px) {
+      .dir-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .dir-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .cat-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--primary-dim);
+      border-radius: 5px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+      color: var(--primary);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: relative;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-faint);
+      box-shadow: 0 0 12px var(--primary-glow);
+      transform: translateY(-1px);
+    }
+
+    .cat-card .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .cat-card .cat-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .cat-card .cat-desc {
+      font-size: 0.76rem;
+      color: var(--text);
+      opacity: 0.82;
+    }
+
+    .badge {
+      border: 1px solid var(--primary-dim);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+      background: var(--panel);
+    }
+
+    .badge-crit {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .badge-warn {
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    /* Item List & Cards */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 780px) {
+      .items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .item-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--primary-dim);
+      border-radius: 5px;
+      padding: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.13s ease, box-shadow 0.13s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .item-card.expanded {
+      border-color: var(--primary);
+      background: var(--primary-faint);
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .item-path {
+      font-size: 0.68rem;
+      opacity: 0.68;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.15rem;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      border: 1px solid var(--primary-dim);
+      border-radius: 3px;
+      padding: 0.1rem 0.38rem;
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .item-details {
+      border-top: 1px dashed var(--primary-dim);
+      padding-top: 0.45rem;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--text);
+      display: none;
+    }
+
+    .item-card.expanded .item-details {
+      display: block;
+    }
+
+    .blink {
+      animation: blinkAnim 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes blinkAnim {
+      to { opacity: 0; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text);
+      opacity: 0.8;
+      border: 1px dashed var(--primary-dim);
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      opacity: 0.62;
+      padding: 0.4rem 0 0.8rem;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER & TOOLBAR -->
+    <header class="pip-box">
+      <div class="term-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"></circle>
+              <path d="M12 4v16M4 12h16"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="kicker">STABLE-TEC INDUSTRIES (TM) // TERMLINK PROTOCOL v1.0</div>
+            <h1 class="crt-glow">S.T.A.B.L.E. — АРХИВНЫЙ СПРАВОЧНИК<span class="blink">_</span></h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-home" class="pip-btn sfx" type="button">[0] ГЛАВНАЯ</button>
+          <button id="btn-sound" class="pip-btn sfx" type="button">ЗВУК: ВКЛ</button>
+          <button id="btn-theme" class="pip-btn sfx" type="button">ЭКРАН: ЗЕЛЁНЫЙ</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <input id="search-input" class="pip-input" type="text" placeholder="> ПОИСК ПО ВСЕМУ АРХИВУ (название, калибр, урон, ПУ, дебафф, материал...)" />
+          <button id="btn-search-clear" class="pip-btn sfx hidden" type="button">ОЧИСТИТЬ</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Навигация"></nav>
+          <button id="btn-back" class="pip-btn sfx hidden" type="button">← НАЗАД</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; padding-top:0.35rem; border-top:1px dashed var(--primary-dim); font-size:0.74rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <span id="sync-status" class="badge">ТАБЛИЦЫ: ЛОКАЛЬНЫЙ КЭШ</span>
+            <span id="sync-source-note" style="opacity:0.75; color:var(--text);">Подключение к Google Sheets через config.js</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <label style="display:inline-flex; align-items:center; gap:0.3rem; cursor:pointer; color:var(--text);">
+              <input id="chk-auto-sync" type="checkbox" checked style="accent-color:var(--primary);" />
+              <span>Авто-синк (60с)</span>
+            </label>
+            <button id="btn-sync-now" class="pip-btn sfx" type="button" style="padding:0.25rem 0.55rem; font-size:0.72rem;">↻ ОБНОВИТЬ ИЗ ТАБЛИЦ</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="app-main"></main>
+
+    <footer>
+      STABLE-TEC INDUSTRIES (TM) // FALLOUT: EQUESTRIA — СПРАВОЧНАЯ БАЗА ТАБЛИЦ 1–3
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      /* ==================== ЗВУКОВОЙ ДВИЖОК (Web Audio API) ==================== */
+      const SOUND_KEY = "stable_codex_sound_v1";
+      let soundEnabled = localStorage.getItem(SOUND_KEY) !== "off";
+      let audioCtx = null;
+      let lastHoverAt = 0;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, endFreq, duration, volume, type) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "square";
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq && endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        }
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      }
+
+      function sfxHover() {
+        const now = performance.now();
+        if (now - lastHoverAt < 55) return;
+        lastHoverAt = now;
+        playTone(1350, 920, 0.022, 0.018, "square");
+      }
+
+      function sfxClick() {
+        playTone(620, 240, 0.045, 0.04, "square");
+        setTimeout(() => playTone(980, 680, 0.025, 0.02, "triangle"), 18);
+      }
+
+      function sfxBack() {
+        playTone(420, 190, 0.055, 0.032, "square");
+      }
+
+      function updateSoundBtn() {
+        const btn = document.getElementById("btn-sound");
+        if (!btn) return;
+        btn.textContent = soundEnabled ? "ЗВУК: ВКЛ" : "ЗВУК: ВЫКЛ";
+        btn.classList.toggle("pip-btn-active", soundEnabled);
+      }
+
+      /* ==================== ТЕМА ЭКРАНА ==================== */
+      const THEME_KEY = "stable_codex_theme_v1";
+      let isAmber = localStorage.getItem(THEME_KEY) === "amber";
+      function applyTheme() {
+        document.body.classList.toggle("theme-amber", isAmber);
+        const btn = document.getElementById("btn-theme");
+        if (btn) btn.textContent = isAmber ? "ЭКРАН: ЯНТАРНЫЙ" : "ЭКРАН: ЗЕЛЁНЫЙ";
+      }
+
+      /* ==================== ИГРОВАЯ БАЗА (ТАБЛИЦЫ 1–3) ==================== */
+      const ARCHIVE = [
+        {
+          id: "weapons",
+          title: "Оружие",
+          short: "Огнестрел, холодное, метательное и энергомагическое",
+          subgroups: [
+            {
+              id: "firearms",
+              title: "Огнестрельное оружие",
+              short: "Пистолеты, ПП, карабины, снайперки, дробовики и тяжёлое",
+              subgroups: [
+                {
+                  id: "pistols",
+                  title: "Пистолеты и револьверы",
+                  short: "Компактное оружие ближней и средней дистанции",
+                  items: [
+                    { name: "Самопальный револьвер", meta: "Стрельба | .357 | 2×6 ур. (2 выстр./ход по 6) | Ближняя | Осечка при 1–5 | Скрытность: ×1.5 ур. вблизи | 60 кр." },
+                    { name: "Пистолет 10мм", meta: "Стрельба | 10мм | 4×3 ур. (4 выстр./ход по 3) | Средняя | Глушитель, ув. магазин | Скрытность: бесшумно (с глуш.), ×1.5 ур. | 150 кр." },
+                    { name: "Револьвер .357 «Полицейский»", meta: "Стрельба | .357 | 3×5 ур. (3 выстр./ход по 5) | Средняя | Быстрая перезарядка | Эффект: крит (90+) оглушает на 1 круг | 180 кр." },
+                    { name: "Боевой пистолет .45", meta: "Стрельба | .45 ACP | 3×5 ур. (3 выстр./ход по 5) | Средняя | Глушитель | Скрытность: бесшумно (с глуш.), ×1.5 ур. | 240 кр." },
+                    { name: "Револьвер .44 Магнум", meta: "Стрельба | .44 | 2×11 ур. (2 выстр./ход по 11) | Средняя | Оптика 2x | Эффект: пробивает 2 ПУ при крите; отдача −2 | 420 кр." },
+                    { name: "Большой Макинтош", meta: "Особое | Стрельба | .44 Магнум | 2×14 ур. (2 выстр./ход по 14) | Эффект: дробление/поломка оружия и −2 ПУ при пробитии; сильный толчок | 1400 кр." }
+                  ]
+                },
+                {
+                  id: "smg",
+                  title: "Пистолеты-пулемёты (ПП)",
+                  short: "Высокая скорострельность и очереди в ближнем бою",
+                  items: [
+                    { name: "Пистолет-пулемёт 10мм", meta: "Стрельба | 10мм | 8×2 ур. (8 выстр./ход по 2) | Очередь | Эффект: подавление (−5 к ответу цели); быстро рвёт лёгкую броню | 290 кр." },
+                    { name: "Пистолет-пулемёт .45", meta: "Стрельба | .45 ACP | 6×3 ур. (6 выстр./ход по 3) | Барабан, приклад | Эффект: подавление (−5 к атаке цели); крит: рваное кровотечение | 380 кр." }
+                  ]
+                },
+                {
+                  id: "rifles",
+                  title: "Карабины, автоматы и арбалеты",
+                  short: "Универсальное оружие средней и дальней дистанции",
+                  items: [
+                    { name: "Охотничий карабин (.308)", meta: "Стрельба | .308 Win | 3×6 ур. (3 выстр./ход по 6) | Дальняя | Оптика | Скрытность: ×1.5 ур. по нетревожной цели | 320 кр." },
+                    { name: "Боевая сбруя с карабином", meta: "Стрельба | 5.56мм | 4×5 ур. (4 выстр./ход по 5) | Без телекинеза и рта | Эффект: +5 к точности на бегу/в полёте | 540 кр." },
+                    { name: "Штурмовая винтовка 5.56мм", meta: "Стрельба | 5.56мм | 5×4 ур. (5 выстр./ход по 4) | Дальняя | Коллиматор, автоогонь | Эффект: подавление (−5 к увороту цели) | 680 кр." },
+                    { name: "Арбалет зебр", meta: "Стрельба | Болты | 2×8 ур. (2 выстр./ход по 8) | Бесшумный | Скрытность: ×2 ур. из засады; Эффект: кровотечение (−2 ХП/ход) | 230 кр." }
+                  ]
+                },
+                {
+                  id: "sniper",
+                  title: "Снайперские винтовки",
+                  short: "Прицельная стрельба на сверхдальние дистанции",
+                  items: [
+                    { name: "Охотничья винтовка (болтовая)", meta: "Снайперское | .308 Win | 2×11 ур. (2 выстр./ход по 11) | Очень дальняя | Оптика 4x, глушитель | Скрытность: ×2 ур., не раскрывает позицию | 490 кр." },
+                    { name: "Снайперская винтовка", meta: "Снайперское | .308/.300 | 3×8 ур. (3 выстр./ход по 8) | Очень дальняя | Расточка +50% дальн. | Скрытность: ×2 ур. при первом выстреле; крит: травма конечности | 750 кр." },
+                    { name: "Антиматериальная винтовка .50", meta: "Снайперское | .50 BMG | 2×18 ур. (2 выстр./ход по 18) | Игнор 8 ПУ; СИЛ 6+ | Скрытность: ×2 ур.; Эффект: дробление костей / разрыв брони (−4 ПУ при пробитии) | 2200 кр." }
+                  ]
+                },
+                {
+                  id: "shotguns",
+                  title: "Дробовики",
+                  short: "Разрушительный урон вплотную и на ближней дистанции",
+                  items: [
+                    { name: "Дробовик-переломка", meta: "Стрельба | 12 кал. | 1×22 ур. (1 выстр./ход по 22) | Ближняя | Обрез | Эффект: разброс, отбрасывание вплотную | 280 кр." },
+                    { name: "Помповый дробовик", meta: "Стрельба | 12 кал. | 1×23 ур. (1 выстр./ход по 23) | Ближняя | Чок | Эффект: сбивание с копыт при крите; −3 ПУ при пробитии | 390 кр." },
+                    { name: "Обрез двустволки", meta: "Стрельба | 12 кал. | 2×12 ур. (2 выстр./ход по 12) | Вплотную | Дуплет (+10 ур.) | Эффект: рваное кровотечение (−3 ХП/ход) и шок | 160 кр." },
+                    { name: "Боевой дробовик «Зачистка»", meta: "Стрельба | 12 кал. | 2×13 ур. (2 выстр./ход по 13) | Ближняя | Барабан | Эффект: подавление вблизи, дробление щитов и укрытий | 780 кр." }
+                  ]
+                },
+                {
+                  id: "heavy",
+                  title: "Тяжёлое оружие",
+                  short: "Пулемёты, гранатомёты, огнемёты и ракетные установки",
+                  items: [
+                    { name: "Лёгкий пулемёт", meta: "Тяжёлое | 5.56мм | 8×3 ур. (8 выстр./ход по 3) | Средняя | Эффект: жёсткое подавление (−10 к атаке цели) | 1100 кр." },
+                    { name: "Огнемёт полевой", meta: "Тяжёлое | Топливо | 2×11 ур. (2 выстр./ход по 11) | Эффект: ожог 2–3 ст. и горение (−3 ХП/ход на 2 кр.); −5 скрытн. | 850 кр." },
+                    { name: "Гранатомёт 40мм", meta: "Тяжёлое | 40мм | 1×28 ур. (1 выстр./ход по 28) | Взрыв 4 м; СИЛ 5+ | Эффект: контузия (−10 к прицелу/касту) и осколки | 1350 кр." },
+                    { name: "Миниган 5мм", meta: "Тяжёлое | 5мм | 10×3 ур. (10 выстр./ход по 3) | СИЛ 7+ | Эффект: тотальное подавление (−15 к действиям) и крошение брони | 2600 кр." },
+                    { name: "Ракетная установка", meta: "Тяжёлое | Ракеты | 1×42 ур. (1 выстр./ход по 42) | Взрыв 6 м | Эффект: контузия, отбрасывание, −5 ПУ всем в зоне | 2900 кр." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "melee",
+              title: "Холодное и контактное оружие",
+              short: "Ударное, клинковое, электродубинки и боевые когти",
+              subgroups: [
+                {
+                  id: "melee-basic",
+                  title: "Обычное холодное",
+                  short: "Трубы, ножи, кастеты, мачете, копья и кувалды",
+                  items: [
+                    { name: "Труба / Монтировка", meta: "Ближний бой | 2×4 ур. (2 удара/ход по 4) | Обмотка (+2 ур.) | Эффект: оглушение при ударе в голову | 25 кр." },
+                    { name: "Боевой нож", meta: "Ближний бой | 2×5 ур. (2 удара/ход по 5) | Метание | Скрытность: ×2 ур. со спины; Эффект: кровотечение (−2 ХП/ход) | 45 кр." },
+                    { name: "Кастет / Накладка на копыто", meta: "Ближний бой | 2×6 ур. (2 удара/ход по 6) | Не занимает рот/ТК | Эффект: дробление/ушиб (крит: трещина кости, −5 к увороту) | 65 кр." },
+                    { name: "Мачете пустоши", meta: "Ближний бой | 2×7 ур. (2 удара/ход по 7) | Эффект: глубокое кровотечение (−3 ХП/ход); Скрытность: ×1.5 ур. | 85 кр." },
+                    { name: "Копьё пустоши", meta: "Ближний бой | 1×14 ур. (1 удар/ход по 14) | +5 против бегущих | Эффект: прокол (игнор 2 ПУ) и кровотечение | 70 кр." },
+                    { name: "Кувалда", meta: "Ближний бой | 1×19 ур. (1 удар/ход по 19) | СИЛ 6+ | Эффект: дробление костей (шанс перелома при крите) и пробитие щитов/брони (+2 износа) | 180 кр." },
+                    { name: "Боевые когти грифона", meta: "Ближний бой | 2×8 ур. (2 удара/ход по 8) | Только грифонам; +5 в пикировании | Эффект: рваное кровотечение (−2 ХП/ход) | 260 кр." }
+                  ]
+                },
+                {
+                  id: "melee-tech",
+                  title: "Технологическое и энерго-контактное",
+                  short: "Энергоячейки, цепные механизмы и силовой удар",
+                  items: [
+                    { name: "Электродубинка", meta: "Ближний бой | Энергоячейка | 2×7 ур. (2 удара/ход по 7) | Эффект: электрошок (оглушение на 1 кр., −1 ЛОВ против роботов) | 210 кр." },
+                    { name: "Цепной тесак (Рипер)", meta: "Ближний бой | Малая батарея | 3×7 ур. (3 удара/ход по 7) | Игнор 3 ПУ; −10 скрытн. | Эффект: сильное кровотечение (−4 ХП/ход), рвёт плоть | 480 кр." },
+                    { name: "Шоковый хлыст рейдеров", meta: "Особое | Ближний | Энергоячейка | 2×9 ур. (2 удара/ход по 9) | Эффект: электрошок (судороги, −5 к броскам), обезоружить/сбить | 680 кр." },
+                    { name: "Силовой кастет «Громовое копыто»", meta: "Особое | Ближний | Энергоячейка | 1×24 ур. (1 удар/ход по 24) | Игнор 5 ПУ | Эффект: дробление костей, отбрасывание на 2 м, оглушение при крите | 1300 кр." }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "throwing",
+              title: "Метательное и гранаты",
+              short: "Взрывчатка, зажигательные и светошумовые средства",
+              items: [
+                { name: "Осколочная граната", meta: "Стрельба (метат.) | 1×24 ур. (1 бросок/ход по 24) | Радиус 3 м | 90 кр." },
+                { name: "Светошумовая граната", meta: "Стрельба (метат.) | 1×4 ур. (1 бросок/ход по 4) | Ослепляет/оглушает (-15 на 1–2 кр.) | 70 кр." },
+                { name: "Коктейль Молотова (особый)", meta: "Особое | Метат. | 1×16 ур. (1 бросок/ход по 16) | Поджигает область на 2 круга | 50 кр." }
+              ]
+            },
+            {
+              id: "energy-magic",
+              title: "Энергомагическое и особое оружие",
+              short: "Лазерное, плазменное, крио-, импульсное и магическое",
+              subgroups: [
+                {
+                  id: "laser",
+                  title: "Лазерное и импульсное",
+                  short: "Точное оружие без отдачи и анти-робот вооружение",
+                  items: [
+                    { name: "Лазерный пистолет", meta: "Особое | Стрельба | Энергоячейка | 2×8 ур. (2 выстр./ход по 8) | +5 к попаданию; поджог при 95–100 | 450 кр." },
+                    { name: "Лазерная винтовка", meta: "Особое | Стрельба | МЯ-батарея | 2×11 ур. (2 выстр./ход по 11) | +5 к попаданию; без отдачи | 950 кр." },
+                    { name: "Лазерная снайперская винтовка", meta: "Особое | Снайперское | МЯ-батарея | 3×9 ур. (3 выстр./ход по 9) | Игнор 4 ПУ | Скрытность: ×2 ур. по нетревожной цели; Эффект: прижигание раны | 1750 кр." },
+                    { name: "Гатлинг-лазер «Рассвет»", meta: "Особое | Тяжёлое | Эл. заряд | 8×4 ур. (8 выстр./ход по 4) | Очередь игнорирует 4 ПУ | 3500 кр." },
+                    { name: "Импульсное ружьё", meta: "Особое | Стрельба | Энергоячейка | 2×9 ур. (2 выстр./ход по 9) | x2 урона роботам и силовой броне | 1150 кр." }
+                  ]
+                },
+                {
+                  id: "plasma-cryo",
+                  title: "Плазма, крио и спец-огнемёты",
+                  short: "Прожигает броню, замораживает или сжигает синим пламенем",
+                  items: [
+                    { name: "Плазменный пистолет", meta: "Особое | Стрельба | МЯ-батарея | 1×26 ур. (1 выстр./ход по 26) | Эффект: плавит броню (доп. −2 ПУ) и хим. ожог при пробитии | 1600 кр." },
+                    { name: "Плазменная винтовка", meta: "Особое | Стрельба | МЯ-батарея | 2×15 ур. (2 выстр./ход по 15) | Эффект: плавит броню (−3 ПУ при попадании) и тяжёлый ожог | 2300 кр." },
+                    { name: "Крио-пистолет", meta: "Особое | Стрельба | Крио-капсула | 2×9 ур. (2 выстр./ход по 9) | Эффект: заморозка (−2 ЛОВ, −10 уворот на 2 кр.), обморожение при крите | 1500 кр." },
+                    { name: "Огнемёт «Геенна»", meta: "Особое | Тяжёлое | Топливо+Кристалл | 2×14 ур. (2 выстр./ход по 14) | Эффект: синее пламя (−2 ПУ/ход) и тяжёлый ожог (2–3 кр.) | 2600 кр." }
+                  ]
+                },
+                {
+                  id: "arcane",
+                  title: "Магическое оружие",
+                  short: "Усиливает заклинания и работает на кристаллах",
+                  items: [
+                    { name: "Магический энерго-пистолет", meta: "Особое | Стрельба/Магия | Кристалл | 2×11 ур. (2 выстр./ход по 11) | +3 урона за 2 маны | 1900 кр." },
+                    { name: "Магический карабин «Звёздный залп»", meta: "Особое | Стрельба/Магия | Кристалл | 2×13 ур. (2 выстр./ход по 13) | Заклинание через выстрел | 2400 кр." },
+                    { name: "Боевой жезл аликорна", meta: "Особое | Магия/Ближний | 1×20 ур. (1 удар/ход по 20) | -1 мана на боевые закл.; +5 к касту | 2800 кр." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "armor",
+          title: "Броня и экипировка",
+          short: "Лёгкая, средняя, тяжёлая и силовая броня (ПУ, износ, бонусы)",
+          subgroups: [
+            {
+              id: "armor-light",
+              title: "Лёгкая броня и одежда",
+              short: "ПУ 2–9 | Мобильность, скрытность и небоевые бонусы",
+              items: [
+                { name: "Рваная одежда пустоши", meta: "Броня (Лёгкая) | ПУ 2 | Износ 1 | Без штрафов к скрытности | 20 кр." },
+                { name: "Одежда торговца каравана", meta: "Броня (Лёгкая) | ПУ 3 | Износ 1 | +5 к Красноречию/Торговле | 45 кр." },
+                { name: "Халат учёного Стойла", meta: "Броня (Лёгкая) | ПУ 3 | Износ 1 | +5 к Науке и Медику | 75 кр." },
+                { name: "Комбинезон Стойла", meta: "Броня (Лёгкая) | ПУ 4 | Износ 2 | +1 к ремонту техники Стойла | 60 кр." },
+                { name: "Защитный костюм химзащиты", meta: "Броня (Лёгкая) | ПУ 5 | Износ 2 | +40% сопр. радиации и токсинам; -5 скрытн. | 220 кр." },
+                { name: "Кожаная броня пустоши", meta: "Броня (Лёгкая) | ПУ 7 | Износ 2 | Не сковывает движения | 140 кр." },
+                { name: "Броня зебр-следопытов", meta: "Броня (Лёгкая) | ПУ 8 | Износ 2 | +5 к Скрытности в руинах и лесу | 290 кр." },
+                { name: "Укреплённая кожаная броня", meta: "Броня (Лёгкая) | ПУ 9 | Износ 2 | +1 к переноске груза | 240 кр." }
+              ]
+            },
+            {
+              id: "armor-medium",
+              title: "Средняя броня",
+              short: "ПУ 10–16 | Баланс защиты и подвижности",
+              items: [
+                { name: "Броня рейдера", meta: "Броня (Средняя) | ПУ 10 | Износ 2 | -5 к Красноречию с поселенцами | 190 кр." },
+                { name: "Мантия боевого мага", meta: "Броня (Средняя) | ПУ 10 | Износ 2 | +2 макс. маны, +5 к касту | 850 кр." },
+                { name: "Броня Анклава (лёгкая)", meta: "Броня (Средняя) | ПУ 12 | Износ 2 | Облегчённая для полёта пегасов | 900 кр." },
+                { name: "Металлическая броня пустоши", meta: "Броня (Средняя) | ПУ 13 | Износ 2 | -5 к Скрытности из-за звона пластин | 420 кр." },
+                { name: "Боевая броня Рейнджеров", meta: "Броня (Средняя) | ПУ 14 | Износ 2 | Защита корпуса и конечностей | 550 кр." },
+                { name: "Броня грифонов-наёмников", meta: "Броня (Средняя) | ПУ 14 | Износ 2 | Под крылья; +5 к запугиванию | 700 кр." },
+                { name: "Броня полиции Эквестрии", meta: "Броня (Средняя) | ПУ 15 | Износ 2 | Крепление под кобуру и фонарь | 650 кр." },
+                { name: "Боевая броня Стальной Гвардии", meta: "Броня (Средняя) | ПУ 16 | Износ 2 | Шлем (+2 от сотряс.), ночн. зрение | 950 кр." }
+              ]
+            },
+            {
+              id: "armor-heavy",
+              title: "Тяжёлая броня",
+              short: "ПУ 18–22 | Высокая защита, требования по СИЛ",
+              items: [
+                { name: "Тяжёлая броня наёмника", meta: "Броня (Тяжёлая) | ПУ 18 | Износ 3 | Требует СИЛ 5+; -1 ЛОВ в бою | 1200 кр." },
+                { name: "Броня Анклава (тяжёлая)", meta: "Броня (Тяжёлая) | ПУ 19 | Износ 3 | +30% сопр. газу/радиации; без полёта | 1650 кр." },
+                { name: "Броня Стальных Рейнджеров", meta: "Броня (Тяжёлая) | ПУ 22 | Износ 2 | Требует СИЛ 6+; защита от радиации | 1800 кр." }
+              ]
+            },
+            {
+              id: "armor-power",
+              title: "Силовая броня",
+              short: "ПУ 25–28 | Экзоскелеты Стальных Рейнджеров и Анклава",
+              items: [
+                { name: "Силовая броня Т-45", meta: "Броня (Силовая) | ПУ 25 | Износ 3 | СИЛ 6+/обуч.; +2 СИЛ; +50% рад; -10 скрытн. | 3200 кр." },
+                { name: "Силовая броня Анклава «Аполлон»", meta: "Броня (Силовая) | ПУ 26 | Износ 3 | Лётный модуль; +2 ВОС (визор) | 5200 кр." },
+                { name: "Силовая броня Т-51б", meta: "Броня (Силовая) | ПУ 28 | Износ 3 | +2 СИЛ; не снижает ЛОВ; +70% рад | 4800 кр." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "meds",
+          title: "Медикаменты и провизия",
+          short: "Лечение, антирады, стимуляторы, зелья маны и еда",
+          subgroups: [
+            {
+              id: "meds-heal",
+              title: "Лечение и перевязка",
+              short: "Восстановление ХП и остановка кровотечений",
+              items: [
+                { name: "Бинты", meta: "Препарат | Стоп кровотечение; +5 ХП | Побочка: нет | 15 кр." },
+                { name: "Стерильные бинты", meta: "Препарат | Стоп кровотечение; +10 ХП; ниже риск инфекции | 30 кр." },
+                { name: "Лечебное зелье (Стим-зелье)", meta: "Препарат | +15 ХП | Побочка: лёгкая жажда | 55 кр." },
+                { name: "Супер-зелье здоровья", meta: "Препарат | +35 ХП и снимает лёгкую травму | -1 ЛОВ на 1 круг | 140 кр." },
+                { name: "Целебный порошок зебр", meta: "Препарат | +12 ХП за 3 хода | -1 ВОС на 2 круга | 35 кр." },
+                { name: "Гидра", meta: "Препарат | Лечит переломы (+3 ХП/ход) | Риск зависимости | 125 кр." }
+              ]
+            },
+            {
+              id: "meds-detox",
+              title: "Антирады, антибиотики и детокс",
+              short: "Радиация, инфекции, яды и снятие зависимостей",
+              items: [
+                { name: "Рад-Х (Антирад-бафф)", meta: "Препарат | +50% сопр. радиации на сцену | 60 кр." },
+                { name: "Антирадин", meta: "Препарат | Снимает накопленную радиацию | -1 СИЛ на 1 ход | 80 кр." },
+                { name: "Антибиотик пустоши", meta: "Препарат | Лечит Гниль Пустоши и Кровавый кашель | -5 ВОС на 2 ч | 90 кр." },
+                { name: "Противоядие (Антидот)", meta: "Препарат | Нейтрализует яды | Тошнота (1 круг) | 70 кр." },
+                { name: "Детокс-зелье (Фиксер)", meta: "Препарат | Снимает зависимость | -1 ко всем статам на 2 ч | 110 кр." },
+                { name: "Обеззараживатель воды", meta: "Медицина | Очищает 3 порции грязной воды | 20 кр." }
+              ]
+            },
+            {
+              id: "meds-stims",
+              title: "Стимуляторы и боевая химия",
+              short: "Временные баффы на характеристики, урон и восприятие",
+              items: [
+                { name: "Боевой стимулятор «Дэш»", meta: "Препарат | +2 ЛОВ, +10 уворот (3 кр.) | -2 ЛОВ (2 кр.), риск завис. | 95 кр." },
+                { name: "Ментаты (Тарт-конфеты)", meta: "Препарат | +2 ИНТ, +1 к касту/взлому на сцену | 85 кр." },
+                { name: "Успокоительное (Седатив)", meta: "Препарат | +15 к Выдержке; снимает панику | -1 ЛОВ на сцену | 50 кр." },
+                { name: "Мед-Х (обезболивающее)", meta: "Препарат | +5 ПУ, игнор лёгких травм (4 кр.) | -1 ВЫН после | 85 кр." },
+                { name: "Психо (Ярость)", meta: "Препарат | +6 к урону (3 кр.) | -2 ИНТ/ХАР; откат -2 СИЛ | 110 кр." },
+                { name: "Баффаут", meta: "Препарат | +2 СИЛ, +2 ВЫН, +10 макс. ХП | Откат -2 ВЫН | 100 кр." },
+                { name: "Рад-Скорпионья настойка", meta: "Препарат | +10 к сопр. ядам, +1 СИЛ (1 ч) | -5 скрытность | 65 кр." },
+                { name: "Стимулятор зрения (Кошачий глаз)", meta: "Препарат | Ночное зрение, +1 ВОС | -5 прицел на солнце | 75 кр." }
+              ]
+            },
+            {
+              id: "meds-mana",
+              title: "Зелья маны",
+              short: "Мгновенное восстановление магического ресурса",
+              items: [
+                { name: "Малое зелье маны", meta: "Препарат | +8 маны мгновенно | 75 кр." },
+                { name: "Большое зелье маны", meta: "Препарат | +18 маны мгновенно | Риск перегрева | 190 кр." }
+              ]
+            },
+            {
+              id: "meds-tools",
+              title: "Полевая медицина и инструменты",
+              short: "Шины, жгуты и наборы для проверок Медика",
+              items: [
+                { name: "Полевая шина", meta: "Медицина | Фиксирует перелом | -5 к увороту до снятия | 25 кр." },
+                { name: "Жгут кровоостанавливающий", meta: "Медицина | Мгновенно стопорит сильное кровотечение | 20 кр." },
+                { name: "Полевой хирургический набор", meta: "Медицина | +25 к проверке Медика при тяжёлых травмах | 180 кр." }
+              ]
+            },
+            {
+              id: "meds-food",
+              title: "Провизия и напитки",
+              short: "Восстановление сил, утоление голода и жажды",
+              items: [
+                { name: "Спаркл-Кола", meta: "Провизия | +5 ХП, +4 маны, +5 бодрости | +2 рад | 25 кр." },
+                { name: "Фляга чистой воды / Сухпаёк", meta: "Провизия | Утоляет голод/жажду; +4 ХП при отдыхе | 25 кр." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "craft",
+          title: "Крафт и верстак",
+          short: "Рецепты брони, оружия, гранат, модов и ремонта",
+          subgroups: [
+            {
+              id: "craft-armor",
+              title: "Крафт брони и защиты",
+              short: "Создание, улучшение и ремонт брони",
+              items: [
+                { name: "Тканевый плащ путника", meta: "Порог 30 | Материалы: 3 ткани + 1 кожа (Техник мин. 5)" },
+                { name: "Кожаная броня пустоши", meta: "Порог 45 | Материалы: 4 кожи + 2 ткани + 1 хлам (Техник мин. 5)" },
+                { name: "Усиленный жилет из хлама", meta: "Порог 55 | Материалы: 3 стали + 2 ткани + 2 хлама (Техник мин. 5)" },
+                { name: "Броня зебр-следопытов", meta: "Порог 55 | Материалы: 4 кожи + 3 ткани + 1 травы + образец (Техник мин. 5)" },
+                { name: "Улучшение брони пластинами (+2 ПУ)", meta: "Порог 60 | Материалы: 3 стали + 2 хлама (Техник мин. 5)" },
+                { name: "Металлическая броня пустоши", meta: "Порог 65 | Материалы: 6 стали + 2 кожи + 2 хлама (Техник мин. 5)" },
+                { name: "Боевая броня", meta: "Порог 75 | Материалы: 6 стали + 2 ткани + 2 электр. + чертёж (Техник мин. 5)" },
+                { name: "Защитный костюм химзащиты", meta: "Порог 75 | Материалы: 3 ткани + 2 стекла + 2 реаг. + 1 электр. + чертёж (Техник+Наука)" },
+                { name: "Мантия боевого мага", meta: "Порог 80 | Материалы: 4 ткани + 2 кристалла + 1 электр. + чертёж (Техник+Магия)" },
+                { name: "Ремонт силовой брони", meta: "Порог 80 | Материалы: 4 стали + 2 электр. + 1 топливо (Техник+Наука)" },
+                { name: "Боевая броня Стальной Гвардии", meta: "Порог 85 | Материалы: 8 стали + 3 электр. + 2 ткани + редк. чертёж (Техник+Наука)" },
+                { name: "Броня Стальных Рейнджеров", meta: "Порог 90 | Материалы: 10 стали + 4 электр. + 2 топл. + редк. чертёж (Техник+Наука)" }
+              ]
+            },
+            {
+              id: "craft-weapons",
+              title: "Крафт оружия",
+              short: "Холодное, самопальный огнестрел и энерго-пистолет",
+              items: [
+                { name: "Заточка из арматуры", meta: "Порог 30 | Материалы: 2 стали + 1 ткань (Ближний/Техник)" },
+                { name: "Копьё пустоши", meta: "Порог 30 | Материалы: 2 дерева + 2 стали + 1 ткань" },
+                { name: "Шипованная труба / кастет", meta: "Порог 35 | Материалы: 2 стали + 1 хлам + 1 ткань (Ближний/Техник)" },
+                { name: "Мачете из рессоры", meta: "Порог 45 | Материалы: 3 стали + 1 дерево + 1 ткань (Техник мин. 5)" },
+                { name: "Самопальный пистолет", meta: "Порог 50 | Материалы: 3 стали + 2 хлама + 1 дерево (Техник мин. 5)" },
+                { name: "Арбалет пустоши", meta: "Порог 55 | Материалы: 3 дерева + 2 стали + 2 хлама (Техник мин. 5)" },
+                { name: "Самопальный дробовик", meta: "Порог 60 | Материалы: 4 стали + 3 хлама + 1 дерево (Техник мин. 5)" },
+                { name: "Охотничий карабин", meta: "Порог 70 | Материалы: Сталь + хлам + дерево + чертёж (Техник мин. 5)" },
+                { name: "Магический энерго-пистолет (сборка)", meta: "Порог 90 | Материалы: 3 стали + 2 электр. + 2 кристалла + редк. чертёж (Техник+Наука)" }
+              ]
+            },
+            {
+              id: "craft-explosives",
+              title: "Взрывчатка и гранаты",
+              short: "Коктейль Молотова, гранаты и мины",
+              items: [
+                { name: "Коктейль Молотова", meta: "Порог 40 | Материалы: 2 стекла + 1 ткань + 2 топлива" },
+                { name: "Осколочная граната (из трубы)", meta: "Порог 55 | Материалы: 2 стали + 1 порох + 1 хлам (Техник/Наука)" },
+                { name: "Светошумовая граната", meta: "Порог 65 | Материалы: 1 сталь + 2 реаг. + 1 электр. + чертёж (Наука мин. 10)" },
+                { name: "Мина из крышек", meta: "Порог 70 | Материалы: 2 стали + 2 хлама + 2 пороха + чертёж (Техник+Наука)" }
+              ]
+            },
+            {
+              id: "craft-mods",
+              title: "Модификации и ремонт оружия",
+              short: "Глушители, оптика, расточка стволов и чистка",
+              items: [
+                { name: "Набор чистки и ремонта оружия", meta: "Порог 40 | Материалы: 1 сталь + 2 хлама + 1 ткань + 1 масло (Техник мин. 5)" },
+                { name: "Глушитель кустарный", meta: "Порог 55 | Материалы: 2 стали + 1 хлам + 1 ткань (Техник мин. 5)" },
+                { name: "Оптический прицел 4x", meta: "Порог 75 | Материалы: 2 стекла + 2 стали + 1 электр. + чертёж (Техник+Наука)" },
+                { name: "Расточка снайперской винтовки (.300)", meta: "Порог 80 | Материалы: Ствол .300 + сталь + УСМ (Техник мин. 5)" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "diseases",
+          title: "Болезни и зависимости",
+          short: "Инфекции, радиация, магия, ЗППП и стадии ломки",
+          subgroups: [
+            {
+              id: "dis-inf",
+              title: "Инфекции, отравления и среда",
+              short: "Пустошные заразы, яды, обезвоживание и лёгкие",
+              items: [
+                { name: "Гниль Пустоши (Инфекция)", meta: "Дебафф: -10 к броскам; -2 ХП каждый ход без перевязки" },
+                { name: "Кровавый кашель", meta: "Дебафф: -1 ВЫН; -2 маны к максимуму; шум при скрытности" },
+                { name: "Отравление ядом", meta: "Дебафф: -3 ХП каждый ход; -1 ЛОВ и -1 ВЫН до снятия" },
+                { name: "Пищевое отравление", meta: "Дебафф: -2 ВЫН; -10 к выносливости; рвота и слабость" },
+                { name: "Тяжёлое обезвоживание", meta: "Дебафф: -2 ВЫН; -1 ИНТ; штраф -10 ко всем физическим броскам" },
+                { name: "Пневмония / Лёгочная гниль", meta: "Дебафф: -2 ВЫН; неспособность к спринту и долгому полёту" },
+                { name: "Копытная гниль", meta: "Дебафф: -1 ЛОВ; боль при беге (-5 к увороту) | Не для: Грифон, Дракон" },
+                { name: "Химический некроз тканей", meta: "Дебафф: Язвы, трещины копыт/рога; -5 макс. ХП; запрет на полёт" }
+              ]
+            },
+            {
+              id: "dis-rad-magic",
+              title: "Радиация и магические откаты",
+              short: "Лучевая болезнь и перегрузки рога/каста",
+              items: [
+                { name: "Лучевая болезнь (Радиация)", meta: "Дебафф: -2 ВЫН; -5 макс. ХП за стадию | Не для: Гуль (Пони-гуль)" },
+                { name: "Магическое истощение (Откат)", meta: "Дебафф: Мана не восстанавливается сама; -10 к касту | Только: Единорог, Кирин" },
+                { name: "Магический ожог / Перегрузка", meta: "Дебафф: -15 к касту; боль при телекинезе (-2 ХП за каст) | Только: Единорог, Кирин" }
+              ]
+            },
+            {
+              id: "dis-addict",
+              title: "Зависимости и передозировка",
+              short: "Тяга, ломка, распад и токсический шок",
+              items: [
+                { name: "Зависимость от препаратов", meta: "Дебафф: -1 ко всем броскам без новой дозы" },
+                { name: "Зависимость — Стадия 1 (Тяга)", meta: "Дебафф: -1 ЛОВ; -5 к стрельбе, скрытности, Медику/Технику" },
+                { name: "Зависимость — Стадия 2 (Ломка)", meta: "Дебафф: -2 ВЫН, -2 ЛОВ, -1 ИНТ, -2 ХАР; -15 к броскам; -5 макс. ХП" },
+                { name: "Зависимость — Стадия 3 (Распад)", meta: "Дебафф: -2 СИЛ, -2 ВЫН, -2 ИНТ, -3 ХАР; -10 макс. ХП; -4 маны" },
+                { name: "Передозировка / Токсический шок", meta: "Дебафф: -15 ХП сразу, судороги; -4 ХП каждый ход без помощи" }
+              ]
+            },
+            {
+              id: "dis-std",
+              title: "ЗППП и паразиты",
+              short: "Скрытые инфекции и паразитарные поражения",
+              items: [
+                { name: "Гонорея Пустоши (ЗППП)", meta: "Дебафф: -1 ВЫН; -10 к выносливости, бегу и увороту" },
+                { name: "Сифилис Пустоши (ЗППП)", meta: "Дебафф: -2 ХАР; -1 ВЫН; язвы на теле" },
+                { name: "Герпес Пустоши (ЗППП)", meta: "Дебафф: -1 ХАР; -5 Composure и -5 к касту при стрессе" },
+                { name: "Хламидиоз (Скрытая инфекция)", meta: "Дебафф: -1 ВЫН; -5 к скрытности" },
+                { name: "Паразитарная чесотка (Клещ Пустоши)", meta: "Дебафф: -1 ХАР; -5 к скрытности и стрельбе" }
+              ]
+            },
+            {
+              id: "dis-mental",
+              title: "Психика и стресс",
+              short: "Нервные срывы и последствия боя",
+              items: [
+                { name: "Посттравматический срыв (ПТСР)", meta: "Дебафф: Потеря 10–20 Composure; паника при взрывах (-10 к действиям)" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "injuries",
+          title: "Травмы",
+          short: "Критические и лёгкие ранения по зонам тела",
+          subgroups: [
+            {
+              id: "inj-crit",
+              title: "Критические травмы (красная зона)",
+              short: "Тяжёлые переломы, кровотечения и поражения органов",
+              items: [
+                { name: "Сотрясение головы", severity: "crit", meta: "Зона: Голова | -1 ИНТ и -1 ВОС; -10 к прицелу и касту" },
+                { name: "Травма глаз / Врем. слепота", severity: "crit", meta: "Зона: Голова | -25 к стрельбе и прицелу; нельзя читать" },
+                { name: "Трещина рога", severity: "crit", meta: "Зона: Рог | -15 к касту магии; мана тратится на 50% быстрее | Только: Единорог, Кирин" },
+                { name: "Повреждение крыла", severity: "crit", meta: "Зона: Крылья | Запрет на полёт; -10 к увороту | Только: Пегас, Грифон, Дракон" },
+                { name: "Кровотечение корпуса", severity: "crit", meta: "Зона: Корпус | -3 ХП каждый ход боя" },
+                { name: "Осколочное ранение", severity: "crit", meta: "Зона: Корпус | -1 ВЫН; -2 ХП при активном движении" },
+                { name: "Перелом копыта (переднего)", severity: "crit", meta: "Зона: Передние ноги | -2 СИЛ; запрет ближнего боя и тяж. оружия | Не для: Грифон, Дракон" },
+                { name: "Перелом заднего копыта", severity: "crit", meta: "Зона: Задние ноги | Скорость вдвое ниже; -10 к увороту и прыжкам | Не для: Грифон, Дракон" }
+              ]
+            },
+            {
+              id: "inj-warn",
+              title: "Некритичные травмы (жёлтая зона)",
+              short: "Вывихи, ожоги, трещины, контузии и обморожения",
+              items: [
+                { name: "Контузия слуха", severity: "warn", meta: "Зона: Голова | -15 к Восприятию на слух; -5 к инициативе" },
+                { name: "Вывих плеча / бедра", severity: "warn", meta: "Зона: Передние ноги | -2 СИЛ и -1 ЛОВ; нет прицела двумя копытами" },
+                { name: "Трещина рёбер", severity: "warn", meta: "Зона: Корпус | -1 ВЫН; -10 к выносливости; боль в полёте" },
+                { name: "Ожог 2–3 степени", severity: "warn", meta: "Зона: Тело | -1 ХАР; -5 к действиям от боли" },
+                { name: "Обморожение / Переохлаждение", severity: "warn", meta: "Зона: Тело | -2 ЛОВ; -10 к взлому и точной стрельбе" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "spells",
+          title: "Заклинания и магия",
+          short: "Активные заклинания для Единорогов и Киринов",
+          items: [
+            { name: "Телекинез", meta: "Мана: 2 | Поднятие и удержание предметов; попытка обезоружить врага" },
+            { name: "Световая завеса", meta: "Мана: 3 | Ослепление врагов (-10 к атаке на 1 круг)" },
+            { name: "Магический разряд", meta: "Мана: 4 | Наносит 14 урона на средней дистанции (+4 урона за ур.)" },
+            { name: "Энергощит", meta: "Мана: 5 | Временное поле +6 ПУ на 2 круга (+3 ПУ и +1 круг за ур.)" },
+            { name: "Исцеляющая вспышка", meta: "Мана: 6 | Восстанавливает +10 ХП союзнику или себе (+5 ХП за ур.)" },
+            { name: "Огненный импульс", meta: "Мана: 6 | Урон 16 по небольшой области, шанс поджога" }
+          ]
+        },
+        {
+          id: "skills-races",
+          title: "Навыки и расы",
+          short: "11 навыков системы и 8 игровых рас (+ баффы и дебаффы)",
+          subgroups: [
+            {
+              id: "skills",
+              title: "Навыки (Таблица 3)",
+              short: "Описание всех боевых, технических и социальных навыков",
+              items: [
+                { name: "Ближний бой", meta: "СИЛ | Атаки копытами, холодным оружием и отбор оружия" },
+                { name: "Стрельба", meta: "ВОС | Пистолеты, карабины, дробовики и метательное оружие" },
+                { name: "Тяжёлое оружие", meta: "ВОС | Пулемёты, гранатомёты, гатлинг-лазеры" },
+                { name: "Снайперское оружие", meta: "ВОС | Прицельная стрельба на сверхдальние дистанции" },
+                { name: "Уворот / Защита", meta: "ЛОВ | Уклонение от вражеских атак в бою" },
+                { name: "Магия / Каст", meta: "ИНТ | Успешность сотворения заклинаний и телекинеза" },
+                { name: "Медик", meta: "ИНТ | Мин. 5 ОС | Лечение травм, болезней и крафт лекарств" },
+                { name: "Техник", meta: "ИНТ | Мин. 5 ОС | Ремонт брони, модификации и крафт оружия" },
+                { name: "Наука", meta: "ИНТ | Мин. 10 ОС | Сложная электроника, химия и создание бомб" },
+                { name: "Скрытность", meta: "ЛОВ | Тихое перемещение, засады и уход от погони" },
+                { name: "Красноречие / Торговля", meta: "ХАР | Убеждение НПС, скидки у торговцев" }
+              ]
+            },
+            {
+              id: "races",
+              title: "Расы Пустоши (Таблица 3)",
+              short: "11 игровых рас (+ Другая): баффы, дебаффы, механики и магия",
+              items: [
+                { name: "Единорог", meta: "Магия: Активный каст (Телекинез + ⌊ИНТ/3⌋) | Бафф: +10 к касту магии и контролю телекинеза; стартовый Телекинез; +5 к профильному навыку (Особый талант) | Дебафф: -1 СИЛ в ближнем бою без оружия; -5 к физ. перегрузкам; трещина рога режет/блокирует каст" },
+                { name: "Кирин", meta: "Магия: Активный каст (Телекинез + ⌊ИНТ/3⌋) | Бафф: +10 к касту и высокое сопр. огню; Телекинез; Форма Нирика (в гневе: +10 к огненному урону, +5 к запугиванию/ближнему) | Дебафф: В форме Нирика -10 к скрытности и контролю эмоций; вне формы -5 к скрытности при провокации" },
+                { name: "Дракон", meta: "Магия: Врождённое дыхание стихии (без обычного каста) | Бафф: Чешуя (+6 макс. ХП, врождённые +6 ПУ без брони, сопр. огню); Огненное дыхание (конус, горение -3 ХП/ход на 2 кр.); Полёт (+5 уворот); +10 ближний бой и запугивание; долгожительство; могут есть самоцветы | Дебафф: Крупные габариты (-10 к скрытности); -5 к технике/мелкой моторике; -5 к торговле с пугливыми пони; дорогая броня. Подвержены гулификации" },
+                { name: "Земнопони", meta: "Магия: Пассивная (связь с землёй) | Бафф: +10 к ближнему бою; +4 макс. ХП (стойкость); +10 к Технику, ремонту и крафту; сопр. токсинам и болезням | Дебафф: Нет активного каста и полёта; -5 к скрытности на открытой местности" },
+                { name: "Пегас", meta: "Магия: Пассивная (погода) | Бафф: +15 к увороту в полёте; Контроль погоды (разгон облаков, сопр. ветру/грозе); Воздушные трюки (+5 к атаке с пикирования) | Дебафф: -10 к тяжёлому оружию в воздухе; -5 к ближнему бою на земле без разбега" },
+                { name: "Зебра", meta: "Магия: Пассивная / Алхимия и шаманизм | Бафф: +4 макс. ХП (как у земнопони); +10 к скрытности и выживанию; +10 к алхимии и крафту зелий/ядов; +5 к ближнему бою и сопр. ядам; доступ к черте «Шаманизм» | Дебафф: Нет активного каста; -5 к красноречию/торговле с жителями Стойл" },
+                { name: "Грифон", meta: "Магия: Нет магии | Бафф: +10 к ближнему бою (когти); +10 к увороту в полёте; хват когтями и гибким хвостом (быстрые предметы, +5 к пистолетам); +5 к запугиванию | Дебафф: -5 к тяжёлому оружию без адаптации; -5 к скрытности на твёрдой поверхности" },
+                { name: "Олень (лесной)", meta: "Магия: Пассивная (чутьё природы) | Бафф: +10 к скрытности в лесу/руинах; +10 к Восприятию (острый слух/чутьё); +5 к увороту; лёгкие рога в ближнем бою | Дебафф: Нет бонуса к ХП; -5 к тяжёлому оружию; пугливость к яркому огню/взрывам" },
+                { name: "Олень (северный)", meta: "Магия: Пассивная | Бафф: +2 макс. ХП; сопр. холоду и обморожению; +10 к выносливости и ходьбе по снегу/болоту; широкие копыта; рога у обоих полов | Дебафф: -5 в сильную жару; -5 к скрытности без укрытий" },
+                { name: "Лось / Вапити", meta: "Магия: Пассивная | Бафф: +4 макс. ХП; +10 к ближнему бою и тарану (массивные рога); +5 к запугиванию; устойчивость к сбиванию с копыт | Дебафф: Крупные габариты (-10 к скрытности); -5 к увороту в тесных помещениях; дорогая броня" },
+                { name: "Гуль (Пони-гуль)", meta: "Магия: Зависит от базовой расы (по умолчанию пассивная) | Бафф: Иммунитет к радиации и части болезней; Рад-регенерация в облучённых зонах; бессмертие по возрасту; +5 к запугиванию и выносливости | Дебафф: -10 к Харизме / Красноречию с жителями Стойл; при сильном облучении риск свечения и озверения (feral)" },
+                { name: "Другая", meta: "Магия: По согласованию с ГМ | Бафф/Дебафф: По согласованию с ГМ" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      /* ==================== УТИЛИТЫ НАВИГАЦИИ И ПОИСКА ==================== */
+      let currentPath = []; // массив id: [], ["weapons"], ["weapons", "firearms"], ["weapons", "firearms", "sniper"]
+      let searchQuery = "";
+
+      function countItems(node) {
+        if (Array.isArray(node.items)) return node.items.length;
+        if (Array.isArray(node.subgroups)) return node.subgroups.reduce((s, ch) => s + countItems(ch), 0);
+        return 0;
+      }
+
+      function totalArchiveItems() {
+        return ARCHIVE.reduce((s, g) => s + countItems(g), 0);
+      }
+
+      function resolvePath(path) {
+        const nodes = [];
+        let list = ARCHIVE;
+        for (const id of path) {
+          const found = (list || []).find(n => n.id === id);
+          if (!found) break;
+          nodes.push(found);
+          list = found.subgroups || [];
+        }
+        return nodes;
+      }
+
+      function collectAllItems(nodes, prefix) {
+        const out = [];
+        for (const n of nodes) {
+          const trail = prefix ? prefix.concat(n.title) : [n.title];
+          if (Array.isArray(n.items)) {
+            for (const it of n.items) {
+              out.push(Object.assign({}, it, { trail }));
+            }
+          }
+          if (Array.isArray(n.subgroups)) {
+            out.push(...collectAllItems(n.subgroups, trail));
+          }
+        }
+        return out;
+      }
+
+      let ALL_FLAT_ITEMS = collectAllItems(ARCHIVE, []);
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function parseChips(meta) {
+        return String(meta || "")
+          .split("|")
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      /* ==================== РЕНДЕРИНГ ==================== */
+      function renderBreadcrumbs(resolved) {
+        const el = document.getElementById("breadcrumbs");
+        const backBtn = document.getElementById("btn-back");
+        const parts = [];
+
+        if (searchQuery) {
+          parts.push(`<button class="crumb-link sfx" data-path="">ГЛАВНАЯ</button>`);
+          parts.push(`<span>/</span><span class="crumb-current">ПОИСК: «${esc(searchQuery)}»</span>`);
+          backBtn.classList.remove("hidden");
+        } else if (resolved.length === 0) {
+          parts.push(`<span class="crumb-current">ГЛАВНАЯ // ПРИВЕТСТВЕННЫЙ ЭКРАН</span>`);
+          backBtn.classList.add("hidden");
+        } else {
+          parts.push(`<button class="crumb-link sfx" data-path="">ГЛАВНАЯ</button>`);
+          resolved.forEach((node, idx) => {
+            parts.push(`<span>/</span>`);
+            if (idx === resolved.length - 1) {
+              parts.push(`<span class="crumb-current">${esc(node.title.toUpperCase())}</span>`);
+            } else {
+              const subPath = currentPath.slice(0, idx + 1).join("/");
+              parts.push(`<button class="crumb-link sfx" data-path="${esc(subPath)}">${esc(node.title.toUpperCase())}</button>`);
+            }
+          });
+          backBtn.classList.remove("hidden");
+        }
+        el.innerHTML = parts.join(" ");
+      }
+
+      function renderItemCards(items, showTrail) {
+        if (!items.length) {
+          return `<div class="empty-state">Записи не найдены. Попробуйте изменить запрос или вернуться на шаг назад.</div>`;
+        }
+        return `<div class="items-grid">` + items.map(it => {
+          const chips = parseChips(it.meta);
+          const badgeClass = it.severity === "crit" ? "badge badge-crit" : (it.severity === "warn" ? "badge badge-warn" : "badge");
+          const badgeText = it.severity === "crit" ? "КРИТИЧ." : (it.severity === "warn" ? "НЕКРИТ." : (chips[0] || "ЗАПИСЬ"));
+          const previewChips = chips.slice(0, 4).map(c => `<span class="chip">${esc(c)}</span>`).join("");
+          return `
+            <article class="item-card sfx" tabindex="0">
+              <div class="item-head">
+                <div>
+                  <div class="item-name">${esc(it.name)}</div>
+                  ${showTrail && it.trail ? `<div class="item-path">${esc(it.trail.join(" → "))}</div>` : ""}
+                </div>
+                <span class="${badgeClass}">${esc(badgeText)}</span>
+              </div>
+              <div class="chips">${previewChips}</div>
+              <div class="item-details">
+                <div><strong>Полные данные:</strong> ${esc(it.meta)}</div>
+              </div>
+            </article>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      function renderWelcome() {
+        const catsHtml = ARCHIVE.map(g => `
+          <button class="cat-card sfx" data-open="${esc(g.id)}" type="button">
+            <div class="cat-top">
+              <span class="cat-title">[ ${esc(g.title.toUpperCase())} ]</span>
+              <span class="badge">${countItems(g)} поз.</span>
+            </div>
+            <div class="cat-desc">${esc(g.short)}</div>
+          </button>
+        `).join("");
+
+        return `
+          <section class="welcome-grid">
+            <div class="pip-box">
+              <h2 class="crt-glow">ДОБРО ПОЖАЛОВАТЬ В АРХИВ STABLE-TEC</h2>
+              <p class="item-meta" style="margin-top:0;">
+                Это официальный <strong>справочный терминал системы S.T.A.B.L.E. (Fallout: Equestria)</strong> — полная база данных из игровых таблиц 1–3 в удобном древовидном формате.
+              </p>
+              <ul class="info-list">
+                <li><strong>Зачем это:</strong> быстро находить урон оружия, ПУ брони, рецепты крафта, эффекты препаратов, болезни, травмы, заклинания и бонусы рас прямо во время игры.</li>
+                <li><strong>Как устроено:</strong> крупные разделы разбиты на подгруппы (например: <em>Оружие → Огнестрельное → Снайперские винтовки</em>).</li>
+                <li><strong>Как искать:</strong> нажимайте на нужную категорию ниже или вводите любое слово в строку поиска сверху — ищет мгновенно по всем параметрам.</li>
+                <li><strong>Подсказка:</strong> кликните по любой карточке предмета, чтобы раскрыть полные характеристики.</li>
+              </ul>
+              <div class="stats-strip">
+                <div class="stat-tile"><div class="lbl">ВСЕГО ЗАПИСЕЙ</div><div class="val">${totalArchiveItems()}</div></div>
+                <div class="stat-tile"><div class="lbl">РАЗДЕЛОВ</div><div class="val">${ARCHIVE.length}</div></div>
+                <div class="stat-tile"><div class="lbl">ИСТОЧНИК</div><div class="val">Т1–Т3</div></div>
+                <div class="stat-tile"><div class="lbl">СТАТУС</div><div class="val">ОНЛАЙН</div></div>
+              </div>
+            </div>
+
+            <div class="pip-box">
+              <h2 class="crt-glow">БЫСТРЫЙ ДОСТУП К ПРОТОКОЛАМ</h2>
+              <div class="pip-subbox" style="margin-bottom:0.65rem;">
+                <div class="kicker" style="margin-bottom:0.25rem;">&gt; ТЕРМИНАЛ ГОТОВ К РАБОТЕ</div>
+                <div class="item-meta">Выберите раздел справочника ниже или воспользуйтесь глобальным поиском.</div>
+              </div>
+              <div class="quick-links-grid">
+                <button class="pip-btn sfx" data-jump="weapons/firearms/sniper" type="button">&gt; Оружие → Снайперские винтовки</button>
+                <button class="pip-btn sfx" data-jump="weapons/energy-magic" type="button">&gt; Оружие → Энергомагическое и особое</button>
+                <button class="pip-btn sfx" data-jump="armor/armor-power" type="button">&gt; Броня → Силовая броня</button>
+                <button class="pip-btn sfx" data-jump="meds/meds-stims" type="button">&gt; Медикаменты → Стимуляторы</button>
+                <button class="pip-btn sfx" data-jump="injuries/inj-crit" type="button">&gt; Травмы → Критические</button>
+                <button class="pip-btn sfx" data-jump="skills-races/races" type="button">&gt; Навыки и расы → Расы Пустоши</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="pip-box">
+            <h2 class="crt-glow">ОСНОВНЫЕ РАЗДЕЛЫ БАЗЫ ДАННЫХ</h2>
+            <div class="dir-grid">${catsHtml}</div>
+          </section>
+        `;
+      }
+
+      function render() {
+        const main = document.getElementById("app-main");
+        const resolved = resolvePath(currentPath);
+        renderBreadcrumbs(resolved);
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const hits = ALL_FLAT_ITEMS.filter(it =>
+            it.name.toLowerCase().includes(q) ||
+            it.meta.toLowerCase().includes(q) ||
+            (it.trail || []).join(" ").toLowerCase().includes(q)
+          );
+          main.innerHTML = `
+            <section class="pip-box">
+              <h2 class="crt-glow">РЕЗУЛЬТАТЫ ПОИСКА: «${esc(searchQuery)}» (${hits.length})</h2>
+              ${renderItemCards(hits, true)}
+            </section>
+          `;
+          return;
+        }
+
+        if (resolved.length === 0) {
+          main.innerHTML = renderWelcome();
+          return;
+        }
+
+        const current = resolved[resolved.length - 1];
+        if (Array.isArray(current.subgroups) && current.subgroups.length > 0) {
+          const cards = current.subgroups.map(sg => `
+            <button class="cat-card sfx" data-open="${esc(sg.id)}" type="button">
+              <div class="cat-top">
+                <span class="cat-title">[ ${esc(sg.title.toUpperCase())} ]</span>
+                <span class="badge">${countItems(sg)} поз.</span>
+              </div>
+              <div class="cat-desc">${esc(sg.short || "")}</div>
+            </button>
+          `).join("");
+
+          main.innerHTML = `
+            <section class="pip-box">
+              <h2 class="crt-glow">${esc(current.title.toUpperCase())} — ПОДГРУППЫ (${countItems(current)} поз.)</h2>
+              ${current.short ? `<p class="item-meta" style="margin-top:0; margin-bottom:0.75rem;">${esc(current.short)}</p>` : ""}
+              <div class="dir-grid">${cards}</div>
+            </section>
+          `;
+          return;
+        }
+
+        const dmgNote = currentPath[0] === "weapons"
+          ? `<div class="pip-subbox" style="margin-bottom:0.75rem; font-size:0.78rem; color:var(--text);"><strong>Правило урона за ход:</strong> формат <strong>N×D</strong> = <em>N выстрелов/ударов за ход × D разового урона</em>. Кидаются N роллов на попадание; сумма попавших выстрелов − ПУ брони = урон в ХП (при пробитии броня теряет −2 ПУ). Пример: защита 40, ПУ 16, выпало 67 / 87 / 12 при 3×12 → 2 попадания (24) − 16 = <strong>8 ХП мимо брони и −2 ПУ</strong>.</div>`
+          : "";
+
+        main.innerHTML = `
+          <section class="pip-box">
+            <h2 class="crt-glow">${esc(current.title.toUpperCase())} (${(current.items || []).length} поз.)</h2>
+            ${current.short ? `<p class="item-meta" style="margin-top:0; margin-bottom:0.75rem;">${esc(current.short)}</p>` : ""}
+            ${dmgNote}
+            ${renderItemCards(current.items || [], false)}
+          </section>
+        `;
+      }
+
+      /* ==================== СОБЫТИЯ ==================== */
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
+        updateSoundBtn();
+        if (soundEnabled) sfxClick();
+      });
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        isAmber = !isAmber;
+        localStorage.setItem(THEME_KEY, isAmber ? "amber" : "green");
+        applyTheme();
+        sfxClick();
+      });
+
+      document.getElementById("btn-home").addEventListener("click", () => {
+        searchQuery = "";
+        document.getElementById("search-input").value = "";
+        document.getElementById("btn-search-clear").classList.add("hidden");
+        currentPath = [];
+        sfxClick();
+        render();
+      });
+
+      document.getElementById("btn-back").addEventListener("click", () => {
+        sfxBack();
+        if (searchQuery) {
+          searchQuery = "";
+          document.getElementById("search-input").value = "";
+          document.getElementById("btn-search-clear").classList.add("hidden");
+        } else if (currentPath.length > 0) {
+          currentPath.pop();
+        }
+        render();
+      });
+
+      const searchInp = document.getElementById("search-input");
+      const clearBtn = document.getElementById("btn-search-clear");
+
+      searchInp.addEventListener("input", e => {
+        searchQuery = e.target.value.trim();
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        render();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        sfxBack();
+        searchQuery = "";
+        searchInp.value = "";
+        clearBtn.classList.add("hidden");
+        searchInp.focus();
+        render();
+      });
+
+      // Делегированный клик по категориям, крошкам, карточкам
+      document.addEventListener("click", e => {
+        const openBtn = e.target.closest("[data-open]");
+        if (openBtn) {
+          sfxClick();
+          currentPath.push(openBtn.dataset.open);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const jumpBtn = e.target.closest("[data-jump]");
+        if (jumpBtn) {
+          sfxClick();
+          searchQuery = "";
+          searchInp.value = "";
+          clearBtn.classList.add("hidden");
+          currentPath = jumpBtn.dataset.jump.split("/").filter(Boolean);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const crumbBtn = e.target.closest("[data-path]");
+        if (crumbBtn) {
+          sfxBack();
+          searchQuery = "";
+          searchInp.value = "";
+          clearBtn.classList.add("hidden");
+          currentPath = crumbBtn.dataset.path ? crumbBtn.dataset.path.split("/").filter(Boolean) : [];
+          render();
+          return;
+        }
+        const card = e.target.closest(".item-card");
+        if (card) {
+          sfxClick();
+          card.classList.toggle("expanded");
+        }
+      });
+
+      // Звук клацания при наведении на кнопки и карточки
+      let lastTarget = null;
+      document.addEventListener("pointerover", e => {
+        const interactive = e.target.closest(".sfx");
+        if (interactive && interactive !== lastTarget) {
+          lastTarget = interactive;
+          sfxHover();
+        } else if (!interactive) {
+          lastTarget = null;
+        }
+      });
+
+      // Поддержка Enter/Space на карточках
+      document.addEventListener("keydown", e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("item-card")) {
+          e.preventDefault();
+          sfxClick();
+          e.target.classList.toggle("expanded");
+        }
+      });
+
+      /* ==================== АВТОСИНХРОНИЗАЦИЯ С GOOGLE SHEETS ==================== */
+      const CATALOG_CACHE_KEY = "stable_codex_live_catalogs_v1";
+      let autoSyncTimer = null;
+
+      function setSyncStatus(text, state) {
+        const el = document.getElementById("sync-status");
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove("badge-crit", "badge-warn");
+        if (state === "error") el.classList.add("badge-crit");
+        else if (state === "loading") el.classList.add("badge-warn");
+      }
+
+      function getGasUrl() {
+        const cfg = window.STABLE_CLOUD_CONFIG || {};
+        const u = String(cfg.GAS_URL || "").trim();
+        return (u && !u.includes("ВСТАВЬТЕ_СЮДА")) ? u : "";
+      }
+
+      function rowToItem(row, fallbackTitleKey) {
+        const keys = Object.keys(row || {}).filter(k => k && String(row[k] ?? "").trim() !== "");
+        if (!keys.length) return null;
+        const nameKey = fallbackTitleKey && row[fallbackTitleKey] !== undefined
+          ? fallbackTitleKey
+          : (keys.find(k => /назв|раса|предмет|рецепт|имя|тип/i.test(k)) || keys[0]);
+        const name = String(row[nameKey] || "").trim();
+        if (!name || name.toLowerCase() === "итого позиций") return null;
+        const metaParts = keys
+          .filter(k => k !== nameKey)
+          .map(k => `${k}: ${String(row[k]).trim()}`);
+        const sevRaw = metaParts.join(" ").toLowerCase();
+        const item = { name, meta: metaParts.join(" | ") };
+        if (sevRaw.includes("критич") || sevRaw.includes("перелом") || sevRaw.includes("кровотеч") || sevRaw.includes("слепот") || sevRaw.includes("сотряс")) {
+          item.severity = "crit";
+        } else if (sevRaw.includes("некрит") || sevRaw.includes("вывих") || sevRaw.includes("ожог") || sevRaw.includes("обморож")) {
+          item.severity = "warn";
+        }
+        return item;
+      }
+
+      function findGroup(id) {
+        return ARCHIVE.find(g => g.id === id);
+      }
+
+      function setSubgroupItems(group, sgId, sgTitle, sgShort, items) {
+        if (!group || !items || !items.length) return;
+        if (!Array.isArray(group.subgroups)) group.subgroups = [];
+        let sg = group.subgroups.find(x => x.id === sgId);
+        if (!sg) {
+          sg = { id: sgId, title: sgTitle, short: sgShort, items: [] };
+          group.subgroups.push(sg);
+        }
+        sg.items = items;
+      }
+
+      function applyCloudCatalogs(data, isFromCache) {
+        if (!data || typeof data !== "object") return 0;
+        let updatedTabs = 0;
+
+        // Таблица 3: Перки, заклинания, расовые баффы
+        const rules = data.rulesAndPerks || {};
+        Object.keys(rules).forEach(tabName => {
+          const rows = Array.isArray(rules[tabName]) ? rules[tabName] : [];
+          const items = rows.map(r => rowToItem(r)).filter(Boolean);
+          if (!items.length) return;
+          const low = tabName.toLowerCase();
+          if (low.includes("рас")) {
+            setSubgroupItems(findGroup("skills-races"), "races", tabName, "Синхронизировано из Таблицы 3 (live)", items);
+            updatedTabs++;
+          } else if (low.includes("перк") || low.includes("способн") || low.includes("навык")) {
+            setSubgroupItems(findGroup("skills-races"), "skills", tabName, "Синхронизировано из Таблицы 3 (live)", items);
+            updatedTabs++;
+          } else if (low.includes("заклин") || low.includes("маг")) {
+            const spGroup = findGroup("spells");
+            if (spGroup) {
+              spGroup.items = items;
+              spGroup.short = "Синхронизировано из Таблицы 3 (live)";
+              updatedTabs++;
+            }
+          }
+        });
+
+        // Таблица 2: Медицина, ресурсы, болезни и травмы
+        const med = data.medicalAndResources || {};
+        const medGroup = findGroup("meds");
+        const disGroup = findGroup("diseases");
+        const injGroup = findGroup("injuries");
+        Object.keys(med).forEach(tabName => {
+          const rows = Array.isArray(med[tabName]) ? med[tabName] : [];
+          const items = rows.map(r => rowToItem(r)).filter(Boolean);
+          if (!items.length) return;
+          const low = tabName.toLowerCase();
+          if (low.includes("болезн") || low.includes("завис") || low.includes("зппп")) {
+            const slug = "live_dis_" + tabName.toLowerCase().replace(/[^a-zа-я0-9]+/gi, "_");
+            setSubgroupItems(disGroup, slug, tabName, "Синхронизировано из Таблицы 2 (live)", items);
+            updatedTabs++;
+          } else if (low.includes("травм")) {
+            const crit = items.filter(x => x.severity === "crit");
+            const warn = items.filter(x => x.severity !== "crit");
+            if (crit.length) setSubgroupItems(injGroup, "inj-crit", "Критические травмы (live)", "Синхронизировано из Таблицы 2", crit);
+            if (warn.length) setSubgroupItems(injGroup, "inj-warn", "Некритичные травмы (live)", "Синхронизировано из Таблицы 2", warn);
+            updatedTabs++;
+          } else {
+            const slug = "live_med_" + tabName.toLowerCase().replace(/[^a-zа-я0-9]+/gi, "_");
+            setSubgroupItems(medGroup, slug, tabName, "Синхронизировано из Таблицы 2 (live)", items);
+            updatedTabs++;
+          }
+        });
+
+        // Таблица 1: Броня, оружие и крафт (добавляем/обновляем live-вкладки, не затирая классификацию)
+        const eq = data.equipment || {};
+        Object.keys(eq).forEach(tabName => {
+          const rows = Array.isArray(eq[tabName]) ? eq[tabName] : [];
+          const items = rows.map(r => rowToItem(r)).filter(Boolean);
+          if (!items.length) return;
+          const low = tabName.toLowerCase();
+          const slug = "live_eq_" + tabName.toLowerCase().replace(/[^a-zа-я0-9]+/gi, "_");
+          if (low.includes("брон")) {
+            setSubgroupItems(findGroup("armor"), slug, tabName + " (из Таблицы 1)", "Актуальные строки напрямую из Google Sheets", items);
+            updatedTabs++;
+          } else if (low.includes("крафт") || low.includes("рецепт")) {
+            setSubgroupItems(findGroup("craft"), slug, tabName + " (из Таблицы 1)", "Актуальные строки напрямую из Google Sheets", items);
+            updatedTabs++;
+          } else if (low.includes("оруж")) {
+            setSubgroupItems(findGroup("weapons"), slug, tabName + " (из Таблицы 1)", "Актуальные строки напрямую из Google Sheets", items);
+            updatedTabs++;
+          }
+        });
+
+        if (updatedTabs > 0) {
+          ALL_FLAT_ITEMS = collectAllItems(ARCHIVE, []);
+          const noteEl = document.getElementById("sync-source-note");
+          if (noteEl) {
+            noteEl.textContent = (isFromCache ? "Кэш таблиц" : "Google Sheets live") +
+              ` · обновлено вкладок: ${updatedTabs}` +
+              (data.generatedAt ? ` (${data.generatedAt})` : "");
+          }
+          render();
+        }
+        return updatedTabs;
+      }
+
+      async function syncFromSheets(forceRefresh, silent) {
+        const url = getGasUrl();
+        if (!url) {
+          setSyncStatus("ТАБЛИЦЫ: НЕТ GAS_URL", "error");
+          const noteEl = document.getElementById("sync-source-note");
+          if (noteEl) noteEl.textContent = "Добавьте config.js рядом с файлом";
+          return false;
+        }
+        try {
+          if (!silent) setSyncStatus("ТАБЛИЦЫ: СИНХРОНИЗАЦИЯ...", "loading");
+          const endpoint = url + (url.includes("?") ? "&" : "?") + "action=catalogs" + (forceRefresh ? "&refresh=1" : "");
+          const res = await fetch(endpoint, { method: "GET", mode: "cors", cache: "no-store" });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            throw new Error(text.trim().startsWith("<") ? "GAS вернул HTML вместо JSON" : "Некорректный JSON");
+          }
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || "Ошибка ответа GAS");
+          }
+          try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+          applyCloudCatalogs(data, false);
+          const t = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          setSyncStatus(`ТАБЛИЦЫ: ОНЛАЙН (${t})`, "ok");
+          return true;
+        } catch (err) {
+          setSyncStatus("ТАБЛИЦЫ: ОФФЛАЙН", "error");
+          const noteEl = document.getElementById("sync-source-note");
+          if (noteEl && err && err.message) noteEl.textContent = "Локальная копия (" + err.message.slice(0, 48) + ")";
+          return false;
+        }
+      }
+
+      function setupAutoSync() {
+        if (autoSyncTimer) {
+          clearInterval(autoSyncTimer);
+          autoSyncTimer = null;
+        }
+        const chk = document.getElementById("chk-auto-sync");
+        if (chk && chk.checked && getGasUrl()) {
+          autoSyncTimer = setInterval(() => syncFromSheets(false, true), 60000);
+        }
+      }
+
+      document.getElementById("btn-sync-now").addEventListener("click", () => {
+        sfxClick();
+        syncFromSheets(true, false);
+      });
+
+      document.getElementById("chk-auto-sync").addEventListener("change", () => {
+        sfxClick();
+        setupAutoSync();
+      });
+
+      // Подгружаем последний сохранённый снимок таблиц мгновенно, затем обновляем с сервера
+      try {
+        const cached = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (cached) applyCloudCatalogs(JSON.parse(cached), true);
+      } catch (e) {}
+
+      applyTheme();
+      updateSoundBtn();
+      render();
+      setupAutoSync();
+      syncFromSheets(false, false);
+    })();
+  </script>
+</body>
+</html>
